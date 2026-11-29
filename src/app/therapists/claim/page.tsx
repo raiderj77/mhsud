@@ -27,6 +27,10 @@ export default async function ClaimPage({ searchParams }: { searchParams: Promis
             This form is for providers claiming their own listing. Enter the email you want to use for sign-in. A personal email is fine, and it stays private.
             All claims require manual review. Claims with a matching license number are verified first.
           </p>
+          <p className="mt-3 text-neutral-700 dark:text-neutral-300">
+            A listing that is claimed and passes the license check is shown as a Claimed + License Verified profile. That profile is $15 a month or $150 a year, and checkout is closed pending attorney review. See{" "}
+            <Link className="underline" href="/therapists/pricing">therapist listing services and pricing</Link>.
+          </p>
           <ClaimForm slug={listing.slug} />
         </>
       ) : <p className="mt-3">Choose your listing from the directory to start a claim.</p>}

@@ -415,18 +415,16 @@ async function collectCardMeanings() {
     for (const { label, text } of pairs) add(tool, label, firstSentence(text));
   }
 
-  // K6: the SPD tier's card meaning is a literal in the ResultCard JSX;
-  // the other tiers pass firstSentence(tier.message).
+  // K6: every tier's card meaning is firstSentence(tier.message), the same
+  // pattern as the other tier-table tools. The SPD tier's real first
+  // sentence was restored on 2026-11-29 after the shortened substitute was
+  // retired; it fits the PNG meaning block under the conservative model.
   {
     const file = "k6-distress-scale/K6Client.tsx";
     const src = await readFile(new URL(`../src/app/${file}`, import.meta.url), "utf8");
     const pairs = zipPairs(arrayRegion(src, "TIERS", file), file);
     assert.equal(pairs.length, 3, "K6: expected 3 tiers");
-    const cardJsx = src.match(/<ResultCard[\s\S]*?\/>/)?.[0] ?? "";
-    const spdLiteral = "Your score meets the threshold for serious psychological distress.";
-    assert.ok(cardJsx.includes(spdLiteral), "K6: SPD card literal not found in ResultCard JSX");
-    for (const { label, text } of pairs)
-      add("K6", label, label === "Serious Psychological Distress" ? spdLiteral : firstSentence(text));
+    for (const { label, text } of pairs) add("K6", label, firstSentence(text));
   }
 
   // ASRS and PC-PTSD-5: both card meanings are literals in the ResultCard JSX.
