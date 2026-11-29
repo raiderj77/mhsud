@@ -203,11 +203,7 @@ export function K6Client({ faqData }: Props) {
           toolPath="/k6-distress-scale"
           score={`${totalScore} / 24`}
           band={tier.label}
-          meaning={
-            tier.label === "Serious Psychological Distress"
-              ? "Your score meets the threshold for serious psychological distress."
-              : firstSentence(tier.message)
-          }
+          meaning={firstSentence(tier.message)}
         />
 
         {/* SPD Follow-up Recommendation */}

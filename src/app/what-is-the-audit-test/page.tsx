@@ -93,7 +93,7 @@ export default function WhatIsTheAuditTestPage() {
               description: DESCRIPTION,
               url: PAGE_URL,
               datePublished: "2026-11-22",
-              dateModified: "2026-11-22",
+              dateModified: "2026-11-29",
             })
           ),
         }}
@@ -125,7 +125,7 @@ export default function WhatIsTheAuditTestPage() {
             {TITLE}
           </h1>
           <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-3">
-            By Jason Ramirez, CADC-II. Published: November 22, 2026. Updated: November 22, 2026.
+            By Jason Ramirez, CADC-II. Published: November 22, 2026. Updated: November 29, 2026.
           </p>
         </header>
 
@@ -383,6 +383,22 @@ export default function WhatIsTheAuditTestPage() {
             />
           </section>
 
+          {/* Methodology */}
+          <section>
+            <h2 className={H2}>Methodology: what we changed and what we did not</h2>
+            <p className={P}>
+              The screening on this site is the WHO AUDIT as published, not an adaptation. The 10 questions keep the published order, topics, and answer choices. Scoring follows the WHO manual: questions 1 to 8 score 0 to 4, questions 9 and 10 score 0, 2, or 4, and the total runs from 0 to 40. The four zones, and the kind of support paired with each zone, are the manual&apos;s. Nothing was rewritten, dropped, or rescored onto a different scale, so a score here is the same score the published instrument produces. Some online versions of the AUDIT change the questions or the scale; when a version does that, its score stops meaning the same thing. This site does not do that.
+            </p>
+            <p className={P}>
+              What differs is delivery, not the instrument. In clinics the AUDIT is usually handed out on paper or asked by a professional. Here you answer on your own, in your browser, and the score is calculated on your device. Following the manual&apos;s own item-level rule, certain single answers (a dependence sign scored monthly or more often, or an injury or concern answer from the last year) raise the level of support the results suggest by one step. The total score itself never changes. When answers suggest a heavy drinking pattern, the results also show a caution about stopping suddenly, because alcohol withdrawal can be medically serious. That caution is safety information, not part of the instrument. The results page also links to California treatment programs and therapists. The published instrument ends at the zone.
+            </p>
+            <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              How accurate is it? In the original validation study behind the AUDIT (Saunders and colleagues, 1993), 92 percent of harmful drinkers scored 8 or more, and 94 percent of non-hazardous drinkers scored under 8. Accuracy varies with the population and the setting, and later studies report a range of values, which is why a result here is a starting point for a conversation and never a finding on its own. The{" "}
+              <Link href="/clinical-evidence#audit" className={LINK_CLASS}>AUDIT clinical evidence page</Link>{" "}
+              collects the figures and their sources.
+            </p>
+          </section>
+
           {/* Sources */}
           <section>
             <h2 className="font-serif text-xl font-semibold text-neutral-800 dark:text-neutral-100 mb-4">Sources</h2>
@@ -405,9 +421,9 @@ export default function WhatIsTheAuditTestPage() {
         <footer className="border-t border-sand-200 dark:border-neutral-700 pt-6 mt-10 text-center">
           <h2 className="font-serif text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-2">Reviewer scope</h2>
           <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed mb-2">
-            Written by Jason Ramirez, Certified Alcohol and Drug Counselor Level II (CADC-II). This credential covers substance use counseling. It is not medical, psychiatric, or psychological review. Withdrawal and other medical questions belong with a medical professional. Last reviewed November 22, 2026.
+            Written by Jason Ramirez, Certified Alcohol and Drug Counselor Level II (CADC-II). This credential covers substance use counseling. It is not medical, psychiatric, or psychological review. Withdrawal and other medical questions belong with a medical professional. Last reviewed November 29, 2026.
           </p>
-          <ToolReviewerBio lastReviewed="November 22, 2026" />
+          <ToolReviewerBio lastReviewed="November 29, 2026" />
         </footer>
       </div>
     </>
