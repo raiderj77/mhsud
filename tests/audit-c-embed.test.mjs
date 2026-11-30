@@ -57,3 +57,51 @@ test("framing opens only for the embed route", async () => {
     "the embed rule follows the global rule so its framing headers win",
   );
 });
+
+test("embed route keeps the screener privacy headers while framing stays open", async () => {
+  const rules = await nextConfig.headers();
+  const embedRule = rules.find((entry) => entry.source === "/embed/audit-c");
+  assert.ok(embedRule, "an embed-specific header rule exists");
+  const embedHeader = (key) =>
+    embedRule.headers.find((header) => header.key === key)?.value;
+  assert.equal(
+    embedHeader("Cache-Control"),
+    "private, no-store, max-age=0, must-revalidate",
+    "the embed is served private and no-store, matching the main screener",
+  );
+  assert.equal(embedHeader("CDN-Cache-Control"), "no-store");
+  assert.equal(
+    embedHeader("Referrer-Policy"),
+    "no-referrer",
+    "the embed sends no referrer, matching the main screener",
+  );
+  assert.equal(embedHeader("X-Frame-Options"), "ALLOWALL");
+  assert.match(embedHeader("Content-Security-Policy"), /frame-ancestors \*/);
+});
+
+test("main AUDIT-C page keeps its privacy and framing protections", async () => {
+  const rules = await nextConfig.headers();
+  const globalRule = rules.find((entry) => entry.source === "/(.*)");
+  assert.ok(globalRule, "the global header rule still exists");
+  assert.equal(
+    globalRule.headers.find((header) => header.key === "X-Frame-Options").value,
+    "DENY",
+  );
+  assert.match(
+    globalRule.headers.find((header) => header.key === "Content-Security-Policy").value,
+    /frame-ancestors 'none'/,
+  );
+  const healthRule = rules.find(
+    (entry) =>
+      typeof entry.source === "string" &&
+      entry.source.includes("audit-c-alcohol-screen"),
+  );
+  assert.ok(
+    healthRule,
+    "the health-content header rule still covers the main AUDIT-C page",
+  );
+  assert.equal(
+    healthRule.headers.find((header) => header.key === "Referrer-Policy").value,
+    "no-referrer",
+  );
+});

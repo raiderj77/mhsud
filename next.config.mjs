@@ -93,9 +93,14 @@ const nextConfig = {
       {
         // The free AUDIT-C embed (/embed/audit-c) is the one route that
         // third-party sites may frame. This rule follows the global rule
-        // above and overrides only the two framing headers for this path;
-        // every other route, including /audit-c-alcohol-screen, keeps
-        // X-Frame-Options: DENY and frame-ancestors 'none'. The AUDIT-C is a
+        // above and overrides the framing headers for this path, and it
+        // also restores the screener privacy posture: private no-store
+        // caching and no-referrer, matching /audit-c-alcohol-screen. The
+        // middleware applies those to the main page because its first
+        // segment matches the sensitive-route rule; "embed" does not, so
+        // this rule carries them instead. Every other route, including
+        // /audit-c-alcohol-screen, keeps X-Frame-Options: DENY and
+        // frame-ancestors 'none'. The AUDIT-C is a
         // WHO instrument held under a noncommercial boundary, so the embed
         // stays free and separate from any paid product. ALLOWALL is a
         // non-blocking X-Frame-Options value; the operative control is the
@@ -103,6 +108,10 @@ const nextConfig = {
         source: "/embed/audit-c",
         headers: [
           { key: "X-Frame-Options", value: "ALLOWALL" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "private, no-store, max-age=0, must-revalidate" },
+          { key: "CDN-Cache-Control", value: "no-store" },
+          { key: "Vercel-CDN-Cache-Control", value: "no-store" },
           {
             key: "Content-Security-Policy",
             value: [
