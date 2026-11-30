@@ -56,7 +56,15 @@ const EXPLICIT_SENSITIVE_ROUTES = new Set([
   "withdrawal-timeline",
 ]);
 
+// Mirror of EXPLICIT_SENSITIVE_PATHS in src/lib/routePolicies.ts. Full paths
+// whose first segment does not classify them but which render the same
+// sensitive tool as a classified route (the AUDIT-C embed renders the same
+// screener as /audit-c-alcohol-screen), so the worker keeps them network-only.
+const EXPLICIT_SENSITIVE_PATHS = new Set(["/embed/audit-c"]);
+
 function isSensitivePath(pathname) {
+  const cleanPath = pathname === "/" ? pathname : pathname.replace(/\/+$/, "");
+  if (EXPLICIT_SENSITIVE_PATHS.has(cleanPath)) return true;
   const firstSegment = pathname.split("/").filter(Boolean)[0]?.toLowerCase();
   if (!firstSegment || firstSegment === "blog") return false;
   return /^results?$/.test(firstSegment) ||
