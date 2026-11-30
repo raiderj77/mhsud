@@ -25,7 +25,7 @@ All interactive answers and scores are processed locally in the browser. MindChe
 
 ## Directories
 
-- [California therapist directory](https://mindchecktools.com/therapists): 182,615 provider listings across 1,198 California cities, built from the national provider registry. Listings are shown as reported to the registry and are not independently verified; licensure is verified when a provider claims a listing.
+- [California therapist directory](https://mindchecktools.com/therapists): 182,616 provider listings across 846 California cities and towns, built from the national provider registry. Listings are shown as reported to the registry and are not independently verified; licensure is verified when a provider claims a listing.
 - [Substance use treatment facility directory](https://mindchecktools.com/facilities): 12,200 treatment programs across the United States, built from the SAMHSA National Directory and state licensing rosters.
 
 ## Published instruments: interactive and information pages

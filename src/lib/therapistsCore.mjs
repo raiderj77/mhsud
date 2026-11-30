@@ -1,6 +1,7 @@
 import { isValidWorkEmail } from "./facilitiesCore.mjs";
 
 import { cleanLicenseNumber, PROFILE_SLUG } from "./professionalCore.mjs";
+import { canonicalizeCity } from "./caCities.mjs";
 
 export const SPECIALTIES = [
   { prefix: "101Y", query: "Counselor", label: "Counselor" },
@@ -48,14 +49,15 @@ export function normalizeProvider(row) {
   const npi = String(row.number);
   const base = name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "provider";
+  const zip = clean(address.postal_code).replace(/[^0-9]/g, "").slice(0, 5);
   return {
     npi,
     slug: `${base}-${npi}`,
     name,
     credential: clean(row.basic?.credential),
-    city: clean(address.city).toLowerCase().replace(/\b[a-z]/g, letter => letter.toUpperCase()),
+    city: canonicalizeCity(address.city, zip),
     state: "CA",
-    zip: clean(address.postal_code).replace(/[^0-9]/g, "").slice(0, 5),
+    zip,
     phone: clean(address.telephone_number),
     specialties,
     registryLicenseNumbers: [...new Set(eligibleTaxonomies.map(t => clean(t.license)).filter(Boolean))].sort(),

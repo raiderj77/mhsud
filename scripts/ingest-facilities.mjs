@@ -24,6 +24,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readXlsx } from "./lib/xlsx-lite.mjs";
 import { attachCaLicenses } from "../src/lib/facilitiesCore.mjs";
+import { canonicalizeCity } from "../src/lib/caCities.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SAMHSA_URL =
@@ -171,7 +172,9 @@ function loadSamhsa(path) {
     const name = (r[col.name1] ?? "").trim();
     if (!name) continue;
     const state = (r[col.state] ?? "").trim().toUpperCase();
-    const city = (r[col.city] ?? "").trim();
+    const zip = (r[col.zip] ?? "").trim();
+    const statedCity = (r[col.city] ?? "").trim();
+    const city = state === "CA" ? canonicalizeCity(statedCity, zip) : statedCity;
     const tokens = (r[col.service_code_info] ?? "").split(/\s+/).filter(Boolean);
     facilities.push({
       name,
@@ -182,7 +185,7 @@ function loadSamhsa(path) {
       citySlug: slugify(city),
       state,
       stateName: STATE_NAMES[state] ?? state,
-      zip: (r[col.zip] ?? "").trim(),
+      zip,
       phone: (r[col.phone] ?? "").trim() || null,
       intakePhone: (r[col.intake1] ?? "").trim() || (r[col.intake1a] ?? "").trim() || null,
       website: null, // the directory Excel carries no website field; never invent one
