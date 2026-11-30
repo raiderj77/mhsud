@@ -3,7 +3,7 @@ import { TherapistBreadcrumbs } from "@/components/TherapistBreadcrumbs";
 import { createMetadata } from "@/lib/metadata";
 import { getDirectoryStrength } from "@/lib/professionalServer";
 import { registryProviders, therapistSnapshot } from "@/lib/therapists";
-import { LICENSE_NOTE, REGISTRY_URL, SPECIALTIES, therapistPath } from "@/lib/therapistsCore.mjs";
+import { activeZipPrefix, LICENSE_NOTE, nameMatchScore, REGISTRY_URL, SPECIALTIES, therapistPath } from "@/lib/therapistsCore.mjs";
 
 const PAGE_SIZE = 30;
 const cities = [...new Set(registryProviders.map(provider => provider.city))];
@@ -33,21 +33,34 @@ const browseGroups = [
 export const metadata = createMetadata({
   path: "/therapists",
   title: "California Therapist Directory",
-  description: "Browse California therapist registry listings by practice city and provider specialty.",
+  description: "Search California therapist registry listings by provider name, practice city, ZIP code, and provider specialty.",
   robots: { index: registryProviders.length > 0, follow: true },
 });
 
-type Search = { city?: string; specialty?: string; page?: string };
+type Search = { name?: string; zip?: string; city?: string; specialty?: string; page?: string };
 
 export default async function TherapistsPage({ searchParams }: { searchParams: Promise<Search> }) {
   const search = await searchParams;
+  const nameQuery = (search.name ?? "").trim().slice(0, 80);
+  const zipInput = (search.zip ?? "").trim().slice(0, 10);
+  const zipPrefix = activeZipPrefix(zipInput);
   const city = cities.find(item => item === search.city) ?? "";
   const specialty = specialties.find(item => item === search.specialty) ?? "";
-  const matches = registryProviders.filter(provider =>
-    (!city || provider.city === city) && (!specialty || provider.specialties.includes(specialty))
+  let matches = registryProviders.filter(provider =>
+    (!city || provider.city === city) &&
+    (!specialty || provider.specialties.includes(specialty)) &&
+    (!zipPrefix || (provider.zip ?? "").startsWith(zipPrefix))
   );
   const strength = await getDirectoryStrength();
-  if (strength?.size) {
+  if (nameQuery) {
+    matches = matches
+      .map(provider => ({ provider, score: nameMatchScore(provider.name, nameQuery) }))
+      .filter(entry => entry.score > 0)
+      .sort((a, b) => b.score - a.score ||
+        a.provider.name.localeCompare(b.provider.name) ||
+        a.provider.city.localeCompare(b.provider.city))
+      .map(entry => entry.provider);
+  } else if (strength?.size) {
     matches.sort((a, b) => a.city.localeCompare(b.city) ||
       (strength.get(b.slug) ?? 0) - (strength.get(a.slug) ?? 0));
   }
@@ -59,6 +72,8 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
 
   function pageLink(number: number) {
     const params = new URLSearchParams({ page: String(number) });
+    if (nameQuery) params.set("name", nameQuery);
+    if (zipPrefix) params.set("zip", zipPrefix);
     if (city) params.set("city", city);
     if (specialty) params.set("specialty", specialty);
     return `/therapists?${params}#listings`;
@@ -107,7 +122,30 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
         </section>
       )}
       {cities.length > 0 && (
-        <form key={JSON.stringify([city, specialty])} action="/therapists" method="get" className="mt-6 grid gap-4 sm:grid-cols-2">
+        <form key={JSON.stringify([nameQuery, zipInput, city, specialty])} action="/therapists" method="get" className="mt-6 grid gap-4 sm:grid-cols-3">
+          <label className="block font-medium sm:col-span-3">
+            Provider name
+            <input
+              type="search"
+              name="name"
+              defaultValue={nameQuery}
+              placeholder="Search by name, for example Sinclair or Allison Sinclair"
+              autoComplete="off"
+              className={selectClass}
+            />
+          </label>
+          <label className="block font-medium">
+            ZIP code
+            <input
+              type="text"
+              name="zip"
+              defaultValue={zipInput}
+              placeholder="For example 93940"
+              inputMode="numeric"
+              autoComplete="off"
+              className={selectClass}
+            />
+          </label>
           <label className="block font-medium">
             Practice city
             <select name="city" defaultValue={city} className={selectClass}>
@@ -122,18 +160,18 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
               {specialties.map(item => <option key={item}>{item}</option>)}
             </select>
           </label>
-          <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+          <div className="flex flex-wrap items-center gap-3 sm:col-span-3">
             <button type="submit" className="min-h-[44px] rounded-lg bg-neutral-900 px-4 text-white dark:bg-neutral-100 dark:text-neutral-900">
-              Apply filters
+              Search
             </button>
-            <Link href="/therapists" className="inline-flex min-h-[44px] items-center px-2 underline">Clear filters</Link>
+            <Link href="/therapists" className="inline-flex min-h-[44px] items-center px-2 underline">Clear search and filters</Link>
           </div>
         </form>
       )}
       <section className="mt-8" aria-labelledby="listings">
         <h2 id="listings" className="scroll-mt-20 text-xl font-semibold">Provider listings</h2>
         {!cities.length ? <p className="mt-2">The registry snapshot has not been loaded yet.</p> : (
-          <p className="mt-2">{matches.length ? `${matches.length.toLocaleString()} listings. Page ${page} of ${pageCount}.` : "No listings match these filters."}</p>
+          <p className="mt-2">{matches.length ? `${matches.length.toLocaleString()} listings. Page ${page} of ${pageCount}.` : nameQuery ? "No providers match that name. Check the spelling, or try searching by last name only." : "No listings match these filters."}</p>
         )}
         {visible.length > 0 && (
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
