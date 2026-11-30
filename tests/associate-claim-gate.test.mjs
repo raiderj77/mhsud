@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
   evaluateClaimGate,
@@ -83,4 +84,21 @@ test("claim gate leaves non-associate claims on the legacy optional path", () =>
   assert.deepEqual(evaluateClaimGate(lcswShape, ""), { associate: false, licensureProofNumber: "" });
   assert.deepEqual(evaluateClaimGate(jasonShape, "R-1206980715"), { associate: false, licensureProofNumber: "" });
   assert.deepEqual(evaluateClaimGate(blankShape, ""), { associate: false, licensureProofNumber: "" });
+});
+
+const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+
+test("claim form has no email-the-reference step and confirms receipt instead", async () => {
+  const form = await read("src/app/therapists/claim/ClaimForm.tsx");
+  assert.doesNotMatch(form, /Open claim email|Email this reference|mailto:hello@mindchecktools\.com/);
+  assert.match(form, /Claim received/);
+  assert.match(form, /nothing else to send/);
+  assert.match(form, /\/therapists\/sign-in/);
+});
+
+test("claim page shows the associate gate copy for associate listings", async () => {
+  const page = await read("src/app/therapists/claim/page.tsx");
+  assert.match(page, /isAssociateListing/);
+  assert.match(page, /This listing is an associate registration/);
+  assert.match(page, /cannot be approved without it/);
 });

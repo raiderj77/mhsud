@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 export default function ClaimForm({ slug, associate = false }: { slug: string; associate?: boolean }) {
@@ -37,8 +38,6 @@ export default function ClaimForm({ slug, associate = false }: { slug: string; a
     }
   }
 
-  const subject = encodeURIComponent(`Therapist listing claim ${reference}`);
-  const body = encodeURIComponent(`Claim reference: ${reference}\nListing: https://mindchecktools.com/therapists/${slug}`);
 
   return (
     <div className="mt-6">
@@ -71,11 +70,12 @@ export default function ClaimForm({ slug, associate = false }: { slug: string; a
       <div aria-live="polite">
         {reference && (
           <section className="mt-4 rounded-lg border border-neutral-400 p-4">
-            <h2 className="text-xl font-semibold">Claim reference {reference}</h2>
-            <p className="mt-2">Email this reference from the email you entered above to request manual review.</p>
-            <a className="mt-2 inline-flex min-h-[44px] items-center underline" href={`mailto:hello@mindchecktools.com?subject=${subject}&body=${body}`}>
-              Open claim email
-            </a>
+            <h2 className="text-xl font-semibold">Claim received</h2>
+            <p className="mt-2">Your claim reference is {reference}. Keep it for your records. Submitting the form was the whole request, there is nothing else to send and no email to write.</p>
+            <p className="mt-2">We review claims by hand on our side. While the review runs, sign in with the email you entered above to see your claim status. As soon as the claim is approved, your dashboard opens the profile for editing.</p>
+            <Link className="mt-2 inline-flex min-h-[44px] items-center underline" href="/therapists/sign-in">
+              Sign in to see your claim
+            </Link>
           </section>
         )}
       </div>

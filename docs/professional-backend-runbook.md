@@ -20,12 +20,16 @@ Registry credentials shown on public listings are pre-existing public registry d
    node --env-file=.env.local scripts/approve-therapist-claim.mjs --reference MCT-T-…
    ```
 
-   Use the exact reference from the list. To reject it, add `--reject`. Treat the pending list as private because it contains work email addresses. If a claimant emailed a reference missing from the list, ask them to resubmit once the backend is available.
+   Use the exact reference from the list. To reject it, add `--reject`. Treat the pending list as private because it contains work email addresses. The claim form is the only intake: submitting it is the review request, and claimants are never asked to email a reference. A reference missing from the list was never recorded (for example the backend was down at submit time); ask the claimant to submit the form again.
+   
+   Associate claims carry `requires_licensure_proof` and the claimant's full license number in `licensure_proof_number`. Verify that number against the California board before approving. The approve script enforces the gate: it fails with `licensure_proof_required` when the stored proof is missing or is itself an associate registration, and the claim stays pending.
 5. Charging remains off until attorney review.
 
 ## Profile backend v2
 
 After the v1 migration, apply [the v2 migration](../supabase/migrations/20261126000000_therapist_backend_v2.sql) in coordination with the v2 app release. It removes the v1 direct profile read grant, including access to phone numbers before consent.
+
+After v2, apply [the associate claim gate migration](../supabase/migrations/20261130000000_associate_claim_gate.sql). It adds the licensure proof columns to therapist_claims and gates the claim decision function so associate claims cannot be approved without a stored full license proof. Applied to the live project on 2026-11-30.
 
 In **Storage → New bucket**, create `therapist-photos` as a public bucket with a 2 MB file limit and allowed MIME types `image/jpeg` and `image/png`. Give browser roles no object write policies for this bucket. The application authorizes each authenticated owner before writing through the service role. Photos are public once uploaded. Replacement removes the previous object when possible. Check for orphaned objects after storage errors.
 
