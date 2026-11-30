@@ -231,3 +231,11 @@ test("dashboard and public page both render the shared presentation", async () =
   assert.match(profilePage, /<ProfilePresentation provider=\{provider\} profile=\{overlay\} share \/>/);
   assert.doesNotMatch(view, /DashboardForm|getOverlaysByEmail/);
 });
+
+test("successful dashboard writes refresh the profile presentation", async () => {
+  const form = await read("src/app/therapists/dashboard/DashboardForm.tsx");
+  assert.match(form, /import \{ useRouter \} from "next\/navigation";/);
+  // Save, photo upload, and confirm-details each refresh the server-rendered
+  // profile above the form, so it never keeps showing the page-load copy.
+  assert.equal([...form.matchAll(/router\.refresh\(\)/g)].length, 3);
+});
