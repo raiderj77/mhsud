@@ -3,7 +3,7 @@ import { TherapistBreadcrumbs } from "@/components/TherapistBreadcrumbs";
 import { createMetadata } from "@/lib/metadata";
 import { getDirectoryStrength } from "@/lib/professionalServer";
 import { registryProviders, therapistSnapshot } from "@/lib/therapists";
-import { activeZipPrefix, LICENSE_NOTE, nameMatchScore, REGISTRY_URL, SPECIALTIES, therapistPath } from "@/lib/therapistsCore.mjs";
+import { activeZipPrefix, LICENSE_NOTE, matchesNpi, nameMatchScore, normalizeNpiQuery, REGISTRY_URL, SPECIALTIES, therapistPath } from "@/lib/therapistsCore.mjs";
 
 const PAGE_SIZE = 30;
 const cities = [...new Set(registryProviders.map(provider => provider.city))];
@@ -33,15 +33,17 @@ const browseGroups = [
 export const metadata = createMetadata({
   path: "/therapists",
   title: "California Therapist Directory",
-  description: "Search California therapist registry listings by provider name, practice city, ZIP code, and provider specialty.",
+  description: "Search California therapist registry listings by provider name, NPI number, practice city, ZIP code, and provider specialty.",
   robots: { index: registryProviders.length > 0, follow: true },
 });
 
-type Search = { name?: string; zip?: string; city?: string; specialty?: string; page?: string };
+type Search = { name?: string; npi?: string; zip?: string; city?: string; specialty?: string; page?: string };
 
 export default async function TherapistsPage({ searchParams }: { searchParams: Promise<Search> }) {
   const search = await searchParams;
   const nameQuery = (search.name ?? "").trim().slice(0, 80);
+  const npiInput = (search.npi ?? "").trim().slice(0, 30);
+  const npiQuery = normalizeNpiQuery(npiInput);
   const zipInput = (search.zip ?? "").trim().slice(0, 10);
   const zipPrefix = activeZipPrefix(zipInput);
   const city = cities.find(item => item === search.city) ?? "";
@@ -52,7 +54,15 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
     (!zipPrefix || (provider.zip ?? "").startsWith(zipPrefix))
   );
   const strength = await getDirectoryStrength();
-  if (nameQuery) {
+  if (npiQuery) {
+    // An NPI identifies exactly one provider, so it wins over the name
+    // field and the other filters.
+    matches = registryProviders.filter(provider => matchesNpi(provider.npi, npiQuery));
+  } else if (npiInput) {
+    // Something was typed in the NPI field but it is not a full 10 digit
+    // number, so no listing can match it.
+    matches = [];
+  } else if (nameQuery) {
     matches = matches
       .map(provider => ({ provider, score: nameMatchScore(provider.name, nameQuery) }))
       .filter(entry => entry.score > 0)
@@ -68,11 +78,17 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
   const requested = Number(search.page);
   const page = Number.isSafeInteger(requested) ? Math.max(1, Math.min(requested, pageCount)) : 1;
   const visible = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const noResultsMessage = npiQuery
+    ? "No provider with that NPI number. Check the number, or try searching by name."
+    : nameQuery && !npiInput
+      ? "No providers match that name. Check the spelling, or try searching by last name only."
+      : "No listings match these filters.";
   const selectClass = "mt-1 block min-h-[44px] w-full rounded-lg border border-neutral-400 bg-white px-3 text-neutral-900 dark:bg-neutral-900 dark:text-neutral-50";
 
   function pageLink(number: number) {
     const params = new URLSearchParams({ page: String(number) });
     if (nameQuery) params.set("name", nameQuery);
+    if (npiInput) params.set("npi", npiInput);
     if (zipPrefix) params.set("zip", zipPrefix);
     if (city) params.set("city", city);
     if (specialty) params.set("specialty", specialty);
@@ -122,14 +138,26 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
         </section>
       )}
       {cities.length > 0 && (
-        <form key={JSON.stringify([nameQuery, zipInput, city, specialty])} action="/therapists" method="get" className="mt-6 grid gap-4 sm:grid-cols-3">
-          <label className="block font-medium sm:col-span-3">
+        <form key={JSON.stringify([nameQuery, npiInput, zipInput, city, specialty])} action="/therapists" method="get" className="mt-6 grid gap-4 sm:grid-cols-3">
+          <label className="block font-medium sm:col-span-2">
             Provider name
             <input
               type="search"
               name="name"
               defaultValue={nameQuery}
-              placeholder="Search by name, for example Sinclair or Allison Sinclair"
+              placeholder="Search by last name or full name"
+              autoComplete="off"
+              className={selectClass}
+            />
+          </label>
+          <label className="block font-medium">
+            NPI number
+            <input
+              type="text"
+              name="npi"
+              defaultValue={npiInput}
+              placeholder="10-digit NPI number"
+              inputMode="numeric"
               autoComplete="off"
               className={selectClass}
             />
@@ -171,7 +199,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
       <section className="mt-8" aria-labelledby="listings">
         <h2 id="listings" className="scroll-mt-20 text-xl font-semibold">Provider listings</h2>
         {!cities.length ? <p className="mt-2">The registry snapshot has not been loaded yet.</p> : (
-          <p className="mt-2">{matches.length ? `${matches.length.toLocaleString()} listings. Page ${page} of ${pageCount}.` : nameQuery ? "No providers match that name. Check the spelling, or try searching by last name only." : "No listings match these filters."}</p>
+          <p className="mt-2">{matches.length ? `${matches.length.toLocaleString()} listings. Page ${page} of ${pageCount}.` : noResultsMessage}</p>
         )}
         {visible.length > 0 && (
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
