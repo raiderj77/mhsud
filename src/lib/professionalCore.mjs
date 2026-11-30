@@ -18,6 +18,73 @@ export function licenseMatchesCredential(credential, licenseNumber) {
     credential.toUpperCase().split(/[^A-Z0-9]+/).includes(number);
 }
 
+// Associate (pre-licensure) registrations in California carry one of these
+// prefixes. A full license number never starts with one of them.
+export const ASSOCIATE_LICENSE_PREFIXES = Object.freeze(["ASW", "AMFT", "APCC", "ACSW"]);
+
+const ASSOCIATE_CREDENTIAL_WORDS = new Set(["ASSOCIATE", "INTERN", "TRAINEE"]);
+
+/** True when a license or registration string is an associate registration, bare or fused with its number. */
+export function isAssociateRegistration(value) {
+  const cleaned = cleanLicenseNumber(value);
+  if (!cleaned) return false;
+  return ASSOCIATE_LICENSE_PREFIXES.some(prefix =>
+    cleaned === prefix ||
+    (cleaned.startsWith(prefix) && /^[0-9]+$/.test(cleaned.slice(prefix.length))));
+}
+
+/** True when a credential string marks an associate, intern, or trainee. */
+export function isAssociateCredential(credential) {
+  if (typeof credential !== "string") return false;
+  return credential.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean)
+    .some(token => ASSOCIATE_CREDENTIAL_WORDS.has(token) || token.endsWith("INTERN") || isAssociateRegistration(token));
+}
+
+/**
+ * True when a registry license field marks an associate registration, in any
+ * shape the registry carries: a prefixed number, or a word form such as
+ * "MFT INTERN# 71434", "MFTINTERN71434", "TRAINEE", or "ASSOCIATE".
+ */
+export function isAssociateLicenseField(value) {
+  if (isAssociateRegistration(value)) return true;
+  if (typeof value !== "string") return false;
+  const cleaned = cleanLicenseNumber(value);
+  return cleaned.includes("INTERN") || cleaned.includes("TRAINEE") || cleaned.includes("ASSOCIATE");
+}
+
+/**
+ * Classifies a directory listing as associate-level from its registry record.
+ * The weekly licensure job flips a listing out of associate status by updating
+ * the record's credential and registryLicenseNumbers once the provider is licensed.
+ * @param {{credential?: unknown, registryLicenseNumbers?: unknown}} listing
+ */
+export function isAssociateListing(listing) {
+  if (!listing || typeof listing !== "object") return false;
+  if (isAssociateCredential(listing.credential)) return true;
+  const numbers = Array.isArray(listing.registryLicenseNumbers) ? listing.registryLicenseNumbers : [];
+  return numbers.some(isAssociateLicenseField);
+}
+
+/** Returns the cleaned full license number when it works as licensure proof, else an empty string. */
+export function validateLicensureProof(value) {
+  const number = cleanLicenseNumber(value);
+  return number.length >= 4 && number.length <= 20 && !isAssociateLicenseField(number) ? number : "";
+}
+
+/**
+ * Claim gate: associate listings may be claimed only with a full license number
+ * supplied as proof. Non-associate listings keep the legacy optional behavior.
+ * @param {{credential?: unknown, registryLicenseNumbers?: unknown}} listing
+ * @param {unknown} licenseNumber the cleaned license number from validateClaim
+ */
+export function evaluateClaimGate(listing, licenseNumber) {
+  if (!isAssociateListing(listing)) return { associate: false, licensureProofNumber: "" };
+  const licensureProofNumber = validateLicensureProof(licenseNumber);
+  return licensureProofNumber
+    ? { associate: true, licensureProofNumber }
+    : { associate: true, licensureProofNumber: "", error: "associate_proof_required" };
+}
+
 function boundedText(value, max, pattern) {
   if (typeof value !== "string") return null;
   const text = value.trim();

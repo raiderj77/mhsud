@@ -111,8 +111,13 @@ NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_K
   licenseMatchesCredential(listing.credential, licenseNumber); when the backend is
   configured, insert a therapist_claims row (reference, slug, npi, work_email,
   license_number, license_match). When unconfigured, behave exactly as today.
-  A failed insert must NOT fail the request (log nothing, still return the reference):
-  the email fallback on the form remains the safety net during the pilot.
+  A failed insert must NOT fail the request (log nothing, still return the reference).
+  Submitting the form is the review request: the claimant is never asked to email
+  the reference. (Updated 2026-11-30: the email-the-reference step was removed.
+  The same change added the associate licensure gate: associate listings require
+  a full license number as proof, stored on the claim as
+  requires_licensure_proof and licensure_proof_number, and the decision function
+  refuses approval without it.)
 - Claim page copy: one added sentence is allowed: "Claims with a matching license
   number are verified first." Nothing else changes.
 
