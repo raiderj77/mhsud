@@ -16,18 +16,21 @@ test('location scope, transitive OR clustering, completeness primary and slug ti
   assert.equal(facilityPolicies([{ ...base, zip: '' }]).get('/b').index, false);
   assert.equal(facilityPolicies([{ ...base, careTypes: [] }]).get('/b').index, false);
 });
+// Counts re-settled 2026-11-30 for the canonical Census city cleanup: facility
+// cities are canonicalized at ingest, so same-city clustering and city page
+// thresholds moved. No facility records were added or removed (12,200 total).
 test('settled baked-data counts and every emitted facility canonical agree', () => {
   const policies = facilityPolicies(all), values = [...policies.values()];
-  assert.equal(values.filter(p => p.primary && p.clusterSize > 1).length, 554);
-  assert.equal(values.filter(p => !p.primary).length, 808);
-  assert.equal(values.filter(p => p.index).length, 11382);
+  assert.equal(values.filter(p => p.primary && p.clusterSize > 1).length, 557);
+  assert.equal(values.filter(p => !p.primary).length, 816);
+  assert.equal(values.filter(p => p.index).length, 11374);
   assert.equal(values.filter(p => p.primary && !p.complete).length, 10);
   for (const [path, p] of policies) { assert.equal(policies.get(p.canonical).primary, true); if (p.index) assert.equal(p.canonical, path); }
 });
 test('wave 1 threshold and complete directory URL allowlist', () => {
   const paths = directoryPaths(idx, all);
-  assert.equal(directoryPaths(idx, []).length, 1237);
-  assert.equal(paths.length, 12619);
+  assert.equal(directoryPaths(idx, []).length, 1229);
+  assert.equal(paths.length, 12603);
   assert.equal(new Set(paths).size, paths.length);
   assert.ok(paths.length < 45000);
   assert.ok(!paths.some(p => /\/(check|claim|report|api)(\/|$)/.test(p)));
