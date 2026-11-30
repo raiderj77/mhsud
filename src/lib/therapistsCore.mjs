@@ -131,3 +131,18 @@ export function activeZipPrefix(value) {
   const digits = clean(value).replace(/[^0-9]/g, "").slice(0, 5);
   return digits.length >= 3 ? digits : "";
 }
+
+// An NPI search activates only on a full 10 digit number. Non-digit
+// characters are stripped first, so 168-902-4218 and 168 902 4218 both
+// count. Anything shorter or longer is not an NPI query and returns "".
+export function normalizeNpiQuery(value) {
+  const digits = clean(value).replace(/[^0-9]/g, "");
+  return digits.length === 10 ? digits : "";
+}
+
+// Exact match on the provider's registry NPI field. Partial numbers
+// never match, so a 9 digit input cannot return a near miss.
+export function matchesNpi(providerNpi, query) {
+  const wanted = normalizeNpiQuery(query);
+  return wanted !== "" && clean(providerNpi) === wanted;
+}
