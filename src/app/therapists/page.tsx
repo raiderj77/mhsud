@@ -145,7 +145,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
               type="search"
               name="name"
               defaultValue={nameQuery}
-              placeholder="Search by name, for example Sinclair or Allison Sinclair"
+              placeholder="Search by last name or full name"
               autoComplete="off"
               className={selectClass}
             />
