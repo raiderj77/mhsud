@@ -73,3 +73,59 @@ export function validateClaim(body) {
   if (Object.hasOwn(body, "licenseNumber") && (licenseNumber.length < 4 || licenseNumber.length > 20)) return null;
   return PROFILE_SLUG.test(slug) && isValidWorkEmail(workEmail) ? { slug, workEmail, licenseNumber } : null;
 }
+
+const NAME_CREDENTIAL_TOKENS = new Set([
+  "lmft", "lcsw", "lpcc", "lpc", "lcpc", "mft", "msw", "apcc", "amft", "acsw",
+  "phd", "psyd", "md", "do", "edd", "dr",
+]);
+
+export function nameTokens(value) {
+  return clean(value)
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .split(" ")
+    .filter(Boolean);
+}
+
+export function nameQueryTokens(value) {
+  return nameTokens(value).filter(token => !NAME_CREDENTIAL_TOKENS.has(token));
+}
+
+// Scores how well a provider name matches a free-text name query.
+// Returns -1 when the query has name tokens and none match, 0 when the
+// query carries no name tokens at all (empty input), and 1 to 4 for a
+// match, higher is a closer match. Every query token must prefix-match a
+// distinct name token, so partial names and swapped name order still hit.
+export function nameMatchScore(providerName, query) {
+  if (!nameTokens(query).length) return 0;
+  const wanted = nameQueryTokens(query);
+  if (!wanted.length) return -1;
+  const actual = nameTokens(providerName);
+  if (!actual.length) return -1;
+  const used = new Set();
+  for (const token of wanted) {
+    const hit = actual.findIndex((candidate, index) => !used.has(index) && candidate.startsWith(token));
+    if (hit === -1) return -1;
+    used.add(hit);
+  }
+  const joinedQuery = wanted.join(" ");
+  const joinedName = actual.join(" ");
+  if (joinedName === joinedQuery) return 4;
+  if (joinedName.startsWith(joinedQuery)) return 3;
+  if (wanted.length === 1 && actual[actual.length - 1].startsWith(wanted[0])) return 3;
+  if (joinedName.includes(joinedQuery)) return 2;
+  return 1;
+}
+
+export function matchesName(providerName, query) {
+  return nameMatchScore(providerName, query) >= 0;
+}
+
+// A ZIP filter only activates at 3 or more digits; 3 and 4 digit input
+// prefix-matches the registry ZIP, which works as an area search.
+export function activeZipPrefix(value) {
+  const digits = clean(value).replace(/[^0-9]/g, "").slice(0, 5);
+  return digits.length >= 3 ? digits : "";
+}
