@@ -37,7 +37,19 @@ export function isAssociateRegistration(value) {
 export function isAssociateCredential(credential) {
   if (typeof credential !== "string") return false;
   return credential.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean)
-    .some(token => ASSOCIATE_CREDENTIAL_WORDS.has(token) || isAssociateRegistration(token));
+    .some(token => ASSOCIATE_CREDENTIAL_WORDS.has(token) || token.endsWith("INTERN") || isAssociateRegistration(token));
+}
+
+/**
+ * True when a registry license field marks an associate registration, in any
+ * shape the registry carries: a prefixed number, or a word form such as
+ * "MFT INTERN# 71434", "MFTINTERN71434", "TRAINEE", or "ASSOCIATE".
+ */
+export function isAssociateLicenseField(value) {
+  if (isAssociateRegistration(value)) return true;
+  if (typeof value !== "string") return false;
+  const cleaned = cleanLicenseNumber(value);
+  return cleaned.includes("INTERN") || cleaned.includes("TRAINEE") || cleaned.includes("ASSOCIATE");
 }
 
 /**
@@ -50,13 +62,13 @@ export function isAssociateListing(listing) {
   if (!listing || typeof listing !== "object") return false;
   if (isAssociateCredential(listing.credential)) return true;
   const numbers = Array.isArray(listing.registryLicenseNumbers) ? listing.registryLicenseNumbers : [];
-  return numbers.some(isAssociateRegistration);
+  return numbers.some(isAssociateLicenseField);
 }
 
 /** Returns the cleaned full license number when it works as licensure proof, else an empty string. */
 export function validateLicensureProof(value) {
   const number = cleanLicenseNumber(value);
-  return number.length >= 4 && number.length <= 20 && !isAssociateRegistration(number) ? number : "";
+  return number.length >= 4 && number.length <= 20 && !isAssociateLicenseField(number) ? number : "";
 }
 
 /**

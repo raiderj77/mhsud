@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   evaluateClaimGate,
   isAssociateCredential,
+  isAssociateLicenseField,
   isAssociateListing,
   isAssociateRegistration,
   validateLicensureProof,
@@ -16,6 +17,12 @@ const dualFusedShape = { credential: "AMFT154471 APCC19081", registryLicenseNumb
 const blankCredentialShape = { credential: "", registryLicenseNumbers: ["ASW133629"] };
 const degreeOnlyShape = { credential: "MSW", registryLicenseNumbers: ["ASW95768"] };
 const wordFormShape = { credential: "Registered Associate Clinical Social Worker", registryLicenseNumbers: [] };
+const internLicenseShape = { credential: "", registryLicenseNumbers: ["MFT INTERN# 71434"] };
+const associateWordShape = { credential: "", registryLicenseNumbers: ["ASSOCIATE"] };
+const fusedInternCredentialShape = { credential: "MFTINTERN", registryLicenseNumbers: [] };
+const fusedInternLicenseShape = { credential: "", registryLicenseNumbers: ["MFTINTERN71434"] };
+const traineeLicenseShape = { credential: "", registryLicenseNumbers: ["TRAINEE"] };
+const degreeShape = { credential: "ASSOCIATES DEGREE", registryLicenseNumbers: [] };
 const lcswShape = { credential: "LCSW", registryLicenseNumbers: ["123456"] };
 const lmftShape = { credential: "LMFT", registryLicenseNumbers: ["LMFT98765"] };
 const sapnaShape = { credential: "LPCC, SUDCC", registryLicenseNumbers: ["9241", "LPCC9241"] };
@@ -41,19 +48,35 @@ test("associate credentials are recognized as tokens, fused tokens, and word for
 });
 
 test("listings classify as associate from credential or registration numbers", () => {
-  for (const listing of [haylieShape, fusedShape, dualFusedShape, blankCredentialShape, degreeOnlyShape, wordFormShape]) {
+  for (const listing of [haylieShape, fusedShape, dualFusedShape, blankCredentialShape, degreeOnlyShape, wordFormShape,
+    internLicenseShape, associateWordShape, fusedInternCredentialShape, fusedInternLicenseShape, traineeLicenseShape]) {
     assert.equal(isAssociateListing(listing), true, JSON.stringify(listing));
   }
-  for (const listing of [lcswShape, lmftShape, sapnaShape, jasonShape, blankShape, null, undefined, {}]) {
+  for (const listing of [lcswShape, lmftShape, sapnaShape, jasonShape, blankShape, degreeShape, null, undefined, {}]) {
     assert.equal(isAssociateListing(listing), false, JSON.stringify(listing));
   }
+});
+
+test("registry license fields recognize associate word forms in every registry shape", () => {
+  for (const value of ["MFT INTERN# 71434", "MFTINTERN71434", "71434 INTERN", "INTERN", "TRAINEE", "ASSOCIATE", "REGISTERED INTERN 123456", "ASW90901"]) {
+    assert.equal(isAssociateLicenseField(value), true, value);
+  }
+  for (const value of ["", "123456", "LCSW123456", "LPCC9241", "R1206980715", "NONE", "PENDING", undefined, null]) {
+    assert.equal(isAssociateLicenseField(value), false, String(value));
+  }
+  assert.deepEqual(evaluateClaimGate(internLicenseShape, ""), {
+    associate: true, licensureProofNumber: "", error: "associate_proof_required",
+  });
+  assert.deepEqual(evaluateClaimGate(associateWordShape, "ASSOCIATE"), {
+    associate: true, licensureProofNumber: "", error: "associate_proof_required",
+  });
 });
 
 test("licensure proof accepts full license numbers and rejects associate registrations", () => {
   assert.equal(validateLicensureProof("123456"), "123456");
   assert.equal(validateLicensureProof("LCSW 123456"), "LCSW123456");
   assert.equal(validateLicensureProof("lmft-98765"), "LMFT98765");
-  for (const value of ["", "123", "ASW90901", "asw117207", "AMFT154471", "x".repeat(21), undefined, null]) {
+  for (const value of ["", "123", "ASW90901", "asw117207", "AMFT154471", "ASSOCIATE", "MFT INTERN 71434", "TRAINEE", "x".repeat(21), undefined, null]) {
     assert.equal(validateLicensureProof(value), "", String(value));
   }
 });

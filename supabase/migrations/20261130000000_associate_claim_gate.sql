@@ -31,6 +31,8 @@ begin
     if claim.licensure_proof_number = ''
       or upper(regexp_replace(claim.licensure_proof_number, '[^a-zA-Z0-9]', '', 'g'))
         ~ '^(ASW|AMFT|APCC|ACSW)[0-9]*$'
+      or upper(regexp_replace(claim.licensure_proof_number, '[^a-zA-Z0-9]', '', 'g'))
+        ~ '(INTERN|TRAINEE|ASSOCIATE)'
     then return 'licensure_proof_required'; end if;
   end if;
 
