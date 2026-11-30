@@ -47,7 +47,7 @@ export interface OwnerProfile extends PublicProfile {
   availability_confirmed_at: string;
 }
 
-type Claim = { reference: string; slug: string; npi: string; work_email: string; license_number: string; license_match: boolean };
+type Claim = { reference: string; slug: string; npi: string; work_email: string; license_number: string; license_match: boolean; requires_licensure_proof: boolean; licensure_proof_number: string };
 type ClaimSummary = Pick<Claim, "reference" | "slug"> & { status: "pending" | "approved" | "rejected"; created_at: string };
 type OverlayFields = Partial<Omit<OwnerProfile, "slug" | "npi" | "updated_at">>;
 
