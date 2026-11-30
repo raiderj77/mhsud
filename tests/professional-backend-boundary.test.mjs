@@ -30,17 +30,19 @@ test("unconfigured backend exits before data operations and shows notices", asyn
 test("every listing uses the overlay for claimed presentation and renders the registry credential verbatim", async () => {
   const profile = await read("src/app/therapists/[slug]/page.tsx");
   assert.match(profile, /if \(!provider\) notFound\(\);\s*const overlay = await getProfileOverlay\(provider.slug\);/);
-  assert.match(profile, /\{overlay && <ContactCard profile=\{overlay\} \/>\}/);
-  assert.match(profile, /overlay \? "Claimed listing" : "Unclaimed listing"/);
+  assert.match(profile, /<ProfilePresentation provider=\{provider\} profile=\{overlay\} share \/>/);
   assert.match(profile, /\{!overlay && <Link href=\{`\/therapists\/claim\?/);
-  assert.match(profile, /<dt className="font-medium">Credentials on file<\/dt><dd>\{provider\.credential\}<\/dd>/);
+  const view = await read("src/app/therapists/ProfileView.tsx");
+  assert.match(view, /\{profile && <ContactCard profile=\{profile\} \/>\}/);
+  assert.match(view, /profile \? "Claimed listing" : "Unclaimed listing"/);
+  assert.match(view, /<dt className="font-medium">Credentials on file<\/dt><dd>\{provider\.credential\}<\/dd>/);
   const server = await read("src/lib/professionalServer.ts");
   assert.match(server, /function getProfileOverlay[\s\S]*service\(\)\.from\("therapist_profiles"\)\.select\(profileColumns\)/);
 });
 
 test("dashboard offers the profile editor regardless of the registry credential", async () => {
   const dashboard = await read("src/app/therapists/dashboard/page.tsx");
-  assert.match(dashboard, /View public listing<\/Link>\s*<DashboardForm overlay=\{overlay\} staleBefore=\{staleBefore\} \/>/);
+  assert.match(dashboard, /View your public profile<\/Link>\s*<ProfilePresentation provider=\{listing\} profile=\{publicProfile\} \/>\s*<DashboardForm overlay=\{overlay\} staleBefore=\{staleBefore\} \/>/);
   assert.doesNotMatch(dashboard, /listing\.credential|registry credential display is reviewed/);
 });
 
@@ -65,7 +67,7 @@ test("rendered profile and dashboard data use projections that exclude private c
   assert.match(dashboard, /claims\.map\(claim => <li key=\{claim\.reference\}>\{statusLabels\[claim\.status\]\} · \{claim\.reference\}<\/li>\)/);
   const markup = dashboard.slice(dashboard.indexOf("return (\n"));
   assert.doesNotMatch(markup, /\{\s*(?:email|user)(?:\s*[}.])|\b(?:owner_email|work_email|license_number|licenseNumber)\b/);
-  for (const file of ["[slug]/page.tsx", "[slug]/card/route.tsx", "ProfileActions.tsx"]) {
+  for (const file of ["[slug]/page.tsx", "[slug]/card/route.tsx", "ProfileActions.tsx", "ProfileView.tsx"]) {
     assert.doesNotMatch(await read("src/app/therapists/" + file), /\b(?:owner_email|work_email|license_number)\b/);
   }
 });

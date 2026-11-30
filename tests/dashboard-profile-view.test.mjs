@@ -1,0 +1,233 @@
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+import test, { after, before } from "node:test";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import ts from "typescript";
+import { validateProfileEdit, visibleContact } from "../src/lib/professionalCore.mjs";
+
+const run = promisify(execFile);
+const read = relative => readFile(new URL(`../${relative}`, import.meta.url), "utf8");
+const repoRoot = fileURLToPath(new URL("../", import.meta.url));
+const srcRoot = path.join(repoRoot, "src");
+
+// The dashboard edit screen and the public profile page render one shared
+// component, ProfilePresentation. These tests render that exact component to
+// HTML (TypeScript transpiled with the repo's own typescript, network and
+// session plumbing stubbed, none of which runs during rendering) with fixture
+// data shaped like an approved profile, in the shape the dashboard passes it.
+
+const stubSpecifiers = new Map([
+  ["server-only", "export default {};\n"],
+  ["next/headers", "export async function cookies() { throw new Error('stubbed in tests'); }\nexport async function headers() { throw new Error('stubbed in tests'); }\n"],
+  ["@supabase/ssr", "export function createServerClient() { throw new Error('stubbed in tests'); }\n"],
+  ["@supabase/supabase-js", "export function createClient() { throw new Error('stubbed in tests'); }\n"],
+]);
+
+let outRoot;
+let entryPath;
+const emitted = new Map();
+
+async function resolveSource(spec, fromFile) {
+  const base = spec.startsWith("@/") ? path.join(srcRoot, spec.slice(2)) : path.resolve(path.dirname(fromFile), spec);
+  for (const candidate of [base, `${base}.tsx`, `${base}.ts`, `${base}.mjs`, `${base}.js`,
+    path.join(base, "index.tsx"), path.join(base, "index.ts"), path.join(base, "index.mjs")]) {
+    if (existsSync(candidate) && !candidate.endsWith(".json")) return candidate;
+  }
+  return null;
+}
+
+async function emit(sourcePath) {
+  if (emitted.has(sourcePath)) return emitted.get(sourcePath);
+  const outPath = path.join(outRoot, path.relative(srcRoot, sourcePath).replace(/\.(tsx?|mjs|js)$/, ".mjs"));
+  emitted.set(sourcePath, outPath);
+  let code = await readFile(sourcePath, "utf8");
+  if (!sourcePath.endsWith(".mjs")) {
+    code = ts.transpileModule(code, {
+      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
+    }).outputText;
+  }
+  const specifiers = [...code.matchAll(/(?:from\s+|import\s+)["']([^"']+)["']/g)].map(match => match[1]);
+  for (const spec of new Set(specifiers)) {
+    let target;
+    if (stubSpecifiers.has(spec)) {
+      target = path.join(outRoot, "stubs", `${spec.replace(/[^a-z0-9]+/gi, "-")}.mjs`);
+      await mkdir(path.dirname(target), { recursive: true });
+      await writeFile(target, stubSpecifiers.get(spec));
+    } else if (spec.endsWith(".json")) {
+      // The directory snapshot only supplies the "Data retrieved" line to this
+      // component; the provider under test arrives as a prop.
+      target = path.join(outRoot, "stubs", "snapshot.mjs");
+      await mkdir(path.dirname(target), { recursive: true });
+      await writeFile(target, "export default { generatedAt: '2026-11-30', source: 'nppes-registry', providers: [] };\n");
+    } else if (spec.startsWith("@/") || spec.startsWith(".")) {
+      const resolved = await resolveSource(spec, sourcePath);
+      assert.ok(resolved, `cannot resolve ${spec} from ${sourcePath}`);
+      target = await emit(resolved);
+    } else {
+      continue;
+    }
+    const relative = `./${path.relative(path.dirname(outPath), target).replaceAll(path.sep, "/")}`;
+    code = code.replaceAll(`"${spec}"`, `"${relative}"`).replaceAll(`'${spec}'`, `"${relative}"`);
+  }
+  await mkdir(path.dirname(outPath), { recursive: true });
+  await writeFile(outPath, code);
+  return outPath;
+}
+
+before(async () => {
+  outRoot = await mkdtemp(path.join(repoRoot, "tests", ".profile-view-"));
+  const viewPath = await emit(path.join(srcRoot, "app", "therapists", "ProfileView.tsx"));
+  entryPath = path.join(outRoot, "entry.mjs");
+  await writeFile(entryPath, [
+    `import { readFileSync } from "node:fs";`,
+    `import { createElement } from "react";`,
+    `import { renderToString } from "react-dom/server";`,
+    `import { ProfilePresentation } from "./${path.relative(outRoot, viewPath).replaceAll(path.sep, "/")}";`,
+    `const fixture = JSON.parse(readFileSync(process.argv[2], "utf8"));`,
+    `process.stdout.write(renderToString(createElement(ProfilePresentation, fixture)));`,
+  ].join("\n"));
+});
+
+after(async () => {
+  await rm(outRoot, { recursive: true, force: true });
+});
+
+async function render(fixture) {
+  const fixturePath = path.join(outRoot, `fixture-${process.hrtime.bigint()}.json`);
+  await writeFile(fixturePath, JSON.stringify(fixture));
+  const { stdout } = await run(process.execPath, [entryPath, fixturePath], { maxBuffer: 16 * 1024 * 1024 });
+  // React SSR separates adjacent text expressions with comments; strip them
+  // so assertions read the page as a visitor does.
+  return stdout.replaceAll("<!-- -->", "");
+}
+
+// Fixtures shaped like the real records: the directory listing for Jason's
+// approved claim and the therapist_profiles row behind it.
+const provider = {
+  npi: "1689024218",
+  slug: "jason-ramirez-1689024218",
+  name: "JASON RAMIREZ",
+  credential: "RADT-1",
+  city: "Salinas",
+  state: "CA",
+  zip: "93901",
+  phone: "8317894938",
+  specialties: ["Counselor"],
+  registryLicenseNumbers: ["R-1206980715"],
+  listingSource: "nppes",
+};
+
+const ownerRow = {
+  slug: provider.slug,
+  npi: provider.npi,
+  phone: "8317894938",
+  website: "",
+  bio: "Counselor in Salinas.",
+  insurances: ["Aetna"],
+  languages: ["English"],
+  session_fee: "$150",
+  telehealth: true,
+  accepting_new: true,
+  updated_at: "2026-11-30T00:00:00.000Z",
+  photo_path: "",
+  public_email: "hello@example.com",
+  show_phone: true,
+  show_email: false,
+  specialties: ["Addiction counseling"],
+  approaches: [],
+  populations: [],
+  years_in_practice: 9,
+  education: "",
+  office_area: "",
+  in_person: false,
+  fee_confirmed_at: "2026-11-30T00:00:00.000Z",
+  availability_confirmed_at: "2026-11-30T00:00:00.000Z",
+};
+
+// The dashboard shapes the owner row for public view with the same helper
+// getProfileOverlay applies for the public page.
+function asPublic(row) {
+  const contact = visibleContact(row);
+  return { ...row, phone: contact.phone, public_email: contact.email };
+}
+
+test("the dashboard edit screen profile is the public profile presentation", async () => {
+  const html = await render({ provider, profile: asPublic(ownerRow) });
+  assert.ok(html.includes("JASON RAMIREZ"));
+  assert.ok(html.includes("Salinas, California"));
+  assert.ok(html.includes("Contact and availability"));
+  assert.ok(html.includes("Counselor in Salinas."));
+  assert.ok(html.includes("Addiction counseling"));
+  assert.ok(html.includes("Insurance accepted"));
+  assert.ok(html.includes("Aetna"));
+  assert.ok(html.includes("Session fee"));
+  assert.ok(html.includes("$150"));
+  assert.ok(html.includes("Years in practice"));
+  assert.ok(html.includes("Accepting new patients"));
+  assert.ok(html.includes('href="tel:8317894938"'));
+  assert.ok(html.includes("Credentials on file"));
+  assert.ok(html.includes("RADT-1"));
+  assert.ok(html.includes("R-1206980715"));
+  assert.ok(html.includes("provider-view/1689024218"));
+  assert.match(html, />Claimed listing</);
+  assert.doesNotMatch(html, />Unclaimed listing</);
+  // Contact hidden by the owner's own toggles stays hidden in the preview.
+  assert.ok(!html.includes("hello@example.com"));
+  assert.ok(!html.includes("mailto:"));
+  // The dashboard never renders the public share controls or records a view.
+  assert.ok(!html.includes("Copy profile link"));
+});
+
+test("an unclaimed listing renders the registry section without a contact card", async () => {
+  const html = await render({ provider, profile: null });
+  assert.ok(html.includes("What the registry shows"));
+  assert.match(html, />Unclaimed listing</);
+  assert.ok(!html.includes("Contact and availability"));
+});
+
+test("a saved edit round-trips into the rendered profile", async () => {
+  const edit = validateProfileEdit({
+    slug: provider.slug,
+    bio: "Updated bio.",
+    sessionFee: "$175",
+    acceptingNew: false,
+    insurances: ["Aetna", "Cigna"],
+    show_phone: false,
+  });
+  assert.ok(edit);
+  // Mirror the profile API route's mapping from validated edit to stored row.
+  const routeFields = { ...edit };
+  delete routeFields.slug;
+  const sessionFee = routeFields.sessionFee;
+  delete routeFields.sessionFee;
+  const acceptingNew = routeFields.acceptingNew;
+  delete routeFields.acceptingNew;
+  delete routeFields.years_in_practice;
+  const saved = {
+    ...ownerRow, ...routeFields,
+    ...(sessionFee !== undefined ? { session_fee: sessionFee } : {}),
+    ...(acceptingNew !== undefined ? { accepting_new: acceptingNew } : {}),
+  };
+  const html = await render({ provider, profile: asPublic(saved) });
+  assert.ok(html.includes("Updated bio."));
+  assert.ok(html.includes("$175"));
+  assert.ok(html.includes("Cigna"));
+  assert.ok(!html.includes("Accepting new patients"));
+  assert.ok(!html.includes("tel:"));
+});
+
+test("dashboard and public page both render the shared presentation", async () => {
+  const dashboard = await read("src/app/therapists/dashboard/page.tsx");
+  const profilePage = await read("src/app/therapists/[slug]/page.tsx");
+  const view = await read("src/app/therapists/ProfileView.tsx");
+  assert.match(dashboard, /const contact = visibleContact\(overlay\);/);
+  assert.match(dashboard, /<ProfilePresentation provider=\{listing\} profile=\{publicProfile\} \/>/);
+  assert.ok(dashboard.indexOf("<ProfilePresentation") < dashboard.indexOf("<DashboardForm"));
+  assert.match(dashboard, /View your public profile<\/Link>/);
+  assert.match(profilePage, /<ProfilePresentation provider=\{provider\} profile=\{overlay\} share \/>/);
+  assert.doesNotMatch(view, /DashboardForm|getOverlaysByEmail/);
+});
