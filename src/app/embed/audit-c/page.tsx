@@ -3,9 +3,10 @@ import { AUDITCClient } from "../../audit-c-alcohol-screen/AUDITCClient";
 
 // Free embeddable version of the AUDIT-C screen whose main page is
 // /audit-c-alcohol-screen. It renders the exact same client component, so the
-// questions, scoring, and privacy behavior are identical: answers are scored
-// in the visitor's browser and are never sent to or stored by MindCheck
-// Tools. Framing is opened for this path only in next.config.mjs. The
+// questions, scoring, and privacy behavior are identical: answers and
+// scores are processed locally in the visitor's browser and are not
+// intentionally sent to MindCheck Tools. Framing is opened for this path
+// only in next.config.mjs. The
 // AUDIT-C is a WHO instrument held under a noncommercial boundary, so this
 // embed is free and stays separate from any paid product.
 
@@ -21,7 +22,7 @@ const EMBED_FAQ_DATA = [
 export const metadata: Metadata = {
   title: "AUDIT-C Alcohol Screen (Embed) | MindCheck Tools",
   description:
-    "Free embeddable AUDIT-C alcohol screening from MindCheck Tools. Three questions, scored in your browser. Answers are never sent or stored.",
+    "Free embeddable AUDIT-C alcohol screening from MindCheck Tools. Three questions, scored locally in your browser. Screening answers are not intentionally sent to MindCheck Tools.",
   robots: { index: false, follow: false },
   alternates: { canonical: "/audit-c-alcohol-screen" },
 };
