@@ -22,7 +22,7 @@ test("unconfigured backend exits before data operations and shows notices", asyn
   assert.match(server, /if \(!isProfessionalBackendConfigured\(\)\) return null;\s*try \{\s*return await operation\(\);\s*\} catch \{\s*return null;/);
   assert.match(server, /function insertClaim\(claim: Claim\) \{\s*return safely\(/);
   const signIn = await read("src/app/therapists/sign-in/page.tsx");
-  assert.match(signIn, /isProfessionalBackendConfigured\(\) \? <SignInForm \/> : <p>Professional sign-in opens shortly\.<\/p>/);
+  assert.match(signIn, /isProfessionalBackendConfigured\(\) \? \(\s*<SignInForm linkError=\{params\.error === "link"\} \/>\s*\) : \(\s*<p>Professional sign-in opens shortly\.<\/p>\s*\)/);
   const dashboard = await read("src/app/therapists/dashboard/page.tsx");
   assert.match(dashboard, /if \(!isProfessionalBackendConfigured\(\)\) \{\s*return \(\s*<div[^>]*>\s*<h1[^>]*>Therapist dashboard<\/h1>\s*<p[^>]*>The professional dashboard opens shortly\.<\/p>/);
 });
