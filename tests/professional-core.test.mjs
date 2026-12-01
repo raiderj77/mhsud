@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { LOCKED_FIELDS, MODALITIES, availabilityDisplay, formatFeeAmount, licenseMatchesCredential, modalityDisplay, profileStrength, registryDisplay, specialtyFeeDisplay, validateProfileEdit, visibleContact } from "../src/lib/professionalCore.mjs";
+import { LOCKED_FIELDS, MODALITIES, availabilityDisplay, availabilityFreshness, formatFeeAmount, hasDetailFilters, licenseMatchesCredential, matchesDetailFilters, modalityDisplay, parseDetailFilters, profileFees, profileStrength, registryDisplay, specialtyFeeDisplay, validateProfileEdit, verificationReceipt, visibleContact } from "../src/lib/professionalCore.mjs";
 import { validateClaim } from "../src/lib/therapistsCore.mjs";
 
 const slug = "fixture-listing-1000000001";
@@ -178,6 +178,132 @@ test("fee display shapes rows and formats amounts", () => {
   }]);
   assert.deepEqual(specialtyFeeDisplay({ specialty_fees: [] }), []);
   assert.deepEqual(specialtyFeeDisplay(null), []);
+});
+
+test("verification receipt renders only from recorded claim evidence", () => {
+  const provider = { credential: "RADT-1", registryLicenseNumbers: ["R-1206980715"] };
+  assert.equal(verificationReceipt(provider, null), null);
+  assert.equal(verificationReceipt(provider, { license_verified_at: null, verification_basis: "manual_review" }), null);
+  assert.equal(verificationReceipt(provider, { license_verified_at: "2026-12-01T05:17:46.967Z", verification_basis: null }), null);
+  assert.equal(verificationReceipt(provider, { license_verified_at: "2026-12-01T05:17:46.967Z", verification_basis: "bogus" }), null);
+  assert.equal(verificationReceipt(provider, { license_verified_at: "not-a-date", verification_basis: "manual_review" }), null);
+});
+
+test("verification receipt names an authority only when the credential derives it", () => {
+  const at = "2026-12-01T05:17:46.967Z";
+  // Jason's shape: a RADT claim approved after manual review, no license
+  // number on the claim. The receipt says exactly that, dates the approval
+  // in Pacific time, and points at CCAPP, never an invented board.
+  assert.deepEqual(verificationReceipt(
+    { credential: "RADT-1", registryLicenseNumbers: ["R-1206980715"] },
+    { license_verified_at: at, verification_basis: "manual_review", credential_override: null, license_override: null },
+  ), {
+    title: "Claim verification",
+    basisLine: "This listing was claimed and approved after manual review.",
+    sourceLine: "Licensing authority: CCAPP Credentialing",
+    sourceUrl: "https://ccappcredentialing.org/verify-credential/",
+    sourceLinkLabel: "Check the current credential status",
+    dateVerb: "Approved",
+    dateLabel: "November 30, 2026",
+    cadenceLine: null,
+  });
+  const bbs = verificationReceipt(
+    { credential: "LCSW 12345", registryLicenseNumbers: ["12345"] },
+    { license_verified_at: at, verification_basis: "license_number", credential_override: null, license_override: null },
+  );
+  assert.equal(bbs?.title, "License verification");
+  assert.equal(bbs?.sourceLine, "Licensing authority: California Board of Behavioral Sciences");
+  assert.equal(bbs?.sourceUrl, "https://search.dca.ca.gov/");
+  assert.equal(bbs?.dateVerb, "Verified");
+  assert.equal(bbs?.cadenceLine, null);
+  const proof = verificationReceipt(
+    { credential: "LMFT", registryLicenseNumbers: [] },
+    { license_verified_at: at, verification_basis: "licensure_proof", credential_override: null, license_override: null },
+  );
+  assert.equal(proof?.cadenceLine, "License status is re-checked weekly.");
+  const psych = verificationReceipt(
+    { credential: "PSYCHOLOGIST", registryLicenseNumbers: [] },
+    { license_verified_at: at, verification_basis: "license_number", credential_override: null, license_override: null },
+  );
+  assert.equal(psych?.sourceLine, "Licensing authority: California Board of Psychology");
+  // No derivable authority: the honest generic line and the DCA search.
+  const generic = verificationReceipt(
+    { credential: "Counselor", registryLicenseNumbers: [] },
+    { license_verified_at: at, verification_basis: "license_number", credential_override: null, license_override: null },
+  );
+  assert.equal(generic?.sourceLine, "License verified against California licensing records");
+  assert.equal(generic?.sourceUrl, "https://search.dca.ca.gov/");
+});
+
+test("availability freshness asserts a status for 90 days, then decays", () => {
+  const now = new Date("2026-11-30T12:00:00.000Z");
+  const fresh = availabilityFreshness(
+    { availability_status: "accepting", accepting_new: false, availability_confirmed_at: "2026-11-15T12:00:00.000Z" }, now);
+  assert.deepEqual(fresh, { state: "fresh", label: "Accepting new patients", confirmedLabel: "Confirmed Nov 2026" });
+  // Exactly 90 days old is still fresh; one hour past it is stale.
+  assert.equal(availabilityFreshness(
+    { availability_status: "waitlist", accepting_new: false, availability_confirmed_at: "2026-09-01T12:00:00.000Z" }, now).state, "fresh");
+  assert.deepEqual(availabilityFreshness(
+    { availability_status: "waitlist", accepting_new: false, availability_confirmed_at: "2026-09-01T11:00:00.000Z" }, now),
+    { state: "stale", label: "Availability not recently confirmed", confirmedLabel: "" });
+  // No confirmation on record decays the same way; the data itself is kept.
+  assert.equal(availabilityFreshness(
+    { availability_status: "accepting", accepting_new: true, availability_confirmed_at: null }, now).state, "stale");
+  // The legacy flag asserts too, and decays by the same rule.
+  assert.equal(availabilityFreshness(
+    { availability_status: null, accepting_new: true, availability_confirmed_at: "2026-11-29T12:00:00.000Z" }, now).label,
+    "Accepting new patients");
+  // Nothing set means nothing shown, fresh or not.
+  assert.deepEqual(availabilityFreshness(
+    { availability_status: null, accepting_new: false, availability_confirmed_at: "2026-11-29T12:00:00.000Z" }, now),
+    { state: "none", label: "", confirmedLabel: "" });
+});
+
+test("detail filters parse strictly and report whether any is on", () => {
+  const off = parseDetailFilters({});
+  assert.deepEqual(off, {
+    insurance: "", language: "", modality: "", feeMin: null, feeMax: null, telehealth: false, availability: "",
+  });
+  assert.equal(hasDetailFilters(off), false);
+  // Unknown modality and availability values turn the filter off, never widen it.
+  assert.equal(hasDetailFilters(parseDetailFilters({ modality: "reiki" })), false);
+  assert.equal(hasDetailFilters(parseDetailFilters({ availability: "open" })), false);
+  assert.equal(hasDetailFilters(parseDetailFilters({ telehealth: "true" })), false);
+  const on = parseDetailFilters({ modality: "emdr", fee_min: "100", fee_max: "bogus", telehealth: "1", availability: "waitlist" });
+  assert.deepEqual(on, {
+    insurance: "", language: "", modality: "emdr", feeMin: 100, feeMax: null, telehealth: true, availability: "waitlist",
+  });
+  assert.equal(hasDetailFilters(on), true);
+});
+
+test("detail filters match claimed overlay data, fees across rows and the legacy fee", () => {
+  const profile = {
+    insurances: ["Aetna"], languages: ["English", "Spanish"], modalities: ["emdr"],
+    specialty_fees: [{ modality: "emdr", amount: 200, note: "" }], session_fee: "$150",
+    telehealth: true, accepting_new: false, availability_status: "waitlist",
+  };
+  const only = patch => parseDetailFilters(patch);
+  assert.equal(matchesDetailFilters(profile, only({ insurance: "aetna" })), true);
+  assert.equal(matchesDetailFilters(profile, only({ insurance: "Cigna" })), false);
+  assert.equal(matchesDetailFilters(profile, only({ language: "spanish" })), true);
+  assert.equal(matchesDetailFilters(profile, only({ modality: "emdr" })), true);
+  assert.equal(matchesDetailFilters(profile, only({ modality: "cbt" })), false);
+  assert.equal(matchesDetailFilters(profile, only({ telehealth: "1" })), true);
+  assert.equal(matchesDetailFilters({ ...profile, telehealth: false }, only({ telehealth: "1" })), false);
+  assert.equal(matchesDetailFilters(profile, only({ availability: "waitlist" })), true);
+  assert.equal(matchesDetailFilters(profile, only({ availability: "accepting" })), false);
+  // The legacy flag still reads as accepting when no status is set.
+  assert.equal(matchesDetailFilters(
+    { ...profile, availability_status: null, accepting_new: true }, only({ availability: "accepting" })), true);
+  // Fees: the $200 row and the $150 legacy fee both count.
+  assert.deepEqual(profileFees(profile), [200, 150]);
+  assert.equal(matchesDetailFilters(profile, only({ fee_min: "175" })), true);
+  assert.equal(matchesDetailFilters(profile, only({ fee_min: "155", fee_max: "190" })), false);
+  assert.equal(matchesDetailFilters(profile, only({ fee_max: "150" })), true);
+  // A profile with no fee anywhere cannot match a fee filter.
+  assert.equal(matchesDetailFilters(
+    { ...profile, specialty_fees: [], session_fee: "Sliding scale" }, only({ fee_max: "500" })), false);
+  assert.deepEqual(profileFees({ specialty_fees: [], session_fee: "$1,200" }), [1200]);
 });
 
 test("contact display requires both the saved value and explicit opt-in", () => {
