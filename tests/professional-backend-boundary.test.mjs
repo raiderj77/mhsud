@@ -37,10 +37,16 @@ test("every listing uses the overlay for claimed presentation and renders the re
   assert.match(view, /profile \? "Claimed listing" : "Unclaimed listing"/);
   // The credential line renders the shared display value: the owner's
   // correction when one is set, the registry credential verbatim otherwise.
+  // A correction is labeled as provided by the clinician and the registry
+  // value stays visible alongside it (source labels, Dottie 2026-11-30).
   assert.match(view, /const display = registryDisplay\(provider, profile\);/);
-  assert.match(view, /<dt className="font-medium">Credentials on file<\/dt><dd>\{display\.credential\}<\/dd>/);
+  assert.match(view, /<dt className="font-medium">Credentials on file<\/dt>\s*<dd>\{display\.credential\}/);
+  assert.match(view, /display\.credentialSource === "clinician"/);
+  assert.match(view, /\(provided by the clinician\)/);
+  assert.match(view, /Registry record: \{display\.registryCredential\}/);
   const core = await read("src/lib/professionalCore.mjs");
-  assert.match(core, /credentialOverride \|\| provider\.credential/);
+  assert.match(core, /const registryCredential = provider\.credential \|\| "";/);
+  assert.match(core, /credential: credentialOverride \|\| registryCredential/);
   const server = await read("src/lib/professionalServer.ts");
   assert.match(server, /function getProfileOverlay[\s\S]*service\(\)\.from\("therapist_profiles"\)\.select\(profileColumns\)/);
 });

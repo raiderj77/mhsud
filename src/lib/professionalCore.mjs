@@ -322,9 +322,18 @@ export function registryDisplay(provider, profile) {
     ? profile.credential_override.trim() : "";
   const licenseOverride = typeof profile?.license_override === "string"
     ? profile.license_override.trim() : "";
+  const registryCredential = provider.credential || "";
+  const registryLicenseNumbers = (provider.registryLicenseNumbers ?? []).join(", ");
   return {
-    credential: credentialOverride || provider.credential || "",
-    licenseNumbers: licenseOverride || (provider.registryLicenseNumbers ?? []).join(", "),
+    credential: credentialOverride || registryCredential,
+    licenseNumbers: licenseOverride || registryLicenseNumbers,
+    // Source attribution travels with the values: an override is supplied by
+    // the clinician, never by the registry, and the registry value stays
+    // available alongside it so the two are never confused.
+    credentialSource: credentialOverride ? "clinician" : "registry",
+    licenseSource: licenseOverride ? "clinician" : "registry",
+    registryCredential,
+    registryLicenseNumbers,
   };
 }
 
@@ -348,7 +357,7 @@ export function verificationReceipt(provider, profile) {
   const dateLabel = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Los_Angeles", year: "numeric", month: "long", day: "numeric",
   }).format(date);
-  const tokens = new Set(registryDisplay(provider, profile).credential.toUpperCase().split(/[^A-Z0-9]+/));
+  const tokens = new Set((provider.credential || "").toUpperCase().split(/[^A-Z0-9]+/));
   const dcaSearch = "https://search.dca.ca.gov/";
   const authority = ["LCSW", "LMFT", "LPCC", "ASW", "AMFT", "APCC", "MFT", "CSW"].some(token => tokens.has(token))
     ? { name: "California Board of Behavioral Sciences", url: dcaSearch, linkLabel: "Check the current license status" }
@@ -372,6 +381,13 @@ export function verificationReceipt(provider, profile) {
     // The weekly re-check exists only for associate-proof claims (the
     // associate licensure check); never print a cadence we do not run.
     cadenceLine: basis === "licensure_proof" ? "License status is re-checked weekly." : null,
+    // When the profile shows a clinician-supplied correction, the receipt
+    // says plainly that the verification covers the registry record, not
+    // the corrected value.
+    scopeLine: registryDisplay(provider, profile).credentialSource === "clinician"
+      || registryDisplay(provider, profile).licenseSource === "clinician"
+      ? "This verification covers the registry record for this listing. A credential or license number labeled as provided by the clinician was supplied by the clinician and is not covered by this verification."
+      : null,
   };
 }
 

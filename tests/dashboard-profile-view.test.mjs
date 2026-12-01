@@ -228,19 +228,30 @@ test("a saved edit round-trips into the rendered profile", async () => {
   assert.ok(!html.includes("tel:"));
 });
 
-test("owner-corrected registry fields replace the registry values in the presentation", async () => {
+test("owner-corrected registry fields are labeled clinician-supplied and keep the registry values visible", async () => {
   const corrected = { ...ownerRow, credential_override: "CADC-II", license_override: "C-998877" };
   const html = await render({ provider, profile: asPublic(corrected) });
   assert.ok(html.includes("Credentials on file"));
   assert.ok(html.includes("CADC-II"));
-  assert.ok(!html.includes("RADT-1"));
-  assert.ok(html.includes("California license numbers reported to the registry"));
+  // The corrected values carry the provider-supplied label, and the
+  // registry values stay visible alongside, attributed to the registry.
+  assert.ok(html.includes("(provided by the clinician)"));
+  assert.ok(html.includes("Registry record:"));
+  assert.ok(html.includes("RADT-1"));
+  assert.ok(html.includes("California license numbers"));
+  assert.ok(!html.includes("California license numbers reported to the registry"));
   assert.ok(html.includes("C-998877"));
-  assert.ok(!html.includes("R-1206980715"));
-  // Clearing the overrides restores the registry values verbatim.
+  assert.ok(html.includes("Reported to the registry:"));
+  assert.ok(html.includes("R-1206980715"));
+  // Clearing the overrides restores the registry-only display, no label.
   const cleared = await render({ provider, profile: asPublic({ ...corrected, credential_override: "", license_override: "" }) });
   assert.ok(cleared.includes("RADT-1"));
   assert.ok(cleared.includes("R-1206980715"));
+  assert.ok(cleared.includes("California license numbers reported to the registry"));
+  assert.ok(!cleared.includes("provided by the clinician"));
+  // No override at all renders the registry-only display too.
+  const plain = await render({ provider, profile: asPublic(ownerRow) });
+  assert.ok(!plain.includes("provided by the clinician"));
 });
 
 test("a saved override edit round-trips into the rendered profile", async () => {
@@ -250,7 +261,8 @@ test("a saved override edit round-trips into the rendered profile", async () => 
   const html = await render({ provider, profile: asPublic(saved) });
   assert.ok(html.includes("CADC-II"));
   assert.ok(html.includes("C-998877"));
-  assert.ok(!html.includes("RADT-1"));
+  assert.ok(html.includes("(provided by the clinician)"));
+  assert.ok(html.includes("RADT-1"));
 });
 
 test("the owner availability status wins over the legacy flag in the presentation", async () => {
@@ -355,6 +367,17 @@ test("the verification receipt renders from the claim record, and only then", as
   assert.ok(!plain.includes("License verification"));
   const unclaimed = await render({ provider, profile: null });
   assert.ok(!unclaimed.includes("Claim verification"));
+  // With a clinician-supplied correction on the same profile, the receipt
+  // scopes itself to the registry record and does not credit the override:
+  // the authority still comes from the registry credential (RADT-1, CCAPP),
+  // never from the override, and the scope line renders.
+  assert.ok(!html.includes("not covered by this verification"));
+  const withOverride = await render({
+    provider, profile: asPublic({ ...receipted, credential_override: "LCSW" }),
+  });
+  assert.ok(withOverride.includes("not covered by this verification"));
+  assert.ok(withOverride.includes("CCAPP Credentialing"));
+  assert.ok(!withOverride.includes("California Board of Behavioral Sciences"));
 });
 
 test("availability shows its confirmation while fresh and decays after 90 days", async () => {
