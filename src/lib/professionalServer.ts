@@ -12,7 +12,7 @@ export function isProfessionalBackendConfigured() {
   return Boolean(url.trim() && anonKey.trim() && serviceKey.trim());
 }
 
-const profileColumns = "slug,npi,phone,website,bio,insurances,languages,session_fee,telehealth,accepting_new,updated_at,photo_path,public_email,show_phone,show_email,specialties,approaches,populations,years_in_practice,education,office_area,in_person";
+const profileColumns = "slug,npi,phone,website,bio,insurances,languages,session_fee,telehealth,accepting_new,updated_at,photo_path,public_email,show_phone,show_email,specialties,approaches,populations,years_in_practice,education,office_area,in_person,credential_override,license_override,availability_status";
 const claimColumns = "reference,slug,status,created_at";
 const ownerColumns = `${profileColumns},fee_confirmed_at,availability_confirmed_at`;
 const clientOptions = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
@@ -40,6 +40,9 @@ export interface PublicProfile {
   education: string;
   office_area: string;
   in_person: boolean;
+  credential_override: string | null;
+  license_override: string | null;
+  availability_status: "accepting" | "waitlist" | "not_accepting" | null;
 }
 
 export interface OwnerProfile extends PublicProfile {

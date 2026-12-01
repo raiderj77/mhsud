@@ -144,6 +144,9 @@ const ownerRow = {
   education: "",
   office_area: "",
   in_person: false,
+  credential_override: null,
+  license_override: null,
+  availability_status: null,
   fee_confirmed_at: "2026-11-30T00:00:00.000Z",
   availability_confirmed_at: "2026-11-30T00:00:00.000Z",
 };
@@ -218,6 +221,68 @@ test("a saved edit round-trips into the rendered profile", async () => {
   assert.ok(html.includes("Cigna"));
   assert.ok(!html.includes("Accepting new patients"));
   assert.ok(!html.includes("tel:"));
+});
+
+test("owner-corrected registry fields replace the registry values in the presentation", async () => {
+  const corrected = { ...ownerRow, credential_override: "CADC-II", license_override: "C-998877" };
+  const html = await render({ provider, profile: asPublic(corrected) });
+  assert.ok(html.includes("Credentials on file"));
+  assert.ok(html.includes("CADC-II"));
+  assert.ok(!html.includes("RADT-1"));
+  assert.ok(html.includes("California license numbers reported to the registry"));
+  assert.ok(html.includes("C-998877"));
+  assert.ok(!html.includes("R-1206980715"));
+  // Clearing the overrides restores the registry values verbatim.
+  const cleared = await render({ provider, profile: asPublic({ ...corrected, credential_override: "", license_override: "" }) });
+  assert.ok(cleared.includes("RADT-1"));
+  assert.ok(cleared.includes("R-1206980715"));
+});
+
+test("a saved override edit round-trips into the rendered profile", async () => {
+  const edit = validateProfileEdit({ slug: provider.slug, credential_override: "CADC-II", license_override: "C-998877" });
+  assert.ok(edit);
+  const saved = { ...ownerRow, ...edit };
+  const html = await render({ provider, profile: asPublic(saved) });
+  assert.ok(html.includes("CADC-II"));
+  assert.ok(html.includes("C-998877"));
+  assert.ok(!html.includes("RADT-1"));
+});
+
+test("the owner availability status wins over the legacy flag in the presentation", async () => {
+  const waitlist = await render({ provider, profile: asPublic({ ...ownerRow, availability_status: "waitlist" }) });
+  assert.ok(waitlist.includes("Waitlist"));
+  assert.ok(!waitlist.includes("Accepting new patients"));
+  const closed = await render({ provider, profile: asPublic({ ...ownerRow, availability_status: "not_accepting" }) });
+  assert.ok(closed.includes("Not accepting new patients"));
+  // The status wins even when the legacy flag disagrees.
+  const open = await render({ provider, profile: asPublic({ ...ownerRow, availability_status: "accepting", accepting_new: false }) });
+  assert.ok(open.includes("Accepting new patients"));
+  // Unset keeps the legacy display: flag on shows the badge, off shows nothing.
+  const legacyOff = await render({ provider, profile: asPublic({ ...ownerRow, accepting_new: false }) });
+  assert.ok(!legacyOff.includes("Accepting new patients"));
+  assert.ok(!legacyOff.includes("Not accepting new patients"));
+});
+
+test("the dashboard form carries the registry correction fields", async () => {
+  const form = await read("src/app/therapists/dashboard/DashboardForm.tsx");
+  assert.match(form, /name="credentialOverride" maxLength=\{80\} defaultValue=\{overlay\.credential_override \?\? ""\}/);
+  assert.match(form, /name="licenseOverride" maxLength=\{120\} defaultValue=\{overlay\.license_override \?\? ""\}/);
+  assert.match(form, /credential_override: text\("credentialOverride"\)/);
+  assert.match(form, /license_override: text\("licenseOverride"\)/);
+});
+
+test("the dashboard form sets availability through the three-state status select", async () => {
+  const form = await read("src/app/therapists/dashboard/DashboardForm.tsx");
+  assert.match(form, /<select className=\{control\} name="availabilityStatus" value=\{availabilityChoice\}/);
+  assert.match(form, /<option value="">Not set<\/option>/);
+  assert.match(form, /<option value="accepting">Accepting new patients<\/option>/);
+  assert.match(form, /<option value="waitlist">Waitlist<\/option>/);
+  assert.match(form, /<option value="not_accepting">Not accepting new patients<\/option>/);
+  // The old on/off checkbox is gone; the status writes only when changed and
+  // keeps the legacy flag in step.
+  assert.doesNotMatch(form, /name="acceptingNew" type="checkbox"/);
+  assert.match(form, /availabilityChoice !== savedAvailability/);
+  assert.match(form, /acceptingNew: availabilityChoice === "accepting"/);
 });
 
 test("dashboard and public page both render the shared presentation", async () => {
