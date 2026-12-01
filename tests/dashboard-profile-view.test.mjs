@@ -147,6 +147,8 @@ const ownerRow = {
   credential_override: null,
   license_override: null,
   availability_status: null,
+  modalities: [],
+  specialty_fees: [],
   fee_confirmed_at: "2026-11-30T00:00:00.000Z",
   availability_confirmed_at: "2026-11-30T00:00:00.000Z",
 };
@@ -261,6 +263,73 @@ test("the owner availability status wins over the legacy flag in the presentatio
   const legacyOff = await render({ provider, profile: asPublic({ ...ownerRow, accepting_new: false }) });
   assert.ok(!legacyOff.includes("Accepting new patients"));
   assert.ok(!legacyOff.includes("Not accepting new patients"));
+});
+
+test("chosen specialties render as links only when an explainer page exists", async () => {
+  const profile = { ...ownerRow, modalities: ["emdr", "somatic-therapy", "cbt"] };
+  const html = await render({ provider, profile: asPublic(profile) });
+  assert.ok(html.includes("Therapy specialties"));
+  // EMDR and CBT have explainer pages, so they link; Somatic Therapy has no
+  // page yet and renders as plain text, never a dead link.
+  assert.ok(html.includes('href="/therapists/specialties/emdr"'));
+  assert.ok(html.includes('href="/therapists/specialties/cbt"'));
+  assert.ok(html.includes("Somatic Therapy"));
+  assert.ok(!html.includes("/therapists/specialties/somatic"));
+  // No specialties chosen means no section at all.
+  const none = await render({ provider, profile: asPublic(ownerRow) });
+  assert.ok(!none.includes("Therapy specialties"));
+});
+
+test("per-specialty fee rows replace the legacy session fee on the profile", async () => {
+  const profile = {
+    ...ownerRow,
+    specialty_fees: [
+      { modality: "emdr", amount: 200, note: "90-minute sessions" },
+      { modality: "cbt", amount: 150.5, note: "" },
+    ],
+  };
+  const html = await render({ provider, profile: asPublic(profile) });
+  assert.ok(html.includes("Fees by specialty"));
+  assert.ok(html.includes("EMDR"));
+  assert.ok(html.includes("$200"));
+  assert.ok(html.includes("90-minute sessions"));
+  assert.ok(html.includes("$150.50"));
+  // The single session fee line is gone while rows exist.
+  assert.ok(!html.includes("Session fee"));
+  // With no rows the legacy line returns exactly as before.
+  const legacy = await render({ provider, profile: asPublic(ownerRow) });
+  assert.ok(legacy.includes("Session fee"));
+  assert.ok(legacy.includes("$150"));
+  assert.ok(!legacy.includes("Fees by specialty"));
+});
+
+test("a saved specialties and fees edit round-trips into the rendered profile", async () => {
+  const edit = validateProfileEdit({
+    slug: provider.slug,
+    modalities: ["dbt", "act"],
+    specialty_fees: [{ modality: "dbt", amount: 175, note: "" }],
+  });
+  assert.ok(edit);
+  const saved = { ...ownerRow, ...edit };
+  const html = await render({ provider, profile: asPublic(saved) });
+  assert.ok(html.includes('href="/therapists/specialties/dbt"'));
+  assert.ok(html.includes('href="/therapists/specialties/act"'));
+  assert.ok(html.includes("Fees by specialty"));
+  assert.ok(html.includes("$175"));
+});
+
+test("the dashboard form picks specialties and fees from the canonical list", async () => {
+  const form = await read("src/app/therapists/dashboard/DashboardForm.tsx");
+  assert.match(form, /import \{ MODALITIES, profileStrength \} from "@\/lib\/professionalCore\.mjs";/);
+  // Specialties are checkboxes fed by the canonical list, not free text.
+  assert.match(form, /\{MODALITIES\.map\(modality => \(/);
+  assert.match(form, /checked=\{modalityChoices\.includes\(modality\.id\)\}/);
+  assert.match(form, /modalities: modalityChoices,/);
+  // Fee rows carry a specialty dropdown, an amount, and an optional note, and
+  // are shaped into specialty_fees on save.
+  assert.match(form, /specialty_fees: feeRows\.map\(row => \(\{ modality: row\.modality, amount: Number\(row\.amount\), note: row\.note \}\)\)/);
+  assert.match(form, /Add a specialty fee/);
+  assert.match(form, /Remove fee row/);
 });
 
 test("the dashboard form carries the registry correction fields", async () => {
