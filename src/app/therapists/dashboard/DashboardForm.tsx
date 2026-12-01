@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { profileStrength } from "@/lib/professionalCore.mjs";
+import { MODALITIES, profileStrength } from "@/lib/professionalCore.mjs";
 import type { OwnerProfile } from "@/lib/professionalServer";
 
 const control = "block min-h-[44px] w-full rounded border px-3 dark:bg-neutral-900";
@@ -38,6 +38,9 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
   const [saved, setSaved] = useState(overlay);
   const [availabilityChoice, setAvailabilityChoice] = useState(overlay.availability_status ?? "");
   const [savedAvailability, setSavedAvailability] = useState(overlay.availability_status ?? "");
+  const [modalityChoices, setModalityChoices] = useState<string[]>(overlay.modalities);
+  const [feeRows, setFeeRows] = useState(() =>
+    overlay.specialty_fees.map(row => ({ modality: row.modality, amount: String(row.amount), note: row.note })));
   const [uploadMessage, setUploadMessage] = useState("");
   const [uploading, setUploading] = useState(false);
   const strength = profileStrength(saved);
@@ -114,6 +117,8 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
           languages: lines("languages"),
           credential_override: text("credentialOverride"),
           license_override: text("licenseOverride"),
+          modalities: modalityChoices,
+          specialty_fees: feeRows.map(row => ({ modality: row.modality, amount: Number(row.amount), note: row.note })),
           sessionFee: text("sessionFee"),
           telehealth: form.has("telehealth"),
           // The status select only writes when the owner actually changed it,
@@ -185,7 +190,62 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
         <label className="block">Office service area<input className={control} name="officeArea" maxLength={120} defaultValue={overlay.office_area} /></label>
         <label className="block">Insurance accepted (one per line, up to 12)<textarea className={control} name="insurances" rows={4} defaultValue={overlay.insurances.join("\n")} /></label>
         <label className="block">Languages (one per line, up to 12)<textarea className={control} name="languages" rows={4} defaultValue={overlay.languages.join("\n")} /></label>
-        <label className="block">Session fee<input className={control} name="sessionFee" maxLength={60} defaultValue={overlay.session_fee} /></label>
+        <fieldset>
+          <legend className="font-medium">Therapy specialties</legend>
+          <p className="text-sm">Pick the approaches you offer. The ones with a guide link to a plain-language explainer for clients.</p>
+          <div className="mt-2 grid gap-1 sm:grid-cols-2">
+            {MODALITIES.map(modality => (
+              <label key={modality.id} className="flex min-h-[44px] items-center gap-2">
+                <input type="checkbox" checked={modalityChoices.includes(modality.id)}
+                  onChange={event => setModalityChoices(previous => event.target.checked
+                    ? [...previous, modality.id]
+                    : previous.filter(id => id !== modality.id))} />
+                {modality.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend className="font-medium">Fees by specialty</legend>
+          <p className="text-sm">Charge a different rate for a specialty? Add a row per specialty. When rows are listed here, your public profile shows these fees instead of the single session fee below.</p>
+          <div className="mt-2 space-y-2">
+            {feeRows.map((row, index) => (
+              <div key={index} className="flex flex-wrap items-end gap-2">
+                <label className="block">Specialty
+                  <select className={control} value={row.modality} aria-label="Fee specialty"
+                    onChange={event => setFeeRows(previous => previous.map((item, itemIndex) =>
+                      itemIndex === index ? { ...item, modality: event.target.value } : item))}>
+                    {MODALITIES.filter(modality => modality.id === row.modality ||
+                      !feeRows.some(item => item.modality === modality.id)).map(modality => (
+                      <option key={modality.id} value={modality.id}>{modality.name}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="block">Fee (USD)
+                  <input className={control} type="number" min={1} max={10000} step="0.01" required value={row.amount} aria-label="Fee amount"
+                    onChange={event => setFeeRows(previous => previous.map((item, itemIndex) =>
+                      itemIndex === index ? { ...item, amount: event.target.value } : item))} />
+                </label>
+                <label className="block">Note (optional)
+                  <input className={control} type="text" maxLength={80} value={row.note} aria-label="Fee note"
+                    onChange={event => setFeeRows(previous => previous.map((item, itemIndex) =>
+                      itemIndex === index ? { ...item, note: event.target.value } : item))} />
+                </label>
+                <button type="button" className={button} aria-label="Remove fee row"
+                  onClick={() => setFeeRows(previous => previous.filter((_, itemIndex) => itemIndex !== index))}>Remove</button>
+              </div>
+            ))}
+          </div>
+          <button type="button" className={`${button} mt-2`} disabled={feeRows.length >= MODALITIES.length}
+            onClick={() => setFeeRows(previous => {
+              const used = new Set(previous.map(row => row.modality));
+              const next = MODALITIES.find(modality => !used.has(modality.id));
+              return next ? [...previous, { modality: next.id, amount: "", note: "" }] : previous;
+            })}>Add a specialty fee</button>
+        </fieldset>
+        <label className="block">Session fee<input className={control} name="sessionFee" maxLength={60} defaultValue={overlay.session_fee} />
+          <span className="text-sm">Shown on your public profile when no fees by specialty are listed above.</span>
+        </label>
         <label className="block">Credential shown on your profile<input className={control} name="credentialOverride" maxLength={80} defaultValue={overlay.credential_override ?? ""} />
           <span className="text-sm">If the registry shows an old credential, put the current one here. Leave blank to show the registry value.</span>
         </label>

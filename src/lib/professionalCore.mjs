@@ -3,6 +3,7 @@ export const EDITABLE_FIELDS = Object.freeze([
   "public_email", "show_phone", "show_email", "specialties", "approaches", "populations",
   "years_in_practice", "education", "office_area", "in_person",
   "credential_override", "license_override", "availability_status",
+  "modalities", "specialty_fees",
 ]);
 export const LOCKED_FIELDS = Object.freeze([
   "name", "credential", "city", "state", "npi", "slug", "listingSource", "licenseNumber",
@@ -107,6 +108,119 @@ function website(value) {
   }
 }
 
+/**
+ * The canonical specialty/modality list: the single source of truth for the
+ * therapy approaches a claimed provider can list. Owners pick from this list
+ * only (no free text), and per-specialty fees key off the same ids. An entry's
+ * articleSlug names its explainer page at /therapists/specialties/<slug>;
+ * null means no explainer exists yet, and the specialty then renders as
+ * plain text, never a dead link. Add entries here and every surface follows.
+ */
+export const MODALITIES = Object.freeze([
+  { id: "emdr", name: "EMDR", articleSlug: "emdr" },
+  { id: "act", name: "ACT", articleSlug: "act" },
+  { id: "dbt", name: "DBT", articleSlug: "dbt" },
+  { id: "cbt", name: "CBT", articleSlug: "cbt" },
+  { id: "trauma-focused-cbt", name: "Trauma-Focused CBT", articleSlug: null },
+  { id: "erp", name: "ERP (Exposure Therapy)", articleSlug: null },
+  { id: "motivational-interviewing", name: "Motivational Interviewing", articleSlug: null },
+  { id: "solution-focused-brief-therapy", name: "Solution-Focused Brief Therapy", articleSlug: null },
+  { id: "psychodynamic-therapy", name: "Psychodynamic Therapy", articleSlug: null },
+  { id: "humanistic-therapy", name: "Humanistic Therapy", articleSlug: null },
+  { id: "family-systems-therapy", name: "Family Systems Therapy", articleSlug: null },
+  { id: "gottman-method", name: "Gottman Method", articleSlug: null },
+  { id: "play-therapy", name: "Play Therapy", articleSlug: null },
+  { id: "art-therapy", name: "Art Therapy", articleSlug: null },
+  { id: "mindfulness-based-therapy", name: "Mindfulness-Based Therapy", articleSlug: null },
+  { id: "somatic-therapy", name: "Somatic Therapy", articleSlug: null },
+]);
+
+const MODALITY_BY_ID = new Map(MODALITIES.map(modality => [modality.id, modality]));
+
+/** @param {unknown} id */
+export function modalityById(id) {
+  return typeof id === "string" ? MODALITY_BY_ID.get(id) ?? null : null;
+}
+
+/** The explainer page path for a modality, or null when it has no page yet. */
+export function modalityHref(modality) {
+  return modality?.articleSlug ? `/therapists/specialties/${modality.articleSlug}` : null;
+}
+
+function validateModalities(value) {
+  if (!Array.isArray(value) || value.length > MODALITIES.length) return null;
+  const seen = new Set();
+  const result = [];
+  for (const item of value) {
+    if (typeof item !== "string" || !MODALITY_BY_ID.has(item)) return null;
+    if (!seen.has(item)) {
+      seen.add(item);
+      result.push(item);
+    }
+  }
+  return result;
+}
+
+function validateSpecialtyFees(value) {
+  if (!Array.isArray(value) || value.length > MODALITIES.length) return null;
+  const seen = new Set();
+  const result = [];
+  for (const row of value) {
+    if (!row || typeof row !== "object" || Array.isArray(row)) return null;
+    if (typeof row.modality !== "string" || !MODALITY_BY_ID.has(row.modality)) return null;
+    if (seen.has(row.modality)) return null;
+    if (typeof row.amount !== "number" || !Number.isFinite(row.amount) ||
+        row.amount <= 0 || row.amount > 10000 ||
+        Math.abs(row.amount * 100 - Math.round(row.amount * 100)) > 1e-9) return null;
+    const note = row.note === undefined ? "" : boundedText(row.note, 80, /^[^<]*$/);
+    if (note === null) return null;
+    seen.add(row.modality);
+    result.push({ modality: row.modality, amount: Math.round(row.amount * 100) / 100, note });
+  }
+  return result;
+}
+
+/** "$150" for whole dollars, "$150.50" when cents are present. */
+export function formatFeeAmount(amount) {
+  return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
+}
+
+/**
+ * The owner's chosen specialties, shaped for display: canonical names, with
+ * an explainer link only for modalities that have a page. Unknown ids (none
+ * should survive validation) are skipped rather than rendered raw.
+ * @param {{modalities?: string[] | null} | null} profile
+ */
+export function modalityDisplay(profile) {
+  const ids = Array.isArray(profile?.modalities) ? profile.modalities : [];
+  return ids.flatMap(id => {
+    const modality = modalityById(id);
+    return modality ? [{ id: modality.id, name: modality.name, href: modalityHref(modality) }] : [];
+  });
+}
+
+/**
+ * The owner's per-specialty fee rows, shaped for display. When this returns
+ * a non-empty list it replaces the legacy single session fee on the public
+ * profile; an empty list means the legacy fee display applies unchanged.
+ * @param {{specialty_fees?: {modality: string, amount: number, note: string}[] | null} | null} profile
+ */
+export function specialtyFeeDisplay(profile) {
+  const rows = Array.isArray(profile?.specialty_fees) ? profile.specialty_fees : [];
+  return rows.flatMap(row => {
+    const modality = modalityById(row?.modality);
+    if (!modality || typeof row.amount !== "number") return [];
+    return [{
+      modalityId: modality.id,
+      name: modality.name,
+      href: modalityHref(modality),
+      amount: row.amount,
+      amountLabel: formatFeeAmount(row.amount),
+      note: typeof row.note === "string" ? row.note : "",
+    }];
+  });
+}
+
 export const AVAILABILITY_STATUSES = Object.freeze(["accepting", "waitlist", "not_accepting"]);
 export const AVAILABILITY_LABELS = Object.freeze({
   accepting: "Accepting new patients",
@@ -137,6 +251,8 @@ const validators = {
   credential_override: value => boundedText(value, 80, /^[^<]*$/),
   license_override: value => boundedText(value, 120, /^[^<]*$/),
   availability_status: value => value === "" || AVAILABILITY_STATUSES.includes(value) ? value : null,
+  modalities: validateModalities,
+  specialty_fees: validateSpecialtyFees,
 };
 
 /**
@@ -146,7 +262,9 @@ const validators = {
  * approaches?: string[], populations?: string[], years_in_practice?: number | "",
  * education?: string, office_area?: string, in_person?: boolean,
  * credential_override?: string, license_override?: string,
- * availability_status?: "" | "accepting" | "waitlist" | "not_accepting"}} ProfileEdit
+ * availability_status?: "" | "accepting" | "waitlist" | "not_accepting",
+ * modalities?: string[],
+ * specialty_fees?: {modality: string, amount: number, note: string}[]}} ProfileEdit
  */
 
 /** @param {unknown} body @returns {ProfileEdit | null} */

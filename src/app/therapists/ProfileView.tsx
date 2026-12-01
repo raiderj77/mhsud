@@ -1,12 +1,14 @@
 import { SITE_URL } from "@/lib/metadata";
 import { therapistSnapshot, type Therapist } from "@/lib/therapists";
-import { registryDisplay, availabilityDisplay } from "@/lib/professionalCore.mjs";
+import { registryDisplay, availabilityDisplay, modalityDisplay, specialtyFeeDisplay } from "@/lib/professionalCore.mjs";
 import { profilePhotoUrl, type PublicProfile } from "@/lib/professionalServer";
 import { LICENSE_NOTE, REGISTRY_URL, therapistPath } from "@/lib/therapistsCore.mjs";
 import { ProfileContact, ProfileShare } from "./ProfileActions";
 
 export function ContactCard({ profile }: { profile: PublicProfile }) {
   const availability = availabilityDisplay(profile);
+  const modalities = modalityDisplay(profile);
+  const feeRows = specialtyFeeDisplay(profile);
   return (
     <section className="mt-6 space-y-3 rounded-lg border border-neutral-400 p-4">
       <h2 className="text-xl font-semibold">Contact and availability</h2>
@@ -31,7 +33,22 @@ export function ContactCard({ profile }: { profile: PublicProfile }) {
           {profile.languages.map((item, index) => <li key={index}>{item}</li>)}
         </ul></div>
       )}
-      {profile.session_fee && <p>Session fee {profile.session_fee}</p>}
+      {modalities.length > 0 && (
+        <div><h3 className="font-medium">Therapy specialties</h3><ul className="list-disc pl-5">
+          {modalities.map(modality => (
+            <li key={modality.id}>{modality.href
+              ? <a className="underline" href={modality.href}>{modality.name}</a>
+              : modality.name}</li>
+          ))}
+        </ul></div>
+      )}
+      {feeRows.length > 0 ? (
+        <div><h3 className="font-medium">Fees by specialty</h3><ul className="list-disc pl-5">
+          {feeRows.map(row => (
+            <li key={row.modalityId}>{row.name} {row.amountLabel}{row.note && <> ({row.note})</>}</li>
+          ))}
+        </ul></div>
+      ) : profile.session_fee && <p>Session fee {profile.session_fee}</p>}
       {profile.telehealth && <p>Offers telehealth</p>}
       {profile.in_person && <p>Offers in-person visits</p>}
       {profile.office_area && <p>Service area {profile.office_area}</p>}

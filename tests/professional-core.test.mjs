@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { LOCKED_FIELDS, availabilityDisplay, licenseMatchesCredential, profileStrength, registryDisplay, validateProfileEdit, visibleContact } from "../src/lib/professionalCore.mjs";
+import { LOCKED_FIELDS, MODALITIES, availabilityDisplay, formatFeeAmount, licenseMatchesCredential, modalityDisplay, profileStrength, registryDisplay, specialtyFeeDisplay, validateProfileEdit, visibleContact } from "../src/lib/professionalCore.mjs";
 import { validateClaim } from "../src/lib/therapistsCore.mjs";
 
 const slug = "fixture-listing-1000000001";
@@ -94,6 +94,90 @@ test("availability display prefers the owner status and falls back to the legacy
   assert.equal(availabilityDisplay({ availability_status: null, accepting_new: false }), "");
   assert.equal(availabilityDisplay({ availability_status: "", accepting_new: false }), "");
   assert.equal(availabilityDisplay({ accepting_new: true }), "Accepting new patients");
+});
+
+test("the canonical modality list is the single source of truth for specialties", () => {
+  assert.equal(MODALITIES.length, 16);
+  assert.equal(new Set(MODALITIES.map(modality => modality.id)).size, MODALITIES.length);
+  const withPages = Object.fromEntries(MODALITIES.filter(modality => modality.articleSlug)
+    .map(modality => [modality.id, modality.articleSlug]));
+  assert.deepEqual(withPages, { emdr: "emdr", act: "act", dbt: "dbt", cbt: "cbt" });
+  for (const name of ["EMDR", "ACT", "DBT", "CBT", "Trauma-Focused CBT", "Gottman Method", "Play Therapy", "Somatic Therapy"]) {
+    assert.ok(MODALITIES.some(modality => modality.name === name), name);
+  }
+});
+
+test("profile edits accept canonical specialty picks and reject free text", () => {
+  assert.deepEqual(validateProfileEdit({ slug, modalities: ["emdr", "cbt", "emdr"] }), {
+    slug, modalities: ["emdr", "cbt"],
+  });
+  assert.deepEqual(validateProfileEdit({ slug, modalities: [] }), { slug, modalities: [] });
+  for (const value of [["reiki"], ["EMDR"], ["emdr", "unknown"], "emdr", [42], null,
+    Array.from({ length: 17 }, () => "emdr")]) {
+    assert.equal(validateProfileEdit({ slug, modalities: value }), null, JSON.stringify(value));
+  }
+});
+
+test("profile edits validate and shape per-specialty fee rows", () => {
+  assert.deepEqual(validateProfileEdit({
+    slug,
+    specialty_fees: [
+      { modality: "emdr", amount: 200, note: " 90-minute sessions " },
+      { modality: "cbt", amount: 150.5 },
+    ],
+  }), {
+    slug,
+    specialty_fees: [
+      { modality: "emdr", amount: 200, note: "90-minute sessions" },
+      { modality: "cbt", amount: 150.5, note: "" },
+    ],
+  });
+  assert.deepEqual(validateProfileEdit({ slug, specialty_fees: [] }), { slug, specialty_fees: [] });
+  const bad = [
+    [{ modality: "reiki", amount: 100, note: "" }],
+    [{ modality: "emdr", amount: 100, note: "" }, { modality: "emdr", amount: 120, note: "" }],
+    [{ modality: "emdr", amount: 0, note: "" }],
+    [{ modality: "emdr", amount: -5, note: "" }],
+    [{ modality: "emdr", amount: 10000.01, note: "" }],
+    [{ modality: "emdr", amount: 100.005, note: "" }],
+    [{ modality: "emdr", amount: "150", note: "" }],
+    [{ modality: "emdr", amount: 150, note: "x".repeat(81) }],
+    [{ modality: "emdr", amount: 150, note: "<b>deal</b>" }],
+    [{ modality: "emdr", note: "" }],
+    ["emdr"],
+    "emdr",
+    null,
+  ];
+  for (const value of bad) {
+    assert.equal(validateProfileEdit({ slug, specialty_fees: value }), null, JSON.stringify(value));
+  }
+});
+
+test("specialty display links only modalities that have an explainer page", () => {
+  assert.deepEqual(modalityDisplay({ modalities: ["emdr", "somatic-therapy", "act"] }), [
+    { id: "emdr", name: "EMDR", href: "/therapists/specialties/emdr" },
+    { id: "somatic-therapy", name: "Somatic Therapy", href: null },
+    { id: "act", name: "ACT", href: "/therapists/specialties/act" },
+  ]);
+  assert.deepEqual(modalityDisplay({ modalities: [] }), []);
+  assert.deepEqual(modalityDisplay(null), []);
+  assert.deepEqual(modalityDisplay({ modalities: ["bogus"] }), []);
+});
+
+test("fee display shapes rows and formats amounts", () => {
+  assert.equal(formatFeeAmount(150), "$150");
+  assert.equal(formatFeeAmount(150.5), "$150.50");
+  assert.deepEqual(specialtyFeeDisplay({
+    specialty_fees: [
+      { modality: "dbt", amount: 175, note: "group" },
+      { modality: "bogus", amount: 10, note: "" },
+    ],
+  }), [{
+    modalityId: "dbt", name: "DBT", href: "/therapists/specialties/dbt",
+    amount: 175, amountLabel: "$175", note: "group",
+  }]);
+  assert.deepEqual(specialtyFeeDisplay({ specialty_fees: [] }), []);
+  assert.deepEqual(specialtyFeeDisplay(null), []);
 });
 
 test("contact display requires both the saved value and explicit opt-in", () => {
