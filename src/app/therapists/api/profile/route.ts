@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   const edit = validateProfileEdit(confirm ? { slug: body.slug } : body);
   if (!edit) return Response.json({ error: "Check the listing fields and try again." }, { status: 400 });
 
-  const { slug, sessionFee, acceptingNew, years_in_practice, ...fields } = edit;
+  const { slug, sessionFee, acceptingNew, years_in_practice, availability_status, ...fields } = edit;
   const owner = await getOverlayOwner(slug);
   if (!owner) return Response.json({ error: "Listing not found." }, { status: 404 });
 
@@ -29,6 +29,7 @@ export async function POST(request: Request) {
     ...fields,
     ...(confirm ? { fee_confirmed_at: now, availability_confirmed_at: now } : {}),
     ...(years_in_practice !== undefined ? { years_in_practice: years_in_practice === "" ? null : years_in_practice } : {}),
+    ...(availability_status !== undefined ? { availability_status: availability_status === "" ? null : availability_status } : {}),
     ...(sessionFee !== undefined ? { session_fee: sessionFee } : {}),
     ...(acceptingNew !== undefined ? { accepting_new: acceptingNew } : {}),
   }, email);

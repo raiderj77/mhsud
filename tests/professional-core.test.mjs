@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { LOCKED_FIELDS, licenseMatchesCredential, profileStrength, validateProfileEdit, visibleContact } from "../src/lib/professionalCore.mjs";
+import { LOCKED_FIELDS, availabilityDisplay, licenseMatchesCredential, profileStrength, registryDisplay, validateProfileEdit, visibleContact } from "../src/lib/professionalCore.mjs";
 import { validateClaim } from "../src/lib/therapistsCore.mjs";
 
 const slug = "fixture-listing-1000000001";
@@ -45,6 +45,55 @@ test("profile edits reject unsafe values and enforce field bounds", () => {
     ["years_in_practice", -1], ["years_in_practice", 2.5], ["years_in_practice", 101],
   ];
   for (const [field, value] of bad) assert.equal(validateProfileEdit({ slug, [field]: value }), null, field);
+});
+
+test("profile edits accept registry display overrides and enforce their bounds", () => {
+  assert.deepEqual(validateProfileEdit({ slug, credential_override: " CADC-II ", license_override: " R-1206980715 " }), {
+    slug, credential_override: "CADC-II", license_override: "R-1206980715",
+  });
+  // An empty override is a valid edit: it clears the correction.
+  assert.deepEqual(validateProfileEdit({ slug, credential_override: "", license_override: "" }), {
+    slug, credential_override: "", license_override: "",
+  });
+  const bad = [
+    ["credential_override", "x".repeat(81)], ["credential_override", "<b>CADC-II</b>"], ["credential_override", 42],
+    ["license_override", "x".repeat(121)], ["license_override", "<i>R-1</i>"], ["license_override", null],
+  ];
+  for (const [field, value] of bad) assert.equal(validateProfileEdit({ slug, [field]: value }), null, field);
+});
+
+test("registry display prefers a set override and falls back to the registry verbatim", () => {
+  const provider = { credential: "RADT-1", registryLicenseNumbers: ["R-1206980715"] };
+  assert.deepEqual(registryDisplay(provider, null), { credential: "RADT-1", licenseNumbers: "R-1206980715" });
+  assert.deepEqual(registryDisplay(provider, { credential_override: null, license_override: null }),
+    { credential: "RADT-1", licenseNumbers: "R-1206980715" });
+  assert.deepEqual(registryDisplay(provider, { credential_override: "", license_override: "  " }),
+    { credential: "RADT-1", licenseNumbers: "R-1206980715" });
+  assert.deepEqual(registryDisplay(provider, { credential_override: "CADC-II", license_override: null }),
+    { credential: "CADC-II", licenseNumbers: "R-1206980715" });
+  assert.deepEqual(registryDisplay(provider, { credential_override: null, license_override: "C-998877, R-1206980715" }),
+    { credential: "RADT-1", licenseNumbers: "C-998877, R-1206980715" });
+  assert.deepEqual(registryDisplay({ credential: "", registryLicenseNumbers: [] }, null),
+    { credential: "", licenseNumbers: "" });
+});
+
+test("profile edits accept the three availability states and reject anything else", () => {
+  for (const status of ["accepting", "waitlist", "not_accepting", ""]) {
+    assert.deepEqual(validateProfileEdit({ slug, availability_status: status }), { slug, availability_status: status });
+  }
+  for (const status of ["open", "ACCEPTING", " waitlist ", true, null, 1]) {
+    assert.equal(validateProfileEdit({ slug, availability_status: status }), null, String(status));
+  }
+});
+
+test("availability display prefers the owner status and falls back to the legacy flag", () => {
+  assert.equal(availabilityDisplay({ availability_status: "accepting", accepting_new: false }), "Accepting new patients");
+  assert.equal(availabilityDisplay({ availability_status: "waitlist", accepting_new: true }), "Waitlist");
+  assert.equal(availabilityDisplay({ availability_status: "not_accepting", accepting_new: true }), "Not accepting new patients");
+  assert.equal(availabilityDisplay({ availability_status: null, accepting_new: true }), "Accepting new patients");
+  assert.equal(availabilityDisplay({ availability_status: null, accepting_new: false }), "");
+  assert.equal(availabilityDisplay({ availability_status: "", accepting_new: false }), "");
+  assert.equal(availabilityDisplay({ accepting_new: true }), "Accepting new patients");
 });
 
 test("contact display requires both the saved value and explicit opt-in", () => {

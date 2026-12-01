@@ -2,6 +2,7 @@ export const EDITABLE_FIELDS = Object.freeze([
   "phone", "website", "bio", "insurances", "languages", "sessionFee", "telehealth", "acceptingNew",
   "public_email", "show_phone", "show_email", "specialties", "approaches", "populations",
   "years_in_practice", "education", "office_area", "in_person",
+  "credential_override", "license_override", "availability_status",
 ]);
 export const LOCKED_FIELDS = Object.freeze([
   "name", "credential", "city", "state", "npi", "slug", "listingSource", "licenseNumber",
@@ -106,6 +107,13 @@ function website(value) {
   }
 }
 
+export const AVAILABILITY_STATUSES = Object.freeze(["accepting", "waitlist", "not_accepting"]);
+export const AVAILABILITY_LABELS = Object.freeze({
+  accepting: "Accepting new patients",
+  waitlist: "Waitlist",
+  not_accepting: "Not accepting new patients",
+});
+
 const validators = {
   public_email: value => boundedText(value, 254, /^(?:[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})?$/i),
   show_phone: value => typeof value === "boolean" ? value : null,
@@ -126,6 +134,9 @@ const validators = {
   sessionFee: value => boundedText(value, 60, /(?:)/),
   telehealth: value => typeof value === "boolean" ? value : null,
   acceptingNew: value => typeof value === "boolean" ? value : null,
+  credential_override: value => boundedText(value, 80, /^[^<]*$/),
+  license_override: value => boundedText(value, 120, /^[^<]*$/),
+  availability_status: value => value === "" || AVAILABILITY_STATUSES.includes(value) ? value : null,
 };
 
 /**
@@ -133,7 +144,9 @@ const validators = {
  * languages?: string[], sessionFee?: string, telehealth?: boolean, acceptingNew?: boolean,
  * public_email?: string, show_phone?: boolean, show_email?: boolean, specialties?: string[],
  * approaches?: string[], populations?: string[], years_in_practice?: number | "",
- * education?: string, office_area?: string, in_person?: boolean}} ProfileEdit
+ * education?: string, office_area?: string, in_person?: boolean,
+ * credential_override?: string, license_override?: string,
+ * availability_status?: "" | "accepting" | "waitlist" | "not_accepting"}} ProfileEdit
  */
 
 /** @param {unknown} body @returns {ProfileEdit | null} */
@@ -176,4 +189,37 @@ export function profileStrength(profile) {
   };
   const missing = Object.keys(items).filter(label => !items[label]);
   return { missing, percent: Math.round((1 - missing.length / 6) * 100) };
+}
+
+/**
+ * Display values for the registry section of a profile. A claimed provider
+ * may correct the credential and license lines the registry carries (the
+ * registry record itself is never edited): a set override wins, an empty or
+ * missing one falls back to the registry values verbatim.
+ * @param {{credential?: string, registryLicenseNumbers?: string[]}} provider
+ * @param {{credential_override?: string | null, license_override?: string | null} | null} profile
+ */
+export function registryDisplay(provider, profile) {
+  const credentialOverride = typeof profile?.credential_override === "string"
+    ? profile.credential_override.trim() : "";
+  const licenseOverride = typeof profile?.license_override === "string"
+    ? profile.license_override.trim() : "";
+  return {
+    credential: credentialOverride || provider.credential || "",
+    licenseNumbers: licenseOverride || (provider.registryLicenseNumbers ?? []).join(", "),
+  };
+}
+
+/**
+ * The availability line for a claimed profile. The owner's three-state
+ * status wins when set; unset keeps the legacy display exactly: the
+ * "Accepting new patients" badge when accepting_new is on, nothing when off.
+ * @param {{availability_status?: string | null, accepting_new?: boolean}} profile
+ */
+export function availabilityDisplay(profile) {
+  const status = profile?.availability_status;
+  if (status === "accepting" || status === "waitlist" || status === "not_accepting") {
+    return AVAILABILITY_LABELS[status];
+  }
+  return profile?.accepting_new ? AVAILABILITY_LABELS.accepting : "";
 }

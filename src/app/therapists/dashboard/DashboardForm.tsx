@@ -36,6 +36,8 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
   const [busy, setBusy] = useState(false);
   const [hasWebsite, setHasWebsite] = useState(Boolean(overlay.website));
   const [saved, setSaved] = useState(overlay);
+  const [availabilityChoice, setAvailabilityChoice] = useState(overlay.availability_status ?? "");
+  const [savedAvailability, setSavedAvailability] = useState(overlay.availability_status ?? "");
   const [uploadMessage, setUploadMessage] = useState("");
   const [uploading, setUploading] = useState(false);
   const strength = profileStrength(saved);
@@ -110,15 +112,24 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
           bio: text("bio"),
           insurances: lines("insurances"),
           languages: lines("languages"),
+          credential_override: text("credentialOverride"),
+          license_override: text("licenseOverride"),
           sessionFee: text("sessionFee"),
           telehealth: form.has("telehealth"),
-          acceptingNew: form.has("acceptingNew"),
+          // The status select only writes when the owner actually changed it,
+          // so an unrelated save never disturbs the saved status; the legacy
+          // on/off flag follows the status so both stay in step.
+          ...(availabilityChoice !== savedAvailability ? {
+            availability_status: availabilityChoice,
+            acceptingNew: availabilityChoice === "accepting",
+          } : {}),
         }),
       });
       const result = await response.json();
       if (response.ok) {
         setHasWebsite(Boolean(result.website));
         setSaved(result);
+        setSavedAvailability(availabilityChoice);
         // Re-render the server components so the profile presentation above
         // this form shows the values just saved, not the page-load copy.
         router.refresh();
@@ -175,9 +186,23 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
         <label className="block">Insurance accepted (one per line, up to 12)<textarea className={control} name="insurances" rows={4} defaultValue={overlay.insurances.join("\n")} /></label>
         <label className="block">Languages (one per line, up to 12)<textarea className={control} name="languages" rows={4} defaultValue={overlay.languages.join("\n")} /></label>
         <label className="block">Session fee<input className={control} name="sessionFee" maxLength={60} defaultValue={overlay.session_fee} /></label>
+        <label className="block">Credential shown on your profile<input className={control} name="credentialOverride" maxLength={80} defaultValue={overlay.credential_override ?? ""} />
+          <span className="text-sm">If the registry shows an old credential, put the current one here. Leave blank to show the registry value.</span>
+        </label>
+        <label className="block">California license numbers shown on your profile<input className={control} name="licenseOverride" maxLength={120} defaultValue={overlay.license_override ?? ""} />
+          <span className="text-sm">If the registry numbers are wrong or out of date, put the correct ones here, separated by commas. Leave blank to show the registry values.</span>
+        </label>
         <label className="flex min-h-[44px] items-center gap-2"><input name="telehealth" type="checkbox" defaultChecked={overlay.telehealth} /> Offers telehealth</label>
         <label className="flex min-h-[44px] items-center gap-2"><input name="inPerson" type="checkbox" defaultChecked={overlay.in_person} /> Offers in-person visits</label>
-        <label className="flex min-h-[44px] items-center gap-2"><input name="acceptingNew" type="checkbox" defaultChecked={overlay.accepting_new} /> Accepting new patients</label>
+        <label className="block">Availability status
+          <select className={control} name="availabilityStatus" value={availabilityChoice} onChange={event => setAvailabilityChoice(event.target.value)}>
+            <option value="">Not set</option>
+            <option value="accepting">Accepting new patients</option>
+            <option value="waitlist">Waitlist</option>
+            <option value="not_accepting">Not accepting new patients</option>
+          </select>
+          <span className="text-sm">Shown on your public profile. Leaving it as Not set keeps the display you have now.</span>
+        </label>
         <button className={button}>Save listing</button>
       </fieldset>
       <p role="status">{message}</p>

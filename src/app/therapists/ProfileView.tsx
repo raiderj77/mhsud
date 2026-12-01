@@ -1,10 +1,12 @@
 import { SITE_URL } from "@/lib/metadata";
 import { therapistSnapshot, type Therapist } from "@/lib/therapists";
+import { registryDisplay, availabilityDisplay } from "@/lib/professionalCore.mjs";
 import { profilePhotoUrl, type PublicProfile } from "@/lib/professionalServer";
 import { LICENSE_NOTE, REGISTRY_URL, therapistPath } from "@/lib/therapistsCore.mjs";
 import { ProfileContact, ProfileShare } from "./ProfileActions";
 
 export function ContactCard({ profile }: { profile: PublicProfile }) {
+  const availability = availabilityDisplay(profile);
   return (
     <section className="mt-6 space-y-3 rounded-lg border border-neutral-400 p-4">
       <h2 className="text-xl font-semibold">Contact and availability</h2>
@@ -35,7 +37,11 @@ export function ContactCard({ profile }: { profile: PublicProfile }) {
       {profile.office_area && <p>Service area {profile.office_area}</p>}
       {profile.years_in_practice !== null && <p>Years in practice {profile.years_in_practice}</p>}
       {profile.education && <p>Education {profile.education}</p>}
-      {profile.accepting_new && <p><span className="inline-flex items-center rounded-full bg-navy px-3 py-1 text-sm font-medium text-white">Accepting new patients</span></p>}
+      {availability && (
+        <p><span className={availability === "Accepting new patients"
+          ? "inline-flex items-center rounded-full bg-navy px-3 py-1 text-sm font-medium text-white"
+          : "inline-flex items-center rounded-full border border-neutral-400 px-3 py-1 text-sm font-medium"}>{availability}</span></p>
+      )}
     </section>
   );
 }
@@ -55,6 +61,9 @@ export function ProfilePresentation({ provider, profile, share = false }: {
   share?: boolean;
 }) {
   const photo = profile && profilePhotoUrl(profile);
+  // Owner-corrected display values win over the registry record; with no
+  // override set these are the registry values verbatim.
+  const display = registryDisplay(provider, profile);
 
   return (
     <>
@@ -71,10 +80,10 @@ export function ProfilePresentation({ provider, profile, share = false }: {
         <h2 className="text-xl font-semibold">What the registry shows</h2>
         <dl className="mt-3 space-y-3">
           <div><dt className="font-medium">Provider specialties</dt><dd>{provider.specialties.join(", ")}</dd></div>
-          {provider.credential && <div><dt className="font-medium">Credentials on file</dt><dd>{provider.credential}</dd></div>}
-          {profile && Boolean(provider.registryLicenseNumbers?.length) && (
+          {display.credential && <div><dt className="font-medium">Credentials on file</dt><dd>{display.credential}</dd></div>}
+          {profile && display.licenseNumbers && (
             <div><dt className="font-medium">California license numbers reported to the registry</dt>
-              <dd>{provider.registryLicenseNumbers?.join(", ")}</dd>
+              <dd>{display.licenseNumbers}</dd>
             </div>
           )}
           <div><dt className="font-medium">National Provider Identifier (NPI)</dt><dd>{provider.npi}</dd></div>

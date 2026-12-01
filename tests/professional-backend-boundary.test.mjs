@@ -27,7 +27,7 @@ test("unconfigured backend exits before data operations and shows notices", asyn
   assert.match(dashboard, /if \(!isProfessionalBackendConfigured\(\)\) \{\s*return \(\s*<div[^>]*>\s*<h1[^>]*>Therapist dashboard<\/h1>\s*<p[^>]*>The professional dashboard opens shortly\.<\/p>/);
 });
 
-test("every listing uses the overlay for claimed presentation and renders the registry credential verbatim", async () => {
+test("every listing uses the overlay for claimed presentation and renders the registry credential verbatim when no override is set", async () => {
   const profile = await read("src/app/therapists/[slug]/page.tsx");
   assert.match(profile, /if \(!provider\) notFound\(\);\s*const overlay = await getProfileOverlay\(provider.slug\);/);
   assert.match(profile, /<ProfilePresentation provider=\{provider\} profile=\{overlay\} share \/>/);
@@ -35,7 +35,12 @@ test("every listing uses the overlay for claimed presentation and renders the re
   const view = await read("src/app/therapists/ProfileView.tsx");
   assert.match(view, /\{profile && <ContactCard profile=\{profile\} \/>\}/);
   assert.match(view, /profile \? "Claimed listing" : "Unclaimed listing"/);
-  assert.match(view, /<dt className="font-medium">Credentials on file<\/dt><dd>\{provider\.credential\}<\/dd>/);
+  // The credential line renders the shared display value: the owner's
+  // correction when one is set, the registry credential verbatim otherwise.
+  assert.match(view, /const display = registryDisplay\(provider, profile\);/);
+  assert.match(view, /<dt className="font-medium">Credentials on file<\/dt><dd>\{display\.credential\}<\/dd>/);
+  const core = await read("src/lib/professionalCore.mjs");
+  assert.match(core, /credentialOverride \|\| provider\.credential/);
   const server = await read("src/lib/professionalServer.ts");
   assert.match(server, /function getProfileOverlay[\s\S]*service\(\)\.from\("therapist_profiles"\)\.select\(profileColumns\)/);
 });
