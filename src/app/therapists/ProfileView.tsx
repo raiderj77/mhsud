@@ -101,10 +101,32 @@ export function ProfilePresentation({ provider, profile, share = false }: {
         <h2 className="text-xl font-semibold">What the registry shows</h2>
         <dl className="mt-3 space-y-3">
           <div><dt className="font-medium">Provider specialties</dt><dd>{provider.specialties.join(", ")}</dd></div>
-          {display.credential && <div><dt className="font-medium">Credentials on file</dt><dd>{display.credential}</dd></div>}
+          {display.credential && (
+            <div><dt className="font-medium">Credentials on file</dt>
+              <dd>{display.credential}
+                {display.credentialSource === "clinician" && (
+                  <>
+                    {" "}<span className="text-sm text-neutral-600 dark:text-neutral-400">(provided by the clinician)</span>
+                    {display.registryCredential && display.registryCredential !== display.credential && (
+                      <span className="block text-sm text-neutral-600 dark:text-neutral-400">Registry record: {display.registryCredential}</span>
+                    )}
+                  </>
+                )}
+              </dd>
+            </div>
+          )}
           {profile && display.licenseNumbers && (
-            <div><dt className="font-medium">California license numbers reported to the registry</dt>
-              <dd>{display.licenseNumbers}</dd>
+            <div><dt className="font-medium">{display.licenseSource === "clinician" ? "California license numbers" : "California license numbers reported to the registry"}</dt>
+              <dd>{display.licenseNumbers}
+                {display.licenseSource === "clinician" && (
+                  <>
+                    {" "}<span className="text-sm text-neutral-600 dark:text-neutral-400">(provided by the clinician)</span>
+                    {display.registryLicenseNumbers && display.registryLicenseNumbers !== display.licenseNumbers && (
+                      <span className="block text-sm text-neutral-600 dark:text-neutral-400">Reported to the registry: {display.registryLicenseNumbers}</span>
+                    )}
+                  </>
+                )}
+              </dd>
             </div>
           )}
           <div><dt className="font-medium">National Provider Identifier (NPI)</dt><dd>{provider.npi}</dd></div>
@@ -136,6 +158,7 @@ export function ProfilePresentation({ provider, profile, share = false }: {
           </p>
           <p className="mt-1">{receipt.dateVerb} {receipt.dateLabel}</p>
           {receipt.cadenceLine && <p className="mt-1">{receipt.cadenceLine}</p>}
+          {receipt.scopeLine && <p className="mt-1">{receipt.scopeLine}</p>}
         </section>
       )}
     </>

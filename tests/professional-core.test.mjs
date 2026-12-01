@@ -64,17 +64,22 @@ test("profile edits accept registry display overrides and enforce their bounds",
 
 test("registry display prefers a set override and falls back to the registry verbatim", () => {
   const provider = { credential: "RADT-1", registryLicenseNumbers: ["R-1206980715"] };
-  assert.deepEqual(registryDisplay(provider, null), { credential: "RADT-1", licenseNumbers: "R-1206980715" });
-  assert.deepEqual(registryDisplay(provider, { credential_override: null, license_override: null }),
-    { credential: "RADT-1", licenseNumbers: "R-1206980715" });
-  assert.deepEqual(registryDisplay(provider, { credential_override: "", license_override: "  " }),
-    { credential: "RADT-1", licenseNumbers: "R-1206980715" });
+  const registryOnly = {
+    credential: "RADT-1", licenseNumbers: "R-1206980715",
+    credentialSource: "registry", licenseSource: "registry",
+    registryCredential: "RADT-1", registryLicenseNumbers: "R-1206980715",
+  };
+  assert.deepEqual(registryDisplay(provider, null), registryOnly);
+  assert.deepEqual(registryDisplay(provider, { credential_override: null, license_override: null }), registryOnly);
+  assert.deepEqual(registryDisplay(provider, { credential_override: "", license_override: "  " }), registryOnly);
+  // A set override wins the display value AND is attributed to the clinician;
+  // the registry value stays alongside it, never silently replaced.
   assert.deepEqual(registryDisplay(provider, { credential_override: "CADC-II", license_override: null }),
-    { credential: "CADC-II", licenseNumbers: "R-1206980715" });
-  assert.deepEqual(registryDisplay(provider, { credential_override: null, license_override: "C-998877, R-1206980715" }),
-    { credential: "RADT-1", licenseNumbers: "C-998877, R-1206980715" });
+    { ...registryOnly, credential: "CADC-II", credentialSource: "clinician" });
+  assert.deepEqual(registryDisplay(provider, { credential_override: null, license_override: "C-998877" }),
+    { ...registryOnly, licenseNumbers: "C-998877", licenseSource: "clinician" });
   assert.deepEqual(registryDisplay({ credential: "", registryLicenseNumbers: [] }, null),
-    { credential: "", licenseNumbers: "" });
+    { credential: "", licenseNumbers: "", credentialSource: "registry", licenseSource: "registry", registryCredential: "", registryLicenseNumbers: "" });
 });
 
 test("profile edits accept the three availability states and reject anything else", () => {
@@ -206,6 +211,7 @@ test("verification receipt names an authority only when the credential derives i
     dateVerb: "Approved",
     dateLabel: "November 30, 2026",
     cadenceLine: null,
+    scopeLine: null,
   });
   const bbs = verificationReceipt(
     { credential: "LCSW 12345", registryLicenseNumbers: ["12345"] },
@@ -233,6 +239,26 @@ test("verification receipt names an authority only when the credential derives i
   );
   assert.equal(generic?.sourceLine, "License verified against California licensing records");
   assert.equal(generic?.sourceUrl, "https://search.dca.ca.gov/");
+});
+
+test("the receipt never credits an override: authority comes from the registry credential and a scope line appears", () => {
+  const at = "2026-12-01T05:17:46.967Z";
+  // Registry credential derives no board; the clinician-supplied override
+  // says LCSW. The receipt must stay on the honest generic line and must
+  // say the corrected value is not covered by the verification.
+  const receipt = verificationReceipt(
+    { credential: "Counselor", registryLicenseNumbers: [] },
+    { license_verified_at: at, verification_basis: "license_number", credential_override: "LCSW", license_override: null },
+  );
+  assert.equal(receipt?.sourceLine, "License verified against California licensing records");
+  assert.match(receipt?.scopeLine ?? "", /not covered by this verification/);
+  // A license-only override triggers the scope line too.
+  const licenseOnly = verificationReceipt(
+    { credential: "RADT-1", registryLicenseNumbers: ["R-1206980715"] },
+    { license_verified_at: at, verification_basis: "manual_review", credential_override: null, license_override: "C-998877" },
+  );
+  assert.match(licenseOnly?.scopeLine ?? "", /registry record/);
+  assert.equal(licenseOnly?.sourceLine, "Licensing authority: CCAPP Credentialing");
 });
 
 test("availability freshness asserts a status for 90 days, then decays", () => {
