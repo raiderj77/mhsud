@@ -149,8 +149,11 @@ const ownerRow = {
   availability_status: null,
   modalities: [],
   specialty_fees: [],
+  license_verified_at: null,
+  verification_basis: null,
   fee_confirmed_at: "2026-11-30T00:00:00.000Z",
-  availability_confirmed_at: "2026-11-30T00:00:00.000Z",
+  // Fresh as of whenever the suite runs, so the availability badge asserts.
+  availability_confirmed_at: new Date().toISOString(),
 };
 
 // The dashboard shapes the owner row for public view with the same helper
@@ -332,6 +335,51 @@ test("the dashboard form picks specialties and fees from the canonical list", as
   assert.match(form, /Remove fee row/);
 });
 
+test("the verification receipt renders from the claim record, and only then", async () => {
+  const receipted = {
+    ...ownerRow,
+    license_verified_at: "2026-12-01T05:17:46.967Z",
+    verification_basis: "manual_review",
+  };
+  const html = await render({ provider, profile: asPublic(receipted) });
+  assert.ok(html.includes("Claim verification"));
+  assert.ok(html.includes("claimed and approved after manual review"));
+  assert.ok(html.includes("CCAPP Credentialing"));
+  assert.match(html, /href="https:\/\/ccappcredentialing\.org\/verify-credential\/"/);
+  assert.ok(html.includes("Approved"));
+  assert.ok(html.includes("November 30, 2026"));
+  // No receipt data on the row means no receipt block, and unclaimed
+  // listings never show one.
+  const plain = await render({ provider, profile: asPublic(ownerRow) });
+  assert.ok(!plain.includes("Claim verification"));
+  assert.ok(!plain.includes("License verification"));
+  const unclaimed = await render({ provider, profile: null });
+  assert.ok(!unclaimed.includes("Claim verification"));
+});
+
+test("availability shows its confirmation while fresh and decays after 90 days", async () => {
+  const fresh = await render({ provider, profile: asPublic({ ...ownerRow, availability_status: "accepting", accepting_new: false }) });
+  assert.ok(fresh.includes("Accepting new patients"));
+  assert.ok(fresh.includes("Confirmed"));
+  const staleAt = new Date(Date.now() - 200 * 86_400_000).toISOString();
+  const stale = await render({
+    provider,
+    profile: asPublic({ ...ownerRow, availability_status: "accepting", accepting_new: false, availability_confirmed_at: staleAt }),
+  });
+  assert.ok(stale.includes("Availability not recently confirmed"));
+  assert.ok(!stale.includes("Accepting new patients"));
+});
+
+test("the dashboard form shows availability age and re-confirms in one tap", async () => {
+  const form = await read("src/app/therapists/dashboard/DashboardForm.tsx");
+  assert.match(form, /Availability last confirmed/);
+  assert.match(form, /Re-confirm availability/);
+  assert.match(form, /confirmAvailability: true/);
+  const route = await read("src/app/therapists/api/profile/route.ts");
+  assert.match(route, /body\?\.confirmAvailability === true/);
+  assert.match(route, /confirmAvailability \? \{ availability_confirmed_at: now \}/);
+});
+
 test("the dashboard form carries the registry correction fields", async () => {
   const form = await read("src/app/therapists/dashboard/DashboardForm.tsx");
   assert.match(form, /name="credentialOverride" maxLength=\{80\} defaultValue=\{overlay\.credential_override \?\? ""\}/);
@@ -369,7 +417,9 @@ test("dashboard and public page both render the shared presentation", async () =
 test("successful dashboard writes refresh the profile presentation", async () => {
   const form = await read("src/app/therapists/dashboard/DashboardForm.tsx");
   assert.match(form, /import \{ useRouter \} from "next\/navigation";/);
-  // Save, photo upload, and confirm-details each refresh the server-rendered
-  // profile above the form, so it never keeps showing the page-load copy.
-  assert.equal([...form.matchAll(/router\.refresh\(\)/g)].length, 3);
+  // Save, photo upload, confirm-details, and confirm-availability each
+  // refresh the server-rendered profile above the form, so it never keeps
+  // showing the page-load copy. (Was 3 before the availability re-confirm
+  // shipped in phase 3; the count moved with the feature, deliberately.)
+  assert.equal([...form.matchAll(/router\.refresh\(\)/g)].length, 4);
 });

@@ -44,7 +44,13 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
   const [uploadMessage, setUploadMessage] = useState("");
   const [uploading, setUploading] = useState(false);
   const strength = profileStrength(saved);
-  const needsConfirmation = Math.min(Date.parse(saved.fee_confirmed_at), Date.parse(saved.availability_confirmed_at)) <= staleBefore;
+  const availabilityConfirmedAt = saved.availability_confirmed_at ? Date.parse(saved.availability_confirmed_at) : null;
+  const availabilityAgeDays = availabilityConfirmedAt !== null && Number.isFinite(availabilityConfirmedAt)
+    ? Math.max(0, Math.floor((Date.now() - availabilityConfirmedAt) / 86_400_000)) : null;
+  const needsConfirmation = Math.min(
+    Date.parse(saved.fee_confirmed_at),
+    saved.availability_confirmed_at ? Date.parse(saved.availability_confirmed_at) : 0,
+  ) <= staleBefore;
 
   async function confirmDetails() {
     setBusy(true);
@@ -61,6 +67,26 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
       router.refresh();
     } catch {
       setMessage("Confirmation could not be saved. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function confirmAvailability() {
+    setBusy(true);
+    setMessage("");
+    try {
+      const response = await fetch("/therapists/api/profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: overlay.slug, confirmAvailability: true }),
+      });
+      if (!response.ok) throw new Error();
+      setSaved(await response.json());
+      setMessage("Availability confirmed.");
+      router.refresh();
+    } catch {
+      setMessage("Availability confirmation could not be saved. Try again.");
     } finally {
       setBusy(false);
     }
@@ -263,6 +289,18 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
           </select>
           <span className="text-sm">Shown on your public profile. Leaving it as Not set keeps the display you have now.</span>
         </label>
+        {availabilityAgeDays !== null && availabilityConfirmedAt !== null && (
+          <div>
+            <p className="text-sm">
+              Availability last confirmed {new Date(availabilityConfirmedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+              {" "}({availabilityAgeDays === 0 ? "today" : availabilityAgeDays === 1 ? "1 day ago" : `${availabilityAgeDays} days ago`}).
+              {availabilityAgeDays > 90 && " It has been more than 90 days, so your public profile shows Availability not recently confirmed until you re-confirm."}
+            </p>
+            <button type="button" className={`${button} mt-2`} disabled={busy || uploading} onClick={confirmAvailability}>
+              Re-confirm availability
+            </button>
+          </div>
+        )}
         <button className={button}>Save listing</button>
       </fieldset>
       <p role="status">{message}</p>

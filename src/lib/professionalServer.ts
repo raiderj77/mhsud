@@ -12,9 +12,9 @@ export function isProfessionalBackendConfigured() {
   return Boolean(url.trim() && anonKey.trim() && serviceKey.trim());
 }
 
-const profileColumns = "slug,npi,phone,website,bio,insurances,languages,session_fee,telehealth,accepting_new,updated_at,photo_path,public_email,show_phone,show_email,specialties,approaches,populations,years_in_practice,education,office_area,in_person,credential_override,license_override,availability_status,modalities,specialty_fees";
+const profileColumns = "slug,npi,phone,website,bio,insurances,languages,session_fee,telehealth,accepting_new,updated_at,photo_path,public_email,show_phone,show_email,specialties,approaches,populations,years_in_practice,education,office_area,in_person,credential_override,license_override,availability_status,modalities,specialty_fees,license_verified_at,verification_basis,availability_confirmed_at";
 const claimColumns = "reference,slug,status,created_at";
-const ownerColumns = `${profileColumns},fee_confirmed_at,availability_confirmed_at`;
+const ownerColumns = `${profileColumns},fee_confirmed_at`;
 const clientOptions = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
 
 export interface SpecialtyFee {
@@ -51,11 +51,13 @@ export interface PublicProfile {
   availability_status: "accepting" | "waitlist" | "not_accepting" | null;
   modalities: string[];
   specialty_fees: SpecialtyFee[];
+  license_verified_at: string | null;
+  verification_basis: "licensure_proof" | "license_number" | "manual_review" | null;
+  availability_confirmed_at: string | null;
 }
 
 export interface OwnerProfile extends PublicProfile {
   fee_confirmed_at: string;
-  availability_confirmed_at: string;
 }
 
 type Claim = { reference: string; slug: string; npi: string; work_email: string; license_number: string; license_match: boolean; requires_licensure_proof: boolean; licensure_proof_number: string };
@@ -100,6 +102,41 @@ export async function getDirectoryStrength() {
       if (error) return null;
       for (const profile of data) ranks.set(profile.slug, profileStrength(profile).percent);
       if (data.length < batchSize) return ranks;
+      cursor = data[data.length - 1].slug;
+    }
+  });
+}
+
+export interface ClaimedOverlay {
+  slug: string;
+  insurances: string[];
+  languages: string[];
+  modalities: string[];
+  specialty_fees: SpecialtyFee[];
+  session_fee: string;
+  telehealth: boolean;
+  accepting_new: boolean;
+  availability_status: "accepting" | "waitlist" | "not_accepting" | null;
+}
+
+/**
+ * Every claimed profile's overlay fields the directory detail filters run
+ * over. Claimed profiles are few, so this pages the whole table the same
+ * way getDirectoryStrength does; null means the backend is unavailable.
+ */
+export async function getClaimedOverlays() {
+  return await safely(async () => {
+    const client = service();
+    const overlays: ClaimedOverlay[] = [];
+    const batchSize = 500;
+    for (let cursor = ""; ; ) {
+      const { data, error } = await client.from("therapist_profiles")
+        .select("slug,insurances,languages,modalities,specialty_fees,session_fee,telehealth,accepting_new,availability_status")
+        .gt("slug", cursor).order("slug").limit(batchSize)
+        .returns<ClaimedOverlay[]>();
+      if (error) return null;
+      overlays.push(...data);
+      if (data.length < batchSize) return overlays;
       cursor = data[data.length - 1].slug;
     }
   });

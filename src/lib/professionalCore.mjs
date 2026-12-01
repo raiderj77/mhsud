@@ -329,6 +329,145 @@ export function registryDisplay(provider, profile) {
 }
 
 /**
+ * The verification receipt for a claimed profile, built only from what the
+ * claim record actually holds: the basis stored at decision time says what
+ * license evidence the claim carried, and the licensing authority is named
+ * only when it is clearly derivable from the displayed credential. Anything
+ * else falls back to the generic California line. Unclaimed profiles and
+ * claims decided before receipts existed return null and show nothing.
+ * @param {{credential?: string, registryLicenseNumbers?: string[]}} provider
+ * @param {{license_verified_at?: string | null, verification_basis?: string | null,
+ * credential_override?: string | null, license_override?: string | null} | null} profile
+ */
+export function verificationReceipt(provider, profile) {
+  const verifiedAt = profile?.license_verified_at;
+  const basis = profile?.verification_basis;
+  if (!verifiedAt || !["licensure_proof", "license_number", "manual_review"].includes(basis ?? "")) return null;
+  const date = new Date(verifiedAt);
+  if (Number.isNaN(date.getTime())) return null;
+  const dateLabel = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles", year: "numeric", month: "long", day: "numeric",
+  }).format(date);
+  const tokens = new Set(registryDisplay(provider, profile).credential.toUpperCase().split(/[^A-Z0-9]+/));
+  const dcaSearch = "https://search.dca.ca.gov/";
+  const authority = ["LCSW", "LMFT", "LPCC", "ASW", "AMFT", "APCC", "MFT", "CSW"].some(token => tokens.has(token))
+    ? { name: "California Board of Behavioral Sciences", url: dcaSearch, linkLabel: "Check the current license status" }
+    : tokens.has("PSYCHOLOGIST") || tokens.has("PSY")
+      ? { name: "California Board of Psychology", url: dcaSearch, linkLabel: "Check the current license status" }
+      : tokens.has("CADC") || tokens.has("RADT")
+        ? { name: "CCAPP Credentialing", url: "https://ccappcredentialing.org/verify-credential/", linkLabel: "Check the current credential status" }
+        : null;
+  return {
+    title: basis === "manual_review" ? "Claim verification" : "License verification",
+    basisLine: basis === "licensure_proof"
+      ? "A full license number was provided as proof of licensure when this listing was claimed."
+      : basis === "license_number"
+        ? "A license number was provided with the claim and reviewed when this listing was approved."
+        : "This listing was claimed and approved after manual review.",
+    sourceLine: authority ? `Licensing authority: ${authority.name}` : "License verified against California licensing records",
+    sourceUrl: authority?.url ?? dcaSearch,
+    sourceLinkLabel: authority?.linkLabel ?? "Check the current status in the California DCA license search",
+    dateVerb: basis === "manual_review" ? "Approved" : "Verified",
+    dateLabel,
+    // The weekly re-check exists only for associate-proof claims (the
+    // associate licensure check); never print a cadence we do not run.
+    cadenceLine: basis === "licensure_proof" ? "License status is re-checked weekly." : null,
+  };
+}
+
+export const AVAILABILITY_FRESH_DAYS = 90;
+
+/**
+ * Availability display with freshness decay, computed at render time (the
+ * stored status is never deleted). A set status asserts itself only while
+ * its confirmation is at most 90 days old; past that, or with no
+ * confirmation on record, the public page shows "Availability not recently
+ * confirmed" instead. The dashboard re-confirm refreshes the timestamp.
+ * @param {{availability_status?: string | null, accepting_new?: boolean,
+ * availability_confirmed_at?: string | null} | null} profile
+ * @param {Date} [now]
+ */
+export function availabilityFreshness(profile, now = new Date()) {
+  const label = availabilityDisplay(profile ?? {});
+  if (!label) return { state: "none", label: "", confirmedLabel: "" };
+  const confirmedAt = Date.parse(profile?.availability_confirmed_at ?? "");
+  const fresh = Number.isFinite(confirmedAt) &&
+    now.getTime() - confirmedAt <= AVAILABILITY_FRESH_DAYS * 86_400_000;
+  if (!fresh) return { state: "stale", label: "Availability not recently confirmed", confirmedLabel: "" };
+  const month = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", year: "numeric" })
+    .format(new Date(confirmedAt));
+  return { state: "fresh", label, confirmedLabel: `Confirmed ${month}` };
+}
+
+/** Every fee a profile carries, as numbers: per-specialty rows plus the legacy session fee when it parses. */
+export function profileFees(profile) {
+  const fees = [];
+  for (const row of Array.isArray(profile?.specialty_fees) ? profile.specialty_fees : []) {
+    if (typeof row?.amount === "number" && Number.isFinite(row.amount)) fees.push(row.amount);
+  }
+  const legacy = typeof profile?.session_fee === "string"
+    ? /(\d[\d,]*(?:\.\d{1,2})?)/.exec(profile.session_fee) : null;
+  if (legacy) fees.push(Number(legacy[1].replaceAll(",", "")));
+  return fees;
+}
+
+function feeBound(value) {
+  if (typeof value !== "string" || value.trim() === "") return null;
+  const amount = Number(value);
+  return Number.isFinite(amount) && amount >= 0 && amount <= 100000 ? amount : null;
+}
+
+/**
+ * Detail filters run over claimed-profile overlay data only. Parsing is
+ * strict: an unknown modality or availability value means the filter is
+ * simply off, never an error and never a silent widening of the search.
+ * @param {Record<string, string | undefined>} search
+ */
+export function parseDetailFilters(search) {
+  const text = value => typeof value === "string" ? value.trim().slice(0, 60) : "";
+  return {
+    insurance: text(search.insurance),
+    language: text(search.language),
+    modality: typeof search.modality === "string" && modalityById(search.modality) ? search.modality : "",
+    feeMin: feeBound(search.fee_min),
+    feeMax: feeBound(search.fee_max),
+    telehealth: search.telehealth === "1",
+    availability: typeof search.availability === "string" && AVAILABILITY_STATUSES.includes(search.availability)
+      ? search.availability : "",
+  };
+}
+
+/** @param {ReturnType<typeof parseDetailFilters>} filters */
+export function hasDetailFilters(filters) {
+  return Boolean(filters.insurance || filters.language || filters.modality ||
+    filters.feeMin !== null || filters.feeMax !== null || filters.telehealth || filters.availability);
+}
+
+/**
+ * @param {{insurances: string[], languages: string[], modalities: string[],
+ * specialty_fees: {amount: number}[], session_fee: string, telehealth: boolean,
+ * accepting_new: boolean, availability_status: string | null}} profile
+ * @param {ReturnType<typeof parseDetailFilters>} filters
+ */
+export function matchesDetailFilters(profile, filters) {
+  const inList = (list, wanted) => list.some(item => item.toLowerCase() === wanted.toLowerCase());
+  if (filters.insurance && !inList(profile.insurances, filters.insurance)) return false;
+  if (filters.language && !inList(profile.languages, filters.language)) return false;
+  if (filters.modality && !profile.modalities.includes(filters.modality)) return false;
+  if (filters.telehealth && !profile.telehealth) return false;
+  if (filters.availability) {
+    const effective = profile.availability_status ?? (profile.accepting_new ? "accepting" : "");
+    if (effective !== filters.availability) return false;
+  }
+  if (filters.feeMin !== null || filters.feeMax !== null) {
+    const low = filters.feeMin ?? 0;
+    const high = filters.feeMax ?? Number.POSITIVE_INFINITY;
+    if (!profileFees(profile).some(fee => fee >= low && fee <= high)) return false;
+  }
+  return true;
+}
+
+/**
  * The availability line for a claimed profile. The owner's three-state
  * status wins when set; unset keeps the legacy display exactly: the
  * "Accepting new patients" badge when accepting_new is on, nothing when off.

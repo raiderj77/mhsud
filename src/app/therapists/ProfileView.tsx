@@ -1,12 +1,12 @@
 import { SITE_URL } from "@/lib/metadata";
 import { therapistSnapshot, type Therapist } from "@/lib/therapists";
-import { registryDisplay, availabilityDisplay, modalityDisplay, specialtyFeeDisplay } from "@/lib/professionalCore.mjs";
+import { registryDisplay, availabilityFreshness, modalityDisplay, specialtyFeeDisplay, verificationReceipt } from "@/lib/professionalCore.mjs";
 import { profilePhotoUrl, type PublicProfile } from "@/lib/professionalServer";
 import { LICENSE_NOTE, REGISTRY_URL, therapistPath } from "@/lib/therapistsCore.mjs";
 import { ProfileContact, ProfileShare } from "./ProfileActions";
 
 export function ContactCard({ profile }: { profile: PublicProfile }) {
-  const availability = availabilityDisplay(profile);
+  const availability = availabilityFreshness(profile);
   const modalities = modalityDisplay(profile);
   const feeRows = specialtyFeeDisplay(profile);
   return (
@@ -54,10 +54,13 @@ export function ContactCard({ profile }: { profile: PublicProfile }) {
       {profile.office_area && <p>Service area {profile.office_area}</p>}
       {profile.years_in_practice !== null && <p>Years in practice {profile.years_in_practice}</p>}
       {profile.education && <p>Education {profile.education}</p>}
-      {availability && (
-        <p><span className={availability === "Accepting new patients"
+      {availability.state !== "none" && (
+        <p><span className={availability.state === "fresh" && availability.label === "Accepting new patients"
           ? "inline-flex items-center rounded-full bg-navy px-3 py-1 text-sm font-medium text-white"
-          : "inline-flex items-center rounded-full border border-neutral-400 px-3 py-1 text-sm font-medium"}>{availability}</span></p>
+          : "inline-flex items-center rounded-full border border-neutral-400 px-3 py-1 text-sm font-medium"}>{availability.label}</span>
+          {availability.confirmedLabel && (
+            <span className="ml-2 text-sm text-neutral-600 dark:text-neutral-400">{availability.confirmedLabel}</span>
+          )}</p>
       )}
     </section>
   );
@@ -81,6 +84,7 @@ export function ProfilePresentation({ provider, profile, share = false }: {
   // Owner-corrected display values win over the registry record; with no
   // override set these are the registry values verbatim.
   const display = registryDisplay(provider, profile);
+  const receipt = profile && verificationReceipt(provider, profile);
 
   return (
     <>
@@ -123,6 +127,17 @@ export function ProfilePresentation({ provider, profile, share = false }: {
           <p className="text-sm text-neutral-600 dark:text-neutral-400">Data retrieved {therapistSnapshot.generatedAt}</p>
         )}
       </section>
+      {receipt && (
+        <section className="mt-6 rounded-lg border border-neutral-400 p-4">
+          <h2 className="text-xl font-semibold">{receipt.title}</h2>
+          <p className="mt-2">{receipt.basisLine}</p>
+          <p className="mt-1">{receipt.sourceLine}.{" "}
+            <a href={receipt.sourceUrl} rel="noreferrer" className="inline-flex min-h-[44px] items-center underline">{receipt.sourceLinkLabel}</a>
+          </p>
+          <p className="mt-1">{receipt.dateVerb} {receipt.dateLabel}</p>
+          {receipt.cadenceLine && <p className="mt-1">{receipt.cadenceLine}</p>}
+        </section>
+      )}
     </>
   );
 }
