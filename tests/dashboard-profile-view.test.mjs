@@ -345,7 +345,7 @@ test("the verification receipt renders from the claim record, and only then", as
   assert.ok(html.includes("Claim verification"));
   assert.ok(html.includes("claimed and approved after manual review"));
   assert.ok(html.includes("CCAPP Credentialing"));
-  assert.ok(html.includes("https://ccappcredentialing.org/verify-credential/"));
+  assert.match(html, /href="https:\/\/ccappcredentialing\.org\/verify-credential\/"/);
   assert.ok(html.includes("Approved"));
   assert.ok(html.includes("November 30, 2026"));
   // No receipt data on the row means no receipt block, and unclaimed
