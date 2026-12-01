@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { profileStrength } from "@/lib/professionalCore.mjs";
 import type { OwnerProfile } from "@/lib/professionalServer";
 
@@ -30,6 +31,7 @@ export function SignOutButton() {
 }
 
 export default function DashboardForm({ overlay, staleBefore }: { overlay: OwnerProfile; staleBefore: number }) {
+  const router = useRouter();
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [hasWebsite, setHasWebsite] = useState(Boolean(overlay.website));
@@ -51,6 +53,7 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
       if (!response.ok) throw new Error();
       setSaved(await response.json());
       setMessage("Fee and availability confirmed.");
+      router.refresh();
     } catch {
       setMessage("Confirmation could not be saved. Try again.");
     } finally {
@@ -70,6 +73,7 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
       const { path } = await response.json();
       setSaved(previous => ({ ...previous, photo_path: path }));
       setUploadMessage("Photo saved.");
+      router.refresh();
     } catch {
       setUploadMessage("Photo upload failed. Choose a JPEG or PNG image up to 2 MB and try again.");
     } finally {
@@ -115,6 +119,9 @@ export default function DashboardForm({ overlay, staleBefore }: { overlay: Owner
       if (response.ok) {
         setHasWebsite(Boolean(result.website));
         setSaved(result);
+        // Re-render the server components so the profile presentation above
+        // this form shows the values just saved, not the page-load copy.
+        router.refresh();
       }
       setMessage(response.ok ? "Listing saved." : result.error);
     } catch {

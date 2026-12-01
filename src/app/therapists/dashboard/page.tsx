@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTherapist } from "@/lib/therapists";
+import { visibleContact } from "@/lib/professionalCore.mjs";
 import { getClaimsByEmail, getOverlaysByEmail, getSessionUser, isProfessionalBackendConfigured } from "@/lib/professionalServer";
 import DashboardForm, { SignOutButton } from "./DashboardForm";
+import { ProfilePresentation } from "../ProfileView";
 import { SharePanel } from "./SharePanel";
 import { ProfileStats } from "./ProfileStats";
 
@@ -34,10 +36,15 @@ export default async function DashboardPage() {
       {overlays.map(overlay => {
         const listing = getTherapist(overlay.slug);
         if (!listing) return null;
+        // Shape the owner's row exactly as the public page serves it, so the
+        // profile shown here is the profile visitors see, hidden contact and all.
+        const contact = visibleContact(overlay);
+        const publicProfile = { ...overlay, phone: contact.phone, public_email: contact.email };
         return (
           <section key={overlay.slug} className="space-y-3 rounded-lg border p-4">
             <h2 className="rounded-md bg-navy px-4 py-3 text-xl font-semibold text-white">{listing.name}, {listing.city}</h2>
-            <Link className="inline-flex min-h-[44px] items-center underline" href={`/therapists/${listing.slug}`}>View public listing</Link>
+            <Link className="inline-flex min-h-[44px] items-center underline" href={`/therapists/${listing.slug}`}>View your public profile</Link>
+            <ProfilePresentation provider={listing} profile={publicProfile} />
             <DashboardForm overlay={overlay} staleBefore={staleBefore} />
             <SharePanel slug={listing.slug} />
             <ProfileStats slug={listing.slug} />
