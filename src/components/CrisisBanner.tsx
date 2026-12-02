@@ -16,7 +16,7 @@ export function CrisisBanner() {
           <a
             href="tel:988"
             className={crisisLinkClass}
-            aria-label="Call the United States 988 Suicide and Crisis Lifeline"
+            aria-label="call 988, the United States 988 Suicide and Crisis Lifeline"
           >
             call 988
           </a>{" "}
@@ -24,7 +24,7 @@ export function CrisisBanner() {
           <a
             href="sms:988"
             className={crisisLinkClass}
-            aria-label="Open a text message to the United States 988 Suicide and Crisis Lifeline"
+            aria-label="text 988, the United States 988 Suicide and Crisis Lifeline"
           >
             text 988
           </a>
@@ -32,7 +32,7 @@ export function CrisisBanner() {
           <a
             href="sms:741741"
             className={crisisLinkClass}
-            aria-label="Open a text message to the United States Crisis Text Line at 741741; type HOME to begin"
+            aria-label="text HOME to 741741, the United States Crisis Text Line; type HOME to begin"
           >
             text HOME to 741741
           </a>
@@ -40,7 +40,7 @@ export function CrisisBanner() {
           <a
             href="tel:+18006624357"
             className={crisisLinkClass}
-            aria-label="Call the United States SAMHSA National Helpline for treatment referral and information at 1-800-662-4357"
+            aria-label="SAMHSA National Helpline at 1-800-662-4357, call for United States treatment referral and information"
           >
             SAMHSA National Helpline at 1-800-662-4357
           </a>
@@ -50,7 +50,7 @@ export function CrisisBanner() {
             target="_blank"
             rel="noopener noreferrer"
             className={crisisLinkClass}
-            aria-label="Visit the official 988 Lifeline help page"
+            aria-label="Official 988 help options, visit the official 988 Lifeline help page"
           >
             Official 988 help options
           </a>
@@ -60,7 +60,7 @@ export function CrisisBanner() {
             target="_blank"
             rel="noopener noreferrer"
             className={crisisLinkClass}
-            aria-label="Find crisis support by country and language through Find A Helpline"
+            aria-label="find local crisis support by country and language through Find A Helpline"
           >
             find local crisis support
           </a>
