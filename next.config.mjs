@@ -1,4 +1,8 @@
 import { legacyBlogRedirects } from "./config/legacy-blog-routes.mjs";
+import {
+  facilityCityRedirects,
+  facilityRedirects,
+} from "./config/facility-redirects.mjs";
 
 export const retiredNonBlogNotFoundPaths = Object.freeze([
   "/depression-test-for-teens",
@@ -195,6 +199,10 @@ const nextConfig = {
       // Next normalizes redirect objects in place, so hand it mutable copies
       // while the audited decision manifest remains immutable.
       ...legacyBlogRedirects.map((redirect) => ({ ...redirect })),
+      // Facility and city URLs retired by the canonical-city cleanup
+      // (PR 229) land on their matching live pages, permanently.
+      ...facilityRedirects.map((redirect) => ({ ...redirect })),
+      ...facilityCityRedirects.map((redirect) => ({ ...redirect })),
     ];
   },
 };
