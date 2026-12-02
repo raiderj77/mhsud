@@ -5,9 +5,14 @@
 // into Los Angeles, and so on), which moved every affected facility
 // detail page and retired 30 city index pages. Each pair below was
 // derived from the facility data files themselves at the revisions
-// before and after the cleanup, and tests/facility-redirects.test.mjs
-// verifies every destination is a live path in the current data and
-// every source is not. Two County of Los Angeles slug-shuffle pairs are
+// before and after the cleanup, matched by facility identity: an exact
+// record match for 77 pairs, and name + street + ZIP for the 11 pairs
+// whose slug suffixes the cleanup also renumbered (the Restore Health,
+// Tarzana Treatment, CRI Help, Bienestar, Penny Lane, and American
+// Health multi-location families). Matching by slug alone scrambles
+// those families, so tests/facility-redirects.test.mjs pins all 11
+// identity pairs explicitly. The tests also verify every destination
+// is a live path in the current data and every source is not. Two County of Los Angeles slug-shuffle pairs are
 // deliberately excluded: their old paths are still live pages serving
 // sibling facilities, so redirecting them would hijack a live page.
 
@@ -92,15 +97,15 @@ export const facilityRedirects = Object.freeze([
   pair("/facilities/ca/woodland-hills/valley-restoration-center-inc", "/facilities/ca/los-angeles/valley-restoration-center-inc"),
   pair("/facilities/ca/woodland-hills/vanity-wellness-center", "/facilities/ca/los-angeles/vanity-wellness-center"),
   pair("/facilities/ca/woodland-hills/warner-park-recovery-center", "/facilities/ca/los-angeles/warner-park-recovery-center"),
-  pair("/facilities/ca/chatsworth/restore-health-and-wellness-center-llc", "/facilities/ca/los-angeles/restore-health-and-wellness-center-llc"),
-  pair("/facilities/ca/chatsworth/restore-health-and-wellness-center-llc-2", "/facilities/ca/los-angeles/restore-health-and-wellness-center-llc-2"),
-  pair("/facilities/ca/chatsworth/restore-health-and-wellness-center-llc-3", "/facilities/ca/los-angeles/restore-health-and-wellness-center-llc-3"),
+  pair("/facilities/ca/chatsworth/restore-health-and-wellness-center-llc", "/facilities/ca/los-angeles/restore-health-and-wellness-center-llc-2"),
+  pair("/facilities/ca/chatsworth/restore-health-and-wellness-center-llc-2", "/facilities/ca/los-angeles/restore-health-and-wellness-center-llc-3"),
+  pair("/facilities/ca/chatsworth/restore-health-and-wellness-center-llc-3", "/facilities/ca/los-angeles/restore-health-and-wellness-center-llc-4"),
   pair("/facilities/ca/north-hills/penny-lane-centers", "/facilities/ca/los-angeles/penny-lane-centers-2"),
-  pair("/facilities/ca/north-hollywood/cri-help-inc", "/facilities/ca/los-angeles/cri-help-inc"),
-  pair("/facilities/ca/panorama-city/bienestar-human-services", "/facilities/ca/los-angeles/bienestar-human-services"),
+  pair("/facilities/ca/north-hollywood/cri-help-inc", "/facilities/ca/los-angeles/cri-help-inc-2"),
+  pair("/facilities/ca/panorama-city/bienestar-human-services", "/facilities/ca/los-angeles/bienestar-human-services-2"),
   pair("/facilities/ca/tarzana/tarzana-treatment-centers-inc", "/facilities/ca/los-angeles/tarzana-treatment-centers-inc-2"),
   pair("/facilities/ca/tarzana/tarzana-treatment-centers-inc-2", "/facilities/ca/los-angeles/tarzana-treatment-centers-inc-3"),
-  pair("/facilities/ca/tarzana/tarzana-treatment-centers-inc-3", "/facilities/ca/lancaster/tarzana-treatment-centers-inc-3"),
+  pair("/facilities/ca/tarzana/tarzana-treatment-centers-inc-3", "/facilities/ca/los-angeles/tarzana-treatment-centers-inc-4"),
   pair("/facilities/ca/venice/american-health-services-llc", "/facilities/ca/los-angeles/american-health-services-llc-2"),
   pair("/facilities/ca/woodland-hills/tarzana-treatment-centers-inc", "/facilities/ca/los-angeles/tarzana-treatment-centers-inc-5"),
 ]);
