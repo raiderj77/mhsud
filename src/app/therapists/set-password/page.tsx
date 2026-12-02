@@ -12,7 +12,12 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function SetPasswordPage() {
+export default async function SetPasswordPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ error?: string }>;
+}) {
+  const params = searchParams ? await searchParams : {};
   if (!isProfessionalBackendConfigured()) {
     return (
       <section className="mx-auto max-w-2xl px-4 py-8">
@@ -42,7 +47,7 @@ export default async function SetPasswordPage() {
         Your email is verified. Choose a password for next time, and you will
         land on your dashboard.
       </p>
-      <SetPasswordForm />
+      <SetPasswordForm formError={params.error === "form"} />
     </section>
   );
 }
