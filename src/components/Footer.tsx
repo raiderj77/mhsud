@@ -22,6 +22,9 @@ const SCREENING_TOOLS = [
   { heading: "Substance Use", links: [
     { href: "/audit-alcohol-test", label: "AUDIT Alcohol" },
     { href: "/audit-c-alcohol-screen", label: "AUDIT-C Quick Screen" },
+    { href: "/cudit-r-cannabis-screening", label: "CUDIT-R Cannabis Screen" },
+    { href: "/alcohol-use-disorder-criteria", label: "AUD Criteria Self-Check" },
+    { href: "/nicotine-dependence-test", label: "FTND Nicotine Dependence" },
     { href: "/cage-aid-substance-abuse-screening", label: "CAGE-AID Information" },
     { href: "/who-assist-substance-screening", label: "WHO ASSIST Information" },
     { href: "/crafft-substance-screening", label: "CRAFFT Information" },
@@ -82,7 +85,7 @@ const INFO_LINKS = [
   { href: "/about", label: "About" },
   { href: "/clinical-evidence", label: "Clinical Evidence" },
   { href: "/methodology", label: "Methodology" },
-  { href: "/for-professionals", label: "For Professionals" },
+  { href: "/for-professionals/screening-implementation-checklist", label: "For Professionals" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/consumer-health-data-privacy", label: "Consumer Health Data Privacy" },

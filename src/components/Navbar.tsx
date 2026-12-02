@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 
 const itemClass =
@@ -17,6 +18,8 @@ export function Navbar() {
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const { isOnline } = useOnlineStatus();
+  const pathname = usePathname();
+  const showSignIn = !(pathname ?? "").startsWith("/embed");
 
   useEffect(() => {
     function handleScroll() {
@@ -130,6 +133,9 @@ export function Navbar() {
           <Link href="/crisis-resources" onClick={closeNavigation} className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-crisis-700 hover:bg-crisis-50 focus-visible:outline-crisis-600">
             Crisis Help
           </Link>
+          {showSignIn && (
+            <Link href="/therapists/sign-in" onClick={closeNavigation} className={itemClass}>Sign in</Link>
+          )}
         </div>
       </div>
     </nav>

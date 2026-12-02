@@ -10,6 +10,7 @@ const EXPLICIT_SENSITIVE_ROUTES = new Set([
   "safety-plan",
   "readiness-to-change",
   "who-5-wellbeing-index",
+  "alcohol-use-disorder-criteria",
   // Interactive health tools whose slugs do not contain one of the generic
   // screening keywords above. Keep these explicit so they cannot load ads or
   // analytics, inherit shared caches, or send a referrer merely because their
@@ -30,6 +31,14 @@ const EXPLICIT_SENSITIVE_ROUTES = new Set([
   "withdrawal-timeline",
 ]);
 
+// Full paths whose first segment does not classify them but which render the
+// same sensitive tool as a classified route. The free AUDIT-C embed renders
+// the identical screener as /audit-c-alcohol-screen, so it receives the same
+// in-browser lifecycle protections (sensitive body marker, URL query and
+// fragment stripping, back-forward cache reload, service-worker network-only
+// handling) on top of its response headers.
+const EXPLICIT_SENSITIVE_PATHS = new Set(["/embed/audit-c"]);
+
 // Cookie-free aggregate measurement uses a separate, narrow allowlist. These
 // routes are topic-neutral policy, trust, professional, or commercial pages.
 // Assessment, result, crisis, condition-specific, blog-detail, and interactive
@@ -44,8 +53,6 @@ const PRIVACY_SAFE_AGGREGATE_ANALYTICS_ROUTES = new Set([
   "/contact",
   "/cookies",
   "/disclaimer",
-  "/for-professionals",
-  "/for-professionals/sample-readiness-review",
   "/for-professionals/screening-implementation-checklist",
   "/for-professionals/screening-instrument-rights-guide",
   "/methodology",
@@ -66,6 +73,7 @@ export function isPrivacySafeAggregateAnalyticsRoute(pathname: string): boolean 
 
 export function isSensitiveRoute(pathname: string): boolean {
   const cleanPath = cleanPathname(pathname);
+  if (EXPLICIT_SENSITIVE_PATHS.has(cleanPath.toLowerCase())) return true;
   const firstSegment = cleanPath.split("/").filter(Boolean)[0]?.toLowerCase();
 
   if (!firstSegment || firstSegment === "blog") return false;

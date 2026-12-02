@@ -13,8 +13,6 @@ All interactive answers and scores are processed locally in the browser. MindChe
 - [Reviewer profile and credential scope](https://mindchecktools.com/about/jason-ramirez)
 - [Editorial methodology](https://mindchecktools.com/methodology)
 - [Clinical evidence and source notes](https://mindchecktools.com/clinical-evidence)
-- [Privacy and Screening Readiness Review](https://mindchecktools.com/for-professionals): Fixed-scope review using public or fictional evidence only; no patient data accepted.
-- [Fictional readiness review sample](https://mindchecktools.com/for-professionals/sample-readiness-review): Printable example with no real client or health data.
 
 ## Start here
 
@@ -25,6 +23,11 @@ All interactive answers and scores are processed locally in the browser. MindChe
 - [Recommended mental-health and recovery books](https://mindchecktools.com/recommended-reading): Six edition-specific educational resources with selection reasons, limits, and affiliate disclosure.
 - [Crisis resources](https://mindchecktools.com/crisis-resources)
 
+## Directories
+
+- [California therapist directory](https://mindchecktools.com/therapists): 192,905 provider listings across 850 California cities and towns, built from the national provider registry. Listings are shown as reported to the registry and are not independently verified; licensure is verified when a provider claims a listing.
+- [Substance use treatment facility directory](https://mindchecktools.com/facilities): 12,200 treatment programs across the United States, built from the SAMHSA National Directory and state licensing rosters.
+
 ## Published instruments: interactive and information pages
 
 Interactive entries are educational self-screens, not diagnostic services. Entries labeled information contain no questionnaire, scoring, or personal result.
@@ -34,6 +37,9 @@ Interactive entries are educational self-screens, not diagnostic services. Entri
 - [SPIN social-anxiety information and licensing boundary](https://mindchecktools.com/spin-social-anxiety-test)
 - [AUDIT alcohol use screen](https://mindchecktools.com/audit-alcohol-test)
 - [AUDIT-C alcohol screen](https://mindchecktools.com/audit-c-alcohol-screen)
+- [CUDIT-R cannabis screen](https://mindchecktools.com/cudit-r-cannabis-screening)
+- [Alcohol use disorder criteria self-check](https://mindchecktools.com/alcohol-use-disorder-criteria)
+- [FTND nicotine dependence test](https://mindchecktools.com/nicotine-dependence-test)
 - [CAGE-AID substance-use information and rights boundary](https://mindchecktools.com/cage-aid-substance-abuse-screening)
 - [DASS-21 information and public-use boundary](https://mindchecktools.com/dass-21-depression-anxiety-stress)
 - [ACE Questionnaire information and provenance boundary](https://mindchecktools.com/ace-questionnaire)
@@ -77,6 +83,11 @@ Interactive entries are educational self-screens, not diagnostic services. Entri
 - [PHQ-9 score interpretation](https://mindchecktools.com/phq-9-score-interpretation)
 - [GAD-7 score interpretation](https://mindchecktools.com/gad-7-score-interpretation)
 - [AUDIT score interpretation](https://mindchecktools.com/audit-score-interpretation)
+- [What is the AUDIT test](https://mindchecktools.com/what-is-the-audit-test)
+- [Alcohol withdrawal timeline](https://mindchecktools.com/alcohol-withdrawal-timeline)
+- [Signs of alcoholism](https://mindchecktools.com/signs-of-alcoholism)
+- [What is the DAST-10 test](https://mindchecktools.com/what-is-the-dast-test)
+- [What is the CAGE questionnaire](https://mindchecktools.com/what-is-the-cage-questionnaire)
 - [PCL-5 score interpretation](https://mindchecktools.com/pcl-5-score-interpretation)
 - [ASRS score interpretation](https://mindchecktools.com/asrs-score-interpretation)
 
@@ -87,4 +98,4 @@ Interactive entries are educational self-screens, not diagnostic services. Entri
 - [Disclaimer](https://mindchecktools.com/disclaimer)
 - [Accessibility](https://mindchecktools.com/accessibility)
 
-Last reviewed: 2026-08-17.
+Last reviewed: 2026-11-27.

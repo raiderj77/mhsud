@@ -91,11 +91,69 @@ const nextConfig = {
         ],
       },
       {
+        // The free AUDIT-C embed (/embed/audit-c) is the one route that
+        // third-party sites may frame. This rule follows the global rule
+        // above and overrides the framing headers for this path, and it
+        // also restores the screener privacy posture: private no-store
+        // caching and no-referrer, matching /audit-c-alcohol-screen. The
+        // middleware applies those to the main page because its first
+        // segment matches the sensitive-route rule; "embed" does not, so
+        // this rule carries them instead. Every other route, including
+        // /audit-c-alcohol-screen, keeps X-Frame-Options: DENY and
+        // frame-ancestors 'none'. The AUDIT-C is a
+        // WHO instrument held under a noncommercial boundary, so the embed
+        // stays free and separate from any paid product. ALLOWALL is a
+        // non-blocking X-Frame-Options value; the operative control is the
+        // Content-Security-Policy frame-ancestors directive below.
+        source: "/embed/audit-c",
+        headers: [
+          { key: "X-Frame-Options", value: "ALLOWALL" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "private, no-store, max-age=0, must-revalidate" },
+          { key: "CDN-Cache-Control", value: "no-store" },
+          { key: "Vercel-CDN-Cache-Control", value: "no-store" },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "frame-ancestors *",
+              "form-action 'self'",
+              "manifest-src 'self'",
+              "worker-src 'self'",
+              "script-src 'self' 'unsafe-inline'",
+              "style-src 'self' 'unsafe-inline'",
+              "font-src 'self'",
+              "img-src 'self' data: https:",
+              "connect-src 'self'",
+              "frame-src 'none'",
+            ].join("; "),
+          },
+        ],
+      },
+      {
         source: "/api/:path*",
         headers: [
           { key: "Cache-Control", value: "private, no-store, max-age=0, must-revalidate" },
           { key: "CDN-Cache-Control", value: "no-store" },
           { key: "Vercel-CDN-Cache-Control", value: "no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
+        source: "/therapists/:path(sign-in|dashboard)",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
+        source: "/therapists/:path(auth|api)/:rest*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Referrer-Policy", value: "no-referrer" },
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
@@ -131,6 +189,8 @@ const nextConfig = {
       { source: "/audit", destination: "/audit-alcohol-test", permanent: true },
       { source: "/depression-test", destination: "/phq-9-depression-test", permanent: true },
       { source: "/anxiety-test", destination: "/gad-7-anxiety-test", permanent: true },
+      { source: "/for-professionals", destination: "/therapists/pricing", permanent: true },
+      { source: "/for-professionals/sample-readiness-review", destination: "/therapists/pricing", permanent: true },
       ...quarantinedRedirects,
       // Next normalizes redirect objects in place, so hand it mutable copies
       // while the audited decision manifest remains immutable.

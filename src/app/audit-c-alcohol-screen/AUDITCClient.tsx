@@ -7,6 +7,8 @@ import { DisclaimerGate } from "@/components/DisclaimerGate";
 import { ToolReviewerBio } from "@/components/ToolReviewerBio";
 import { ReflectionPrompts } from "@/components/ReflectionPrompts";
 import { ReflectionSummary } from "@/components/ReflectionSummary";
+import { ResultCard } from "@/components/ResultCard";
+import { firstSentence } from "@/lib/resultCard.mjs";
 import { REFLECTION_PROMPTS } from "@/lib/reflectionPrompts";
 import {
   PRIVATE_SHARE_COPIED_MESSAGE,
@@ -245,6 +247,14 @@ export function AUDITCClient({ faqData }: Props) {
             </div>
           </div>
 
+          <ResultCard
+            toolName="AUDIT-C Quick Alcohol Screen"
+            toolPath="/audit-c-alcohol-screen"
+            score={`${totalScore} / 12`}
+            band={range.level}
+            meaning={firstSentence(range.description)}
+          />
+
           <div className="card p-5 sm:p-6 mb-5">
             <h3 className="font-serif text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">Your Response Summary</h3>
             <div className="divide-y divide-sand-100 dark:divide-neutral-700">
@@ -434,7 +444,7 @@ export function AUDITCClient({ faqData }: Props) {
 
           <footer className="border-t border-sand-200 dark:border-neutral-700 pt-6 text-center">
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed mb-2">
-              The AUDIT-C is derived from the AUDIT developed by the World Health Organization. It is in the public domain.
+              The AUDIT-C is derived from the AUDIT developed by the World Health Organization. It is not public domain. MindCheck Tools treats it under the same noncommercial boundary as the AUDIT and keeps this screening free and separate from any paid product.
             </p>
             <p className="text-xs text-neutral-500 dark:text-neutral-400">This tool is for educational purposes only. Not medical advice, a diagnosis, or a treatment recommendation.</p>
             <ToolReviewerBio />

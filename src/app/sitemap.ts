@@ -31,6 +31,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/gad-7-anxiety-test`, lastModified: may14, changeFrequency: "monthly" as const, priority: 0.9 },
     { url: `${SITE_URL}/audit-alcohol-test`, lastModified: "2026-09-05", changeFrequency: "monthly" as const, priority: 0.9 },
     { url: `${SITE_URL}/audit-c-alcohol-screen`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/cudit-r-cannabis-screening`, lastModified: "2026-11-26", changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/alcohol-use-disorder-criteria`, lastModified: "2026-11-26", changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/nicotine-dependence-test`, lastModified: "2026-11-26", changeFrequency: "monthly" as const, priority: 0.8 },
 { url: `${SITE_URL}/cage-aid-substance-abuse-screening`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${SITE_URL}/pcl-5-ptsd-screening`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.9 },
     { url: `${SITE_URL}/pc-ptsd-5-screening`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
@@ -91,6 +94,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/phq-9-score-interpretation`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${SITE_URL}/gad-7-score-interpretation`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${SITE_URL}/audit-score-interpretation`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/what-is-the-audit-test`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/alcohol-withdrawal-timeline`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/signs-of-alcoholism`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/what-is-the-dast-test`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/what-is-the-cage-questionnaire`, lastModified: "2026-11-25", changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/what-is-the-cudit-r-test`, lastModified: "2026-11-26", changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/what-is-the-ftnd-test`, lastModified: "2026-11-26", changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${SITE_URL}/pcl-5-score-interpretation`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${SITE_URL}/asrs-score-interpretation`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
 { url: `${SITE_URL}/dass-21-score-interpretation`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
@@ -143,8 +153,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/grief-assessment`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${SITE_URL}/phq-4-anxiety-depression-screen`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${SITE_URL}/contact`, lastModified: "2026-03-03T00:00:00.000Z", changeFrequency: "monthly" as const, priority: 0.4 },
-    { url: `${SITE_URL}/for-professionals`, lastModified: aug6, changeFrequency: "monthly" as const, priority: 0.7 },
-    { url: `${SITE_URL}/for-professionals/sample-readiness-review`, lastModified: "2026-08-22T00:00:00.000Z", changeFrequency: "monthly" as const, priority: 0.6 },
     { url: `${SITE_URL}/for-professionals/screening-implementation-checklist`, lastModified: aug6, changeFrequency: "monthly" as const, priority: 0.7 },
     { url: `${SITE_URL}/for-professionals/screening-instrument-rights-guide`, lastModified: "2026-08-07T00:00:00.000Z", changeFrequency: "monthly" as const, priority: 0.7 },
     { url: `${SITE_URL}/recommended-reading`, lastModified: "2026-08-17T00:00:00.000Z", changeFrequency: "monthly" as const, priority: 0.6 },
@@ -153,6 +161,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/about/jason-ramirez`, lastModified: may14, changeFrequency: "monthly" as const, priority: 0.6 },
     { url: `${SITE_URL}/conditions`, changeFrequency: "weekly" as const, priority: 0.7 },
     { url: `${SITE_URL}/screening-tools`, lastModified: lastUpdated, changeFrequency: "weekly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/therapists`, lastModified: "2026-11-19", changeFrequency: "weekly" as const, priority: 0.8 },
+    { url: `${SITE_URL}/facilities`, lastModified: lastUpdated, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${SITE_URL}/clinical-evidence`, lastModified: "2026-09-05", changeFrequency: "monthly" as const, priority: 0.7 },
     { url: `${SITE_URL}/methodology`, lastModified: "2026-09-05", changeFrequency: "monthly" as const, priority: 0.6 },
     { url: `${SITE_URL}/privacy`, lastModified: lastUpdated, changeFrequency: "monthly" as const, priority: 0.4 },
@@ -166,8 +176,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const index = getDirectoryIndex();
   const directory = directoryPaths(index, await getAllFacilities()).map(path => ({ url: `${SITE_URL}${path}`, lastModified: index.generatedAt }));
   if (staticPages.length + directory.length >= 45000) throw new Error("Sitemap requires splitting before release");
+  const seen = new Set<string>();
   return [...staticPages.filter(({ url }) => {
     const path = new URL(url).pathname.replace(/\/$/, "") || "/";
     return !QUARANTINED_PATHS.has(path);
-  }), ...directory];
+  }), ...directory].filter(({ url }) => {
+    if (seen.has(url)) return false;
+    seen.add(url);
+    return true;
+  });
 }

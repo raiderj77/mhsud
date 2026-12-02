@@ -156,6 +156,39 @@ const TOOLS: Tool[] = [
     category: "Substance Use & Addiction",
   },
   {
+    href: "/cudit-r-cannabis-screening",
+    title: "CUDIT-R Cannabis Screen",
+    description: "8-item validated cannabis use screen for the past six months, with the published 8 and 12 cut points.",
+    badge: "Validated",
+    time: "~2 min",
+    questions: 8,
+    color: "sage",
+    status: "live",
+    category: "Substance Use & Addiction",
+  },
+  {
+    href: "/alcohol-use-disorder-criteria",
+    title: "AUD Criteria Self-Check",
+    description: "Count how many of the 11 alcohol use disorder criteria match your past 12 months. Educational, not a diagnosis.",
+    badge: "Original",
+    time: "~2 min",
+    questions: 11,
+    color: "sage",
+    status: "live",
+    category: "Substance Use & Addiction",
+  },
+  {
+    href: "/nicotine-dependence-test",
+    title: "FTND Nicotine Dependence Test",
+    description: "6-item Fagerström test of physical nicotine dependence for people who smoke cigarettes.",
+    badge: "Validated",
+    time: "~1 min",
+    questions: 6,
+    color: "sage",
+    status: "live",
+    category: "Substance Use & Addiction",
+  },
+  {
     href: "/cage-aid-substance-abuse-screening",
     title: "CAGE-AID Screening Information",
     description: "Evidence and reproduction-rights context without displaying questions, collecting substance-use answers, or returning a score.",
@@ -682,8 +715,8 @@ export default function HomePage() {
           </article>
           <article className="card p-6 md:col-start-2">
             <h3 className="font-serif text-xl font-bold text-neutral-900 dark:text-neutral-50">For professional teams</h3>
-            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">Review a fixed-scope, no-health-data screening implementation readiness service and a fictional sample deliverable.</p>
-            <Link href="/for-professionals" className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-sage-700 hover:underline dark:text-sage-400">Professional resources &rarr;</Link>
+            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">Use the free, no-health-data screening implementation checklist and instrument rights guide for your own screening pages.</p>
+            <Link href="/for-professionals/screening-implementation-checklist" className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-sage-700 hover:underline dark:text-sage-400">Professional resources &rarr;</Link>
           </article>
         </div>
       </section>
@@ -726,7 +759,7 @@ export default function HomePage() {
             <Link href="/clinical-evidence" className="font-semibold text-sage-700 dark:text-sage-400 underline underline-offset-2">
               Review source evidence
             </Link>
-            <Link href="/for-professionals" className="font-semibold text-sage-700 dark:text-sage-400 underline underline-offset-2">
+            <Link href="/for-professionals/screening-implementation-checklist" className="font-semibold text-sage-700 dark:text-sage-400 underline underline-offset-2">
               Professional implementation resources
             </Link>
           </nav>

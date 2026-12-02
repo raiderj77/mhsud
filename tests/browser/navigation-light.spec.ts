@@ -22,7 +22,7 @@ for (const width of [390, 1280]) {
     }
     const help = nav.getByRole('button', { name: 'Find Help' });
     const items = nav.locator('#primary-navigation > a, #primary-navigation > div > button');
-    expect(await items.allTextContents()).toEqual(['Take a Screening', 'Find Help', 'Conditions', 'Crisis Help']);
+    expect(await items.allTextContents()).toEqual(['Take a Screening', 'Find Help', 'Conditions', 'Crisis Help', 'Sign in']);
     await expect(help).toHaveAttribute('aria-expanded', 'false');
     await expect(nav.getByRole('link', { name: 'Therapists', exact: true })).toBeHidden();
     await help.focus();
