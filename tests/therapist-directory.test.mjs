@@ -100,7 +100,11 @@ test("streaming CSV uses numbered license slots without gating on license state 
     await run(process.execPath, args);
     const snapshotPath = join(directory, "by-state", "CA.json");
     const snapshot = await readFile(snapshotPath, "utf8");
-    assert.equal(JSON.parse(snapshot).providers.length, 2);
+    const written = JSON.parse(snapshot).providers;
+    // The 2 collected fixture providers plus the hand-added record the
+    // ingest preserves across refreshes (NPI 1689024218, PR 228).
+    assert.equal(written.length, 3);
+    assert.ok(written.some((row) => row.npi === "1689024218"));
     await writeFile(path, "NPI,Entity Type Code\n1000000001,1\n");
     await assert.rejects(run(process.execPath, args), /columns missing/);
     assert.equal(await readFile(snapshotPath, "utf8"), snapshot);
