@@ -15,6 +15,41 @@ import { normalizeProvider, REGISTRY_URL, SPECIALTIES } from "../src/lib/therapi
 const PAGE_SIZE = 200;
 const MAX_SKIP = 1000;
 
+// Hand-added provider records the registry ingest cannot reproduce.
+// Jason Ramirez (NPI 1689024218) was added by hand in PR 228: his only
+// NPPES taxonomy is Counselor, Addiction (101YA0400X), which the
+// covered-family filter in normalizeProvider excludes, so a refresh
+// would silently drop his listing. preserveHandAddedProviders re-adds
+// each record below verbatim when a fresh collect omits its NPI. When
+// the registry someday returns the provider under a covered taxonomy,
+// the collected record wins and the entry here can be removed.
+export const HAND_ADDED_PROVIDERS = Object.freeze([
+  Object.freeze({
+    "npi": "1689024218",
+    "slug": "jason-ramirez-1689024218",
+    "name": "JASON RAMIREZ",
+    "credential": "RADT-1",
+    "city": "Salinas",
+    "state": "CA",
+    "zip": "93901",
+    "phone": "8317894938",
+    "specialties": [
+      "Counselor"
+    ],
+    "registryLicenseNumbers": [
+      "R-1206980715"
+    ],
+    "listingSource": "nppes"
+  }),
+]);
+
+export function preserveHandAddedProviders(providers) {
+  const present = new Set(providers.map((provider) => provider.npi));
+  const missing = HAND_ADDED_PROVIDERS.filter((provider) => !present.has(provider.npi));
+  if (!missing.length) return providers;
+  return [...providers, ...missing].sort((a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name) || a.npi.localeCompare(b.npi));
+}
+
 export async function* registryRows(request = fetch) {
   for (const { query } of SPECIALTIES) {
     const seen = new Set();
@@ -120,7 +155,7 @@ async function main() {
   if (values.csv && (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)))) {
     throw new Error("--csv requires --retrieved-at YYYY-MM-DD");
   }
-  const providers = await collectProviders(values.csv ? disseminationRows(values.csv) : registryRows());
+  const providers = preserveHandAddedProviders(await collectProviders(values.csv ? disseminationRows(values.csv) : registryRows()));
   if (providers.length === 0) throw new Error("Zero eligible providers; existing snapshot preserved");
   const folder = resolve(values.out, "by-state");
   await mkdir(folder, { recursive: true });
