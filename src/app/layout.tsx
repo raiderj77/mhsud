@@ -104,6 +104,7 @@ export default function RootLayout({
             `,
           }}
         />
+        <script defer src="https://yfd-umami.vercel.app/script.js" data-website-id="5169897b-f6ca-407c-89f8-3e051b261672"></script>
       </head>
       <body className="font-sans antialiased min-h-screen flex flex-col">
         <SensitiveRouteLifecycle />
