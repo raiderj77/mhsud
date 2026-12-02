@@ -2,6 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { SITE_URL } from "./metadata";
 import { PROFILE_EVENTS, profileStrength, visibleContact } from "./professionalCore.mjs";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -147,6 +148,27 @@ export function insertClaim(claim: Claim) {
     const { error } = await service().from("therapist_claims").insert(claim);
     return error ? null : true;
   });
+}
+
+/**
+ * Sends the sign-in (magic link) email with exactly the mechanics the
+ * sign-in route uses: the cookie-aware auth client and the callback
+ * redirect, so the message comes from the project's configured sender.
+ * Returns false on any failure, including a rate limit; callers must
+ * never fail a claim over it.
+ */
+export async function sendSignInLinkEmail(email: string) {
+  if (!isProfessionalBackendConfigured()) return false;
+  try {
+    const client = await professionalAuth();
+    const { error } = await client.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: `${SITE_URL}/therapists/auth/callback` },
+    });
+    return !error;
+  } catch {
+    return false;
+  }
 }
 
 export async function getOverlaysByEmail(email: string) {
