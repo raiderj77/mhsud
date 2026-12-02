@@ -18,9 +18,9 @@ const FAQ_DATA = [
 
 export const metadata: Metadata = createMetadata({
   path: "/asrs-score-interpretation",
-  title: "What Does My ASRS Score Mean? Positive Screen Explained",
+  title: "ASRS Score Interpretation: What a Positive ADHD Screen Means",
   description:
-    "A positive ASRS screen requires 4 of 6 Part A items. Understand what that means, how accurate the screen is, and when to seek a full ADHD evaluation.",
+    "ASRS v1.1 score interpretation: what a positive or negative adult ADHD screen means, how the 4-of-6 Part A scoring works, how accurate the screener is, and when to seek a full evaluation.",
 });
 
 export default function ASRSScoreInterpretationPage() {

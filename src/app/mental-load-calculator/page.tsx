@@ -8,9 +8,9 @@ const TOOL_URL = `${SITE_URL}/mental-load-calculator`;
 
 export const metadata: Metadata = createMetadata({
   path: "/mental-load-calculator",
-  title: "Mental Load Calculator & Test | MindCheckTools",
+  title: "Mental Load Calculator & Test",
   description:
-    "Feeling overwhelmed managing everything at home? Take our free mental load calculator to measure your invisible labor and find balance. No sign-up needed.",
+    "Take the free mental load calculator: score how the invisible work of running a home is shared across 23 tasks, see the imbalance percentage, and spot where to rebalance. No sign-up needed.",
   keywords: [
     "mental load calculator", "mental load test", "emotional labor assessment", "invisible labor tool",
     "household mental load", "invisible workload check", "cognitive labor quiz",
