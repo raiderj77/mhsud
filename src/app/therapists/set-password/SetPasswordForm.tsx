@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
-export default function SetPasswordForm() {
+export default function SetPasswordForm({ formError = false }: { formError?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -37,7 +37,13 @@ export default function SetPasswordForm() {
   }
 
   return (
-    <form className="mt-4 space-y-3" onSubmit={submit}>
+    <form className="mt-4 space-y-3" method="post" action="/therapists/api/auth/set-password" onSubmit={submit}>
+      {formError && (
+        <p role="alert" className="rounded border px-3 py-2">
+          That password could not be saved. Make sure the two passwords
+          match and use at least 10 characters.
+        </p>
+      )}
       <label className="block">
         New password
         <input

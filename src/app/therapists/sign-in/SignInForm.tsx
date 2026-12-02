@@ -6,7 +6,15 @@ import { useState, type FormEvent } from "react";
 // - Returning users sign in with email + password.
 // - New or not-yet-verified users ask for a verification link; clicking it
 //   brings them back signed in so they can create a password.
-export default function SignInForm({ linkError = false }: { linkError?: boolean }) {
+export default function SignInForm({
+  linkError = false,
+  formError = false,
+  linkSent = false,
+}: {
+  linkError?: boolean;
+  formError?: boolean;
+  linkSent?: boolean;
+}) {
   const [signInBusy, setSignInBusy] = useState(false);
   const [signInMessage, setSignInMessage] = useState("");
   const [verifyBusy, setVerifyBusy] = useState(false);
@@ -61,6 +69,16 @@ export default function SignInForm({ linkError = false }: { linkError?: boolean 
 
   return (
     <div className="space-y-8">
+      {formError && (
+        <p role="alert" className="mt-4 rounded border px-3 py-2">
+          That request did not go through. Check what you typed and try again.
+        </p>
+      )}
+      {linkSent && (
+        <p role="status" className="mt-4 rounded border px-3 py-2">
+          If a verification link can be sent, check your email.
+        </p>
+      )}
       {linkError && (
         <p role="alert" className="mt-4 rounded border px-3 py-2">
           That email link did not work. Links work only once and they expire.
@@ -68,7 +86,7 @@ export default function SignInForm({ linkError = false }: { linkError?: boolean 
         </p>
       )}
 
-      <form className="mt-4 space-y-3" onSubmit={signIn}>
+      <form className="mt-4 space-y-3" method="post" action="/therapists/api/auth/password" onSubmit={signIn}>
         <h2 className="text-xl font-semibold">Sign in</h2>
         <label className="block">
           Your email
@@ -97,7 +115,7 @@ export default function SignInForm({ linkError = false }: { linkError?: boolean 
         <p role="status">{signInMessage}</p>
       </form>
 
-      <form className="space-y-3 border-t pt-6" onSubmit={verify}>
+      <form className="space-y-3 border-t pt-6" method="post" action="/therapists/api/auth/sign-in" onSubmit={verify}>
         <h2 className="text-xl font-semibold">New here, or no password yet?</h2>
         <p>
           Enter your email and we will send a verification link from MindCheck
