@@ -14,9 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
-      # Next.js production build OOMs intermittently at the default 2 GB heap
-      # on the runner (proven 2026-11-30: 2048 fails, 3072 passes).
-      NODE_OPTIONS: --max-old-space-size=3072
+      # Next.js production build OOMs below 4 GB as the directory has grown:
+      # proven locally on the merged tree 2026-12-01, 3072 dies at the 3,050 MB
+      # heap limit and 4096 passes. If this ever OOMs at 4096, the build needs
+      # restructuring, not a bigger heap.
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
