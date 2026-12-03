@@ -61,7 +61,7 @@ export default function AUDITCScoreInterpretationPage() {
         <AnswerBlock
           what="A guide explaining AUDIT-C scores, gender-specific thresholds, and what positive and negative results mean."
           who="Anyone who has completed the AUDIT-C screening and wants to understand their score and next steps."
-          bottomLine="AUDIT-C thresholds differ by gender, understand what your specific score indicates. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
+          bottomLine="AUDIT-C thresholds differ by gender, understand what your specific score indicates. This tool is for informational purposes only. Not a diagnosis or a substitute for professional care."
           lastUpdated="2026-03-20"
         />
       </div>
