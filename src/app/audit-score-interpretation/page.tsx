@@ -61,7 +61,7 @@ export default function AUDITScoreInterpretationPage() {
         <AnswerBlock
           what="A guide explaining AUDIT alcohol screening scores, risk zones, and recommended interventions for each level."
           who="Anyone who has completed the AUDIT and wants to understand what their score means clinically."
-          bottomLine="Your AUDIT score maps to specific WHO-recommended intervention levels. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
+          bottomLine="Your AUDIT score maps to specific WHO-recommended intervention levels. This tool is for informational purposes only. Not a diagnosis or a substitute for professional care."
           lastUpdated="2026-03-20"
         />
       </div>

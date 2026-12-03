@@ -45,7 +45,7 @@ export default function AUDITCPage() {
         <AnswerBlock
           what="The AUDIT-C, a 3-question brief alcohol screening used in primary care to identify hazardous drinking patterns."
           who="Anyone who wants a quick validated check of their alcohol consumption against clinical risk thresholds."
-          bottomLine="The AUDIT-C is a brief initial screen, a positive result suggests taking the full AUDIT for a more detailed assessment. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
+          bottomLine="The AUDIT-C is a brief initial screen, a positive result suggests taking the full AUDIT for a more detailed assessment. This tool is for informational purposes only. Not a diagnosis or a substitute for professional care."
           lastUpdated="2026-03-20"
         />
       </div>
