@@ -30,7 +30,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="text-neutral-500 dark:text-neutral-400 leading-relaxed">
-            Effective Date: January 1, 2026 | Last updated: September 2, 2026 (provider-status clarification)
+            Effective Date: January 1, 2026 | Last updated: December 2, 2026 (scoped analytics disclosure)
           </p>
         </header>
 
@@ -83,6 +83,9 @@ export default function PrivacyPage() {
               says a data point may include the event time, allowlisted page path and route, referrer supplied by the browser, coarse city/region/country, operating system and version, browser and version, device type, and analytics-script version. Vercel determines a visitor with a request-derived hash that resets after 24 hours and reports analytics in aggregate; ordinary hosting requests remain subject to the separate hosting-log disclosure below.
             </p>
             <p>
+              We also run Umami, an open-source analytics tool hosted on our own server account, as a second aggregate counter on the same small set of allowlisted public pages. Umami is cookie-free and uses no local storage. For an allowed page view it records the allowlisted page path (query strings and fragments are removed before anything is sent), the site that referred you (reduced to that site&apos;s address only), browser and device type, language, screen size, and the approximate country or region derived from your IP address; the IP address itself is not stored. Umami is never loaded on assessment, result, crisis, condition-specific, blog-detail, or interactive-tool pages: those sensitive pages carry no analytics script and make no analytics requests. Umami data is not used for cross-site tracking and is not shared with or sold to third parties. Like Vercel Web Analytics, it sends nothing when Global Privacy Control is active.
+            </p>
+            <p>
               <strong>The application is not configured to add screening answers, scores, results, or browser-local entries to analytics.</strong> MindCheck Tools does not use Google Analytics or display advertising. A print, download, screenshot, or other copy that you deliberately create is controlled by your browser, device, printer, and any sync or backup service you use.
             </p>
           </section>
@@ -123,6 +126,7 @@ export default function PrivacyPage() {
               <li><strong>Screening answers and scores:</strong> Not retained by MindCheck Tools. In-memory responses are removed when you close, refresh, or reset the page. A printout or downloaded reflection that you deliberately create is a separate local copy and remains until you or the relevant device/service deletes it.</li>
               <li><strong>Browser-local journals and tool data:</strong> Retained in your browser until you delete/reset it, clear site data, or the browser removes it. MindCheck Tools cannot retrieve or delete data that remains only on your device.</li>
               <li><strong>Vercel Web Analytics, when enabled:</strong> Vercel documents that its cookie-free visitor hash resets after 24 hours. Aggregated reporting retention follows the Vercel project and plan settings. Sensitive routes do not send Web Analytics events.</li>
+              <li><strong>Umami aggregate analytics, when enabled:</strong> Cookie-free page-view counts for allowlisted non-sensitive pages only, kept as aggregate reporting on our own Umami instance. Sensitive routes do not send Umami data.</li>
               <li><strong>Contact emails:</strong> Retained only as long as reasonably needed to respond, maintain security, or meet legal obligations. Mail systems and backups may retain limited records beyond the active correspondence.</li>
               <li><strong>Dark mode preference:</strong> Stored in your browser&apos;s localStorage indefinitely until you clear browser data.</li>
               <li><strong>Hosting and security logs:</strong> Retention follows Vercel settings and legitimate security, backup, and legal requirements; it may change and is not represented as zero retention.</li>
