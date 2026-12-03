@@ -12,6 +12,7 @@ const VERCEL_ANALYTICS_SCRIPT_SELECTOR = [
   'script[data-sdkn^="@vercel/analytics"]',
   'script[src*="/_vercel/insights/script.js"]',
   'script[src*="vercel-scripts.com/v1/script"]',
+  'script[src*="yfd-umami.vercel.app/script.js"]',
 ].join(", ");
 
 function removeVercelAnalyticsScripts(): boolean {
@@ -47,7 +48,7 @@ export function SensitiveRouteLifecycle() {
     previousAggregateAllowed.current = aggregateAllowed;
     const aggregateScriptRemoved = !aggregateAllowed && removeVercelAnalyticsScripts();
 
-    // Vercel aggregate analytics is limited to a small neutral-route allowlist.
+    // Aggregate analytics is limited to a small neutral-route allowlist.
     // Start a fresh document after any client-side transition out of that
     // allowlist. The stable SDK data attribute recognizes Vercel's current
     // same-origin hashed loader without depending on a deployment-specific URL.
