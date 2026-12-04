@@ -11,6 +11,13 @@ export const retiredNonBlogNotFoundPaths = Object.freeze([
   "/dast-10-drug-screening",
   "/audit-vs-dast-10",
   "/dast-10-score-interpretation",
+]);
+
+// Retired behind an explicit 410 Gone handler (a route.ts that answers
+// 410), as distinct from the not-found set above: this path once served
+// real content and was deliberately retired, so it gets the stronger
+// "gone" signal instead of a plain 404.
+export const retiredGonePaths = Object.freeze([
   "/what-is-the-dast-test",
 ]);
 

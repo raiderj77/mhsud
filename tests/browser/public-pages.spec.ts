@@ -1,7 +1,7 @@
 import { expect, test, type APIRequestContext } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import nextConfig, { retiredNonBlogNotFoundPaths } from '../../next.config.mjs';
+import nextConfig, { retiredGonePaths, retiredNonBlogNotFoundPaths } from '../../next.config.mjs';
 import { deletedBlogRouteDecisions } from '../../config/legacy-blog-routes.mjs';
 
 function sourcePages(directory = 'src/app'): string[] {
@@ -93,7 +93,10 @@ test('every configured legacy route and unpublished awareness page has its inten
   for (const path of missing) {
     await test.step(path, async () => expect((await request.get(path)).status(), path).toBe(404));
   }
-  console.log(`Legacy route coverage: ${redirects.length} redirects; ${missing.size} intentional not-found routes.`);
+  for (const path of retiredGonePaths) {
+    await test.step(path, async () => expect((await request.get(path)).status(), path).toBe(410));
+  }
+  console.log(`Legacy route coverage: ${redirects.length} redirects; ${missing.size} intentional not-found routes; ${retiredGonePaths.length} intentional gone routes.`);
 });
 
 test('an original reflection exercise keeps educational consent without claiming symptom screening', async ({ page }) => {
