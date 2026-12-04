@@ -41,12 +41,12 @@ const FAQ_DATA = [
 export default function AUDITPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolPageJsonLd({ name: "AUDIT Alcohol Screening Test", description: "A free online implementation of the AUDIT (Alcohol Use Disorders Identification Test), the World Health Organization's gold-standard 10-question alcohol screening tool.", url: TOOL_URL, datePublished: "2025-01-01", dateModified: "2026-09-05" })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolPageJsonLd({ name: "AUDIT Alcohol Screening Test", description: "A free online implementation of the AUDIT (Alcohol Use Disorders Identification Test), the World Health Organization's gold-standard 10-question alcohol screening tool.", url: TOOL_URL, datePublished: "2026-02-17", dateModified: "2026-11-26" })) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ_DATA)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "AUDIT Alcohol Test", url: TOOL_URL }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalWebPageJsonLd({ name: "AUDIT Alcohol Screening Test", description: "A free online implementation of the AUDIT (Alcohol Use Disorders Identification Test), the World Health Organization's gold-standard 10-question alcohol screening tool.", url: TOOL_URL, lastReviewed: "2026-03-07" })) }} />
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-6">
-        <AuthorByline publishedDate="2025-01-01" modifiedDate="2026-09-05" />
+        <AuthorByline publishedDate="2026-02-17" modifiedDate="2026-11-26" />
         <p className="text-sm text-neutral-600 dark:text-neutral-300">September 5 correction: reuse wording only; no new clinical review or scoring change.</p>
       </div>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-6">
@@ -54,7 +54,7 @@ export default function AUDITPage() {
           what="The AUDIT is a 10-question WHO-validated alcohol use screening tool used in clinical and primary care settings."
           who="Anyone wanting to understand their relationship with alcohol using a clinically recognized instrument."
           bottomLine="AUDIT scores help identify drinking patterns on a standardized scale, results are informational and not a clinical diagnosis."
-          lastUpdated="2026-03-20"
+          lastUpdated="2026-11-26"
         />
       </div>
 <AUDITClient faqData={FAQ_DATA} />

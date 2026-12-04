@@ -36,7 +36,7 @@ export default function AUDITCScoreInterpretationPage() {
               description: "Understand your AUDIT-C alcohol screening score. Learn what positive and negative screens mean, gender-specific thresholds, and when to talk to a provider.",
               url: TOOL_URL,
               datePublished: "2026-03-07",
-              dateModified: "2026-05-12",
+              dateModified: "2026-12-03",
             })
           ),
         }}
@@ -62,11 +62,11 @@ export default function AUDITCScoreInterpretationPage() {
           what="A guide explaining AUDIT-C scores, gender-specific thresholds, and what positive and negative results mean."
           who="Anyone who has completed the AUDIT-C screening and wants to understand their score and next steps."
           bottomLine="AUDIT-C thresholds differ by gender, understand what your specific score indicates. This tool is for informational purposes only. Not a diagnosis or a substitute for professional care."
-          lastUpdated="2026-03-20"
+          lastUpdated="2026-12-03"
         />
       </div>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-4">
-        <AuthorByline publishedDate="2025-01-01" modifiedDate="2026-03-20" />
+        <AuthorByline publishedDate="2026-03-07" modifiedDate="2026-12-03" />
       </div>
 
 
@@ -74,7 +74,7 @@ export default function AUDITCScoreInterpretationPage() {
         testName="AUDIT-C"
         testAbbreviation="AUDIT-C"
         toolPageHref="/audit-c-alcohol-screen"
-        lastUpdated="March 7, 2026"
+        lastUpdated="December 3, 2026"
         intro={[
           "The AUDIT-C (Alcohol Use Disorders Identification Test, Consumption) is a brief three-question alcohol screening tool derived from the full 10-question AUDIT developed by the World Health Organization. It is one of the most widely validated and commonly used alcohol screening instruments in primary care, emergency departments, and population health settings worldwide.",
           "The three questions ask about: (1) how often you have a drink containing alcohol, (2) how many standard drinks you have on a typical drinking day, and (3) how often you have six or more drinks on one occasion. Each question is scored from 0 to 4, producing a total score between 0 and 12. The AUDIT-C uses different thresholds for men and women to account for biological differences in alcohol metabolism.",

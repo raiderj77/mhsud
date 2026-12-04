@@ -7,7 +7,7 @@ import { getDirectoryIndex, getAllFacilities } from "@/lib/facilities";
 import { ProvenanceNote } from "@/components/FacilityDirectory";
 
 const PAGE_PATH = "/facilities";
-const LAST_UPDATED = "2026-11-01";
+const LAST_UPDATED = "2026-11-26";
 
 export const metadata: Metadata = {
   ...createMetadata({

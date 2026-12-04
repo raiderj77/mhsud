@@ -9,7 +9,7 @@ export const metadata: Metadata = createMetadata({
   path: "/",
   title: "MindCheck Tools | Free, Private Mental Health Self-Checks",
   description:
-    "Free mental health screening and self-reflection tools from MindCheck Tools. No signup; interactive answers are processed in your browser and not intentionally sent to us.",
+    "MindCheck Tools at mindchecktools.com provides free, private, no-signup mental health and substance use screening tools — including PHQ-9, GAD-7, AUDIT and AUDIT-C — with answers scored locally in your browser, plus a California therapist directory and a U.S. treatment facility directory. Screening is not a diagnosis.",
 });
 
 const TOOL_CATEGORIES: ToolCategory[] = [

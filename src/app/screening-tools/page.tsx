@@ -7,7 +7,7 @@ import { CATEGORIES, CLINICAL_GUIDES, EVIDENCE_ANCHORS } from "@/lib/screeningDi
 
 const PAGE_PATH = "/screening-tools";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
-const TODAY = "2026-08-05";
+const TODAY = "2026-11-21";
 
 export const metadata: Metadata = createMetadata({
   path: PAGE_PATH,
@@ -216,7 +216,7 @@ export default function ScreeningToolsIndexPage() {
         Mental Health Screening Tools, Information, and Self-Checks
       </h1>
       <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-6">
-        Last updated: August 5, 2026. Reviewed by{" "}
+        Last updated: November 21, 2026. Reviewed by{" "}
         <Link href="/about/jason-ramirez" className="text-sage-700 dark:text-sage-400 hover:underline">
           {SITE_AUTHOR.name}, {SITE_AUTHOR.credential}
         </Link>

@@ -34,8 +34,8 @@ export default function GAD7ScoreInterpretationPage() {
               title: "GAD-7 Score Interpretation: What Your Results Mean",
               description: "Understand your GAD-7 anxiety score. Learn what each range means, when to seek help, and how to talk to your doctor about anxiety screening results.",
               url: TOOL_URL,
-              datePublished: "2025-06-01",
-              dateModified: "2026-05-12",
+              datePublished: "2026-03-07",
+              dateModified: "2026-08-05",
             })
           ),
         }}
@@ -70,7 +70,7 @@ export default function GAD7ScoreInterpretationPage() {
           what="A guide explaining GAD-7 anxiety scores, severity levels, clinical cutoffs, and recommended next steps for each range."
           who="Anyone who has completed the GAD-7 and wants to understand what their anxiety score means clinically."
           bottomLine="A score of 10 or above on the GAD-7 indicates moderate anxiety warranting clinical follow-up. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
-          lastUpdated="2026-03-20"
+          lastUpdated="2026-08-05"
         />
       </div>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-4">
@@ -82,8 +82,8 @@ export default function GAD7ScoreInterpretationPage() {
     <div className="flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400 mt-1">
       <span>
         Published:{" "}
-        <time dateTime="2025-01-01">
-          {new Date("2025-01-01T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+        <time dateTime="2026-03-07">
+          {new Date("2026-03-07T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
         </time>
       </span>
       <span>
@@ -102,7 +102,7 @@ export default function GAD7ScoreInterpretationPage() {
         testName="GAD-7"
         testAbbreviation="GAD-7"
         toolPageHref="/gad-7-anxiety-test"
-        lastUpdated="March 14, 2026"
+        lastUpdated="August 5, 2026"
         intro={[
           "The GAD-7 (Generalized Anxiety Disorder 7-item scale) is a brief, validated screening tool developed by Drs. Spitzer, Kroenke, Williams, and L\u00f6we. Originally designed for primary care settings, it has become one of the most widely used anxiety measures in clinical practice, research, and community health programs worldwide. Your score reflects the frequency of anxiety symptoms over the past two weeks.",
           "Each of the seven questions is scored from 0 (not at all) to 3 (nearly every day), producing a total between 0 and 21. The score maps to four severity levels that clinicians and researchers use to guide recommendations. The GAD-7 has strong psychometric properties, with a sensitivity of 89% and specificity of 82% for identifying generalized anxiety disorder at a cutoff of 10.",

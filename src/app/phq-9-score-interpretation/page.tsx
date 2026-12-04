@@ -34,8 +34,8 @@ export default function PHQ9ScoreInterpretationPage() {
               title: "PHQ-9 Score Interpretation: What Your Results Mean",
               description: "Understand PHQ-9 symptom ranges, their limits, and when to consider professional evaluation. A score cannot diagnose depression or determine treatment.",
               url: TOOL_URL,
-              datePublished: "2025-06-01",
-              dateModified: "2026-08-02",
+              datePublished: "2026-03-07",
+              dateModified: "2026-08-05",
             })
           ),
         }}
@@ -61,7 +61,7 @@ export default function PHQ9ScoreInterpretationPage() {
           what="A guide to the PHQ-9's published symptom ranges, commonly studied cutoff, limits, and professional follow-up considerations."
           who="Adults who completed the PHQ-9 and want context for the score before discussing symptoms with a qualified healthcare professional."
           bottomLine="A score summarizes self-reported symptom frequency. It cannot diagnose depression or determine treatment; individual clinical context and safety matter."
-          lastUpdated="2026-08-02"
+          lastUpdated="2026-08-05"
         />
       </div>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-4">
@@ -73,8 +73,8 @@ export default function PHQ9ScoreInterpretationPage() {
     <div className="flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400 mt-1">
       <span>
         Published:{" "}
-        <time dateTime="2025-01-01">
-          {new Date("2025-01-01T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+        <time dateTime="2026-03-07">
+          {new Date("2026-03-07T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
         </time>
       </span>
       <span>
@@ -93,7 +93,7 @@ export default function PHQ9ScoreInterpretationPage() {
         testName="PHQ-9"
         testAbbreviation="PHQ-9"
         toolPageHref="/phq-9-depression-test"
-        lastUpdated="August 2, 2026"
+        lastUpdated="August 5, 2026"
         intro={[
           "The PHQ-9 (Patient Health Questionnaire-9) is a published nine-item depression screening instrument developed by Drs. Spitzer, Williams, and Kroenke. It summarizes the frequency of self-reported depression-related symptoms over the past two weeks.",
           "Each of the nine questions is scored from 0 (not at all) to 3 (nearly every day), producing a total between 0 and 27. The score maps to five published symptom ranges: none/minimal (0\u20134), mild (5\u20139), moderate (10\u201314), moderately severe (15\u201319), and severe (20\u201327). These ranges do not diagnose depression or determine treatment.",
