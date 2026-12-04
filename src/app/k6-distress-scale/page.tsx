@@ -138,6 +138,11 @@ export default function K6Page() {
       </div>
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
+        <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+          <strong>Rights and citation:</strong> The Kessler Psychological Distress Scale (K6) was developed by Ronald C. Kessler and colleagues. © Ronald C. Kessler. The National Comorbidity Survey distributes the K6 for use without formal permission, provided the scale is cited and this copyright notice is shown. Citation: Kessler RC, Andrews G, Colpe LJ, Hiripi E, Mroczek DK, Normand SLT, Walters EE, Zaslavsky AM (2002). Short screening scales to monitor population prevalences and trends in non-specific psychological distress. <em>Psychological Medicine</em>, 32(6), 959–976.
+        </p>
+      </div>
+      <div className="max-w-2xl mx-auto px-4 sm:px-6">
         <ToolReviewerBio lastReviewed="March 20, 2026" />
       </div>
       <K6Client faqData={FAQ_DATA} />

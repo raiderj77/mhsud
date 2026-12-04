@@ -25,7 +25,7 @@ All interactive answers and scores are processed locally in the browser. MindChe
 
 ## Directories
 
-- [California therapist directory](https://mindchecktools.com/therapists): 192,905 provider listings across 850 California cities and towns, built from the national provider registry. Listings are shown as reported to the registry and are not independently verified; licensure is verified when a provider claims a listing.
+- [California therapist directory](https://mindchecktools.com/therapists): 192,905 provider listings across 850 California cities and towns, built from the national provider registry. Listings are shown as reported to the registry and are not independently verified; licensure is verified during claim review, before a listing is marked claimed.
 - [Substance use treatment facility directory](https://mindchecktools.com/facilities): 12,200 treatment programs across the United States, built from the SAMHSA National Directory and state licensing rosters.
 
 ## Published instruments: interactive and information pages
@@ -86,7 +86,6 @@ Interactive entries are educational self-screens, not diagnostic services. Entri
 - [What is the AUDIT test](https://mindchecktools.com/what-is-the-audit-test)
 - [Alcohol withdrawal timeline](https://mindchecktools.com/alcohol-withdrawal-timeline)
 - [Signs of alcoholism](https://mindchecktools.com/signs-of-alcoholism)
-- [What is the DAST-10 test](https://mindchecktools.com/what-is-the-dast-test)
 - [What is the CAGE questionnaire](https://mindchecktools.com/what-is-the-cage-questionnaire)
 - [PCL-5 score interpretation](https://mindchecktools.com/pcl-5-score-interpretation)
 - [ASRS score interpretation](https://mindchecktools.com/asrs-score-interpretation)

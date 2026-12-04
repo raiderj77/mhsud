@@ -61,7 +61,7 @@ const FAQ_DATA = [
   {
     question: "Is the AUDIT valid for all populations?",
     answer:
-      "The AUDIT has been validated in numerous countries, cultures, age groups, and clinical settings. However, it was originally developed and validated primarily in adult primary care populations. Separate instruments are often preferred for adolescents (e.g., CRAFFT), pregnancy (specific low-risk thresholds apply), older adults (lower risk thresholds may be appropriate), and people with comorbid substance use disorders (where broader tools like DAST-10 or WHO-ASSIST may be more appropriate).",
+      "The AUDIT has been validated in numerous countries, cultures, age groups, and clinical settings. However, it was originally developed and validated primarily in adult primary care populations. Separate instruments are often preferred for adolescents (e.g., CRAFFT), pregnancy (specific low-risk thresholds apply), older adults (lower risk thresholds may be appropriate), and people with comorbid substance use disorders (where broader tools like the WHO-ASSIST may be more appropriate).",
   },
   {
     question: "What should I do if I score high on the AUDIT or AUDIT-C?",

@@ -67,6 +67,7 @@ test("unsupported youth and DAST routes remain honest not-found responses", asyn
     "/dast-10-drug-screening",
     "/dast-10-score-interpretation",
     "/depression-test-for-teens",
+    "/what-is-the-dast-test",
   ]);
 
   const redirects = await nextConfig.redirects();

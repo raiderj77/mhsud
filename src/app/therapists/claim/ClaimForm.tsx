@@ -8,6 +8,7 @@ export default function ClaimForm({ slug, associate = false }: { slug: string; a
   const [licenseNumber, setLicenseNumber] = useState("");
   const [busy, setBusy] = useState(false);
   const [reference, setReference] = useState("");
+  const [signInEmail, setSignInEmail] = useState("");
   const [error, setError] = useState("");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -31,6 +32,7 @@ export default function ClaimForm({ slug, associate = false }: { slug: string; a
       setWorkEmail("");
       setLicenseNumber("");
       setReference(result.reference);
+      setSignInEmail(typeof result.signInEmail === "string" ? result.signInEmail : "");
     } catch {
       setError("The claim could not be started. Check your email and try again.");
     } finally {
@@ -72,7 +74,11 @@ export default function ClaimForm({ slug, associate = false }: { slug: string; a
           <section className="mt-4 rounded-lg border border-neutral-400 p-4">
             <h2 className="text-xl font-semibold">Claim received</h2>
             <p className="mt-2">Your claim reference is {reference}. Keep it for your records. Submitting the form was the whole request, there is nothing else to send and no email to write.</p>
-            <p className="mt-2">A sign-in email is on its way to the email you entered above. If it does not arrive in a few minutes, check your spam folder, or get a new link from the sign-in page below.</p>
+            {signInEmail === "failed" ? (
+              <p className="mt-2">Your claim was saved, but the sign-in email could not be sent just now. Get a fresh link any time from the sign-in page below.</p>
+            ) : (
+              <p className="mt-2">A sign-in email is on its way to the email you entered above. If it does not arrive in a few minutes, check your spam folder, or get a new link from the sign-in page below.</p>
+            )}
             <p className="mt-2">We review claims by hand on our side. While the review runs, sign in with the email you entered above to see your claim status. As soon as the claim is approved, your dashboard opens the profile for editing.</p>
             <Link className="mt-2 inline-flex min-h-[44px] items-center underline" href="/therapists/sign-in">
               Sign in to see your claim

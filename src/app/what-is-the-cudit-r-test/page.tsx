@@ -252,7 +252,6 @@ export default function WhatIsTheCuditrTestPage() {
             <Link href={TOOL_PATH} className="btn-primary inline-flex items-center min-h-[44px] px-5 py-2 mb-4">Start the free CUDIT-R screen</Link>
             <ul className="list-disc pl-6 space-y-2">
               <li><Link href="/audit-alcohol-test" className={LINK_CLASS}>Full AUDIT alcohol screen</Link></li>
-              <li><Link href="/what-is-the-dast-test" className={LINK_CLASS}>DAST-10 guide</Link></li>
               <li><Link href="/who-assist-substance-screening" className={LINK_CLASS}>WHO ASSIST information</Link></li>
             </ul>
           </section>

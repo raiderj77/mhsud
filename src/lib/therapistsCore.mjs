@@ -16,7 +16,7 @@ export const PRICES = [
 ];
 
 export const REGISTRY_URL = "https://npiregistry.cms.hhs.gov";
-export const LICENSE_NOTE = "Listing data is shown as reported to the national provider registry and has not been independently verified. Licensure is verified when a listing is claimed.";
+export const LICENSE_NOTE = "Listing data is shown as reported to the national provider registry and has not been independently verified. Licensure is verified during claim review: a listing is only marked claimed after its licensure check is complete.";
 
 function clean(value) {
   return typeof value === "string" ? value.trim() : "";

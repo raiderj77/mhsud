@@ -125,6 +125,11 @@ export default function PHQ4Page() {
       </div>
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
+        <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+          <strong>Rights and citation:</strong> The PHQ-4 belongs to the Patient Health Questionnaire family distributed through PHQ Screeners, whose published terms allow the PHQ and GAD screeners to be reproduced, displayed, and distributed without permission. Citation: Kroenke K, Spitzer RL, Williams JBW, Löwe B (2009). An ultra-brief screening scale for anxiety and depression: the PHQ-4. <em>Psychosomatics</em>, 50(6), 613–621.
+        </p>
+      </div>
+      <div className="max-w-2xl mx-auto px-4 sm:px-6">
         <ToolReviewerBio lastReviewed="March 20, 2026" />
       </div>
       <PHQ4Client faqData={FAQ_DATA} />
