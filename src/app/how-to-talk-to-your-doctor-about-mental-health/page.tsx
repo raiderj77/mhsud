@@ -301,7 +301,7 @@ export default function DoctorGuidePage() {
             <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3">
               Retaking screening tools periodically is one of the simplest ways to monitor progress. The{" "}
               <Link href="/phq-9-depression-test" className="underline text-sage-600 dark:text-sage-400 hover:text-sage-800 dark:hover:text-sage-300">PHQ-9</Link> and{" "}
-              <Link href="/gad-7-anxiety-test" className="underline text-sage-600 dark:text-sage-400 hover:text-sage-800 dark:hover:text-sage-300">GAD-7</Link> are designed to be retaken every 2–4 weeks. Comparing scores over time gives both you and your provider a concrete picture of change.
+              <Link href="/gad-7-anxiety-test" className="underline text-sage-600 dark:text-sage-400 hover:text-sage-800 dark:hover:text-sage-300">GAD-7</Link> are often retaken at intervals a provider sets, commonly every 2–4 weeks when symptoms are being monitored. Comparing scores over time gives both you and your provider a concrete picture of change.
             </p>
             <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3">
               The{" "}

@@ -54,7 +54,7 @@ const ZONES = [
     zone: "Zone III",
     range: "16 to 19",
     suggests: "Harmful use: a pattern research links with likely harm",
-    support: "Simple advice, brief counseling, and continued monitoring",
+    support: "Brief counseling and continued monitoring",
   },
   { zone: "Zone IV", range: "20 to 40", suggests: "Possible dependence", support: "A full professional evaluation" },
 ];

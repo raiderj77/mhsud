@@ -103,7 +103,7 @@ export const CATEGORIES: Category[] = [
     intro:
       "Adult ADHD screens including the ASRS plus population-framed versions. ADHD diagnosis requires a clinical evaluation, including history and rule-outs.",
     tools: [
-      { name: "ASRS Adult ADHD Self-Report Scale", acronym: "ASRS", href: "/asrs-adhd-screening", scoreInterpHref: "/asrs-score-interpretation", description: "Eighteen-item adult ADHD symptom checklist with a six-item screener subset, developed with the World Health Organization.", population: "Adults 18+", items: "18 items (6-item screener)", time: "About 5 minutes" },
+      { name: "ASRS Adult ADHD Self-Report Scale", acronym: "ASRS", href: "/asrs-adhd-screening", scoreInterpHref: "/asrs-score-interpretation", description: "Six-question adult ADHD screener (ASRS v1.1), the short screener drawn from the longer ASRS symptom checklist, developed with the World Health Organization.", population: "Adults 18+", items: "6 items", time: "About 2 minutes" },
     ],
   },
   {
@@ -139,9 +139,9 @@ export const CATEGORIES: Category[] = [
     intro:
       "Educational self-reflection tools plus an information-only ECR-R entry. These are not clinical diagnostics and should not be used for hiring, custody, or other consequential decisions.",
     tools: [
-      { name: "Big Five Personality Test", href: "/big-five-personality-test", description: "Trait-level personality reflection across openness, conscientiousness, extraversion, agreeableness, and neuroticism.", population: "General adults", items: "About 50 items", time: "About 8 minutes" },
+      { name: "Big Five Personality Test", href: "/big-five-personality-test", description: "Published research measure of personality traits (openness, conscientiousness, extraversion, agreeableness, and neuroticism), presented for self-reflection. It is not a condition screener.", population: "General adults", items: "About 50 items", time: "About 8 minutes" },
       { name: "ECR-R Attachment Information", href: "/attachment-style-quiz", description: "Dimensional attachment research and commercial-use limits without administering the ECR-R or assigning categorical styles.", population: "People researching adult attachment measures", items: "No questionnaire", time: "About 3 minutes to read" },
-      { name: "Rosenberg Self-Esteem Scale", acronym: "RSES", href: "/rosenberg-self-esteem-scale", description: "Ten-item global self-esteem scale, widely used in research and education.", population: "Adolescents and adults", items: "10 items", time: "About 3 minutes" },
+      { name: "Rosenberg Self-Esteem Scale", acronym: "RSES", href: "/rosenberg-self-esteem-scale", description: "Ten-item published research measure of global self-esteem, widely used in research and education. It is not a condition screener.", population: "Adolescents and adults", items: "10 items", time: "About 3 minutes" },
       { name: "Values Card Sort", href: "/values-card-sort", description: "Reflective sort of personal values, used in motivational interviewing and ACT-based work.", population: "General adults", items: "Card sort", time: "About 10 minutes" },
     ],
   },

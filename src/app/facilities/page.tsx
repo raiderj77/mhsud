@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     path: PAGE_PATH,
     title: "Treatment Program Directory & Listing Check",
     description:
-      "A public directory of substance use treatment programs built from the SAMHSA National Directory and state licensing rosters, with a free listing check and flat-fee correction service for operators.",
+      "A public directory of substance use treatment programs built from the SAMHSA National Directory plus a California DHCS licensing-roster layer, with a free listing check and flat-fee correction service for operators.",
   }),
   robots: { index: true, follow: true },
 };
@@ -31,7 +31,9 @@ export default async function FacilitiesHubPage() {
       <p className="mt-4 text-lg text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">
         This directory lists {index.totals.facilities.toLocaleString()} substance use treatment
         programs across {index.totals.states} states and territories, built from the federal
-        SAMHSA directory and state licensing rosters. This is a dated snapshot, not a live availability service. A program may
+        SAMHSA directory plus a California DHCS licensing-roster layer. Other states&rsquo;
+        licensing rosters are not integrated, so outside California the listing rests on the
+        federal record alone. This is a dated snapshot, not a live availability service. A program may
         move, change its phone number, or change services after the source was collected.
         Confirm current details with the program directly.
       </p>

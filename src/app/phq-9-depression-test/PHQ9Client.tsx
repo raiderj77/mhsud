@@ -138,7 +138,7 @@ export function PHQ9Client({ faqData }: Props) {
       <header className="mb-8">
         <div className="flex items-center gap-2 mb-4">
           <span className="badge bg-sage-50 dark:bg-sage-950/30 text-sage-700 dark:text-sage-400">Validated</span>
-          <span className="badge bg-sand-100 dark:bg-night-700 text-neutral-500 dark:text-neutral-400">Public Domain</span>
+          <span className="badge bg-sand-100 dark:bg-night-700 text-neutral-500 dark:text-neutral-400">Free to Use</span>
         </div>
         <h2 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-3">
           PHQ-9 Depression Self-Check

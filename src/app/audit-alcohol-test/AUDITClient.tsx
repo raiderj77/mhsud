@@ -185,7 +185,7 @@ export function AUDITClient({ faqData }: Props) {
   const progress = (answers.filter((a) => a !== null).length / 10) * 100;
   const furthestAnswered = answers.findLastIndex((a) => a !== null);
   const itemLevelEscalation = hasAuditItemLevelEscalation(answers);
-  const supportGuidance = SUPPORT_GUIDANCE[getAuditSupportLevel(totalScore, answers)];
+  const supportGuidance = SUPPORT_GUIDANCE[getAuditSupportLevel(totalScore)];
   const showWithdrawalSafety = shouldShowAuditWithdrawalSafety(totalScore, answers);
 
   function handleAnswer(qi: number, value: number) {
@@ -373,9 +373,12 @@ export function AUDITClient({ faqData }: Props) {
                 </p>
                 {itemLevelEscalation && (
                   <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-2" role="note">
-                    One or more individual responses meet the WHO manual&apos;s threshold for the next-highest support level. This does not change your total score and is not a diagnosis.
+                    One or more individual responses stood out on items about dependence symptoms, injury, or concern from others. Those responses are additional context worth discussing with a healthcare professional. They do not change your total score or the WHO support guidance above, and they are not a diagnosis.
                   </p>
                 )}
+                <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-2">
+                  Note: the WHO manual recommends a lower cutoff of 7 for women and adults over 65, so a score of 7 in those groups may already warrant the Zone II simple advice described above.
+                </p>
                 <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
                   Learn more:{" "}
                   <Link href="/audit-score-interpretation" className="text-sage-600 dark:text-sage-400 underline hover:text-sage-800">

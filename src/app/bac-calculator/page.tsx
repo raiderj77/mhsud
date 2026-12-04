@@ -47,8 +47,8 @@ export default function BACCalculatorPage() {
               name: "BAC Calculator, Blood Alcohol Content Estimator",
               description: "A free educational BAC estimate using the Widmark formula. Not a breath or blood test and cannot establish whether it is safe or legal to drive.",
               url: TOOL_URL,
-              datePublished: "2025-01-01",
-              dateModified: "2026-05-12",
+              datePublished: "2026-03-04",
+              dateModified: "2026-10-04",
             })
           ),
         }}
@@ -71,14 +71,14 @@ export default function BACCalculatorPage() {
         }}
       />
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-6">
-        <AuthorByline publishedDate="2025-01-01" modifiedDate={"2026-05-12"} />
+        <AuthorByline publishedDate="2026-03-04" modifiedDate={"2026-10-04"} />
       </div>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-6">
         <AnswerBlock
           what="A blood alcohol content estimator that calculates approximate BAC based on drinks consumed, body weight, gender, and time elapsed."
           who="Anyone who wants to estimate their current blood alcohol level to make informed decisions."
           bottomLine="BAC calculators provide estimates only, actual impairment varies by individual and many other factors. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
-          lastUpdated="2026-03-20"
+          lastUpdated="2026-10-04"
         />
       </div>
       <BACClient faqData={FAQ_DATA} />

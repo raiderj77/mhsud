@@ -20,6 +20,7 @@ export interface Tool {
   href: string;
   title: string;
   description: string;
+  source?: string;
   badge: string;
   time: string;
   questions: number | null;
@@ -315,6 +316,11 @@ function ToolCard({
       <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed mb-4">
         {tool.description}
       </p>
+      {tool.source && (
+        <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed -mt-2 mb-4">
+          {tool.source}
+        </p>
+      )}
       <div className="flex gap-4 text-xs text-neutral-500 dark:text-neutral-400">
         <span>
           {tool.questions === null

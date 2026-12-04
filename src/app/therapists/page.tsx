@@ -5,9 +5,10 @@ import { getClaimedOverlays } from "@/lib/professionalServer";
 import { registryProviders, therapistSnapshot } from "@/lib/therapists";
 import { MODALITIES, basicSearchParams, detailFilterMode, hasDetailFilters, matchesDetailFilters, parseDetailFilters } from "@/lib/professionalCore.mjs";
 import { activeZipPrefix, LICENSE_NOTE, matchesNpi, nameMatchScore, normalizeNpiQuery, REGISTRY_URL, SPECIALTIES, therapistPath } from "@/lib/therapistsCore.mjs";
+import { isCanonicalCaliforniaCity } from "@/lib/caCities.mjs";
 
 const PAGE_SIZE = 30;
-const cities = [...new Set(registryProviders.map(provider => provider.city))];
+const cities = [...new Set(registryProviders.map(provider => provider.city))].filter(isCanonicalCaliforniaCity);
 const specialties = SPECIALTIES.map(item => item.label);
 
 const cityCounts = new Map<string, number>();
