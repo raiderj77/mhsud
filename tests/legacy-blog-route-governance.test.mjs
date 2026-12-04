@@ -10,7 +10,7 @@ import {
   legacyBlogRouteDecisions,
   supplementalLegacyBlogRouteDecisions,
 } from "../config/legacy-blog-routes.mjs";
-import nextConfig, { retiredNonBlogNotFoundPaths } from "../next.config.mjs";
+import nextConfig, { retiredGonePaths, retiredNonBlogNotFoundPaths } from "../next.config.mjs";
 
 const root = process.cwd();
 
@@ -75,6 +75,23 @@ test("unsupported youth and DAST routes remain honest not-found responses", asyn
     assert.equal(redirectSources.has(source), false, `${source} must not redirect to a non-equivalent instrument`);
     const pagePath = path.join(root, "src", "app", ...source.slice(1).split("/"), "page.tsx");
     assert.equal(existsSync(pagePath), false, `${source} retains latent page source`);
+  }
+});
+
+test("deliberately retired routes keep an explicit 410 Gone handler", async () => {
+  assert.deepEqual([...retiredGonePaths].sort(), [
+    "/what-is-the-dast-test",
+  ]);
+
+  const redirects = await nextConfig.redirects();
+  const redirectSources = new Set(redirects.map(({ source }) => source));
+  for (const source of retiredGonePaths) {
+    assert.equal(redirectSources.has(source), false, source + " must not redirect to a non-equivalent instrument");
+    const segments = source.slice(1).split("/");
+    const pagePath = path.join(root, "src", "app", ...segments, "page.tsx");
+    assert.equal(existsSync(pagePath), false, source + " retains latent page source");
+    const routePath = path.join(root, "src", "app", ...segments, "route.ts");
+    assert.equal(existsSync(routePath), true, source + " lost its explicit Gone handler");
   }
 });
 

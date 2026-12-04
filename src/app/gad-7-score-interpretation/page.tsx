@@ -122,7 +122,7 @@ export default function GAD7ScoreInterpretationPage() {
             heading: "GAD-7 Score 0\u20134: Minimal Anxiety",
             paragraphs: [
               "A score in the 0\u20134 range suggests that you reported few or no anxiety symptoms over the past two weeks. People in this range typically describe feeling generally calm and able to manage daily stressors without persistent worry or physical tension. Normal, situational anxiety, such as nervousness before a presentation, would not typically push your score above this range.",
-              "If you feel well and your score confirms that, no further action is needed. Continue engaging in habits that support your mental health: regular physical activity, adequate sleep, meaningful social connection, and activities that bring you fulfillment. If you notice a shift in your anxiety level in the future, retaking the GAD-7 can help you identify changes early.",
+              "If you feel well and your score sits in the minimal range as well, no further action is needed. Continue engaging in habits that support your mental health: regular physical activity, adequate sleep, meaningful social connection, and activities that bring you fulfillment. If you notice a shift in your anxiety level in the future, retaking the GAD-7 can help you identify changes early.",
             ],
           },
           {

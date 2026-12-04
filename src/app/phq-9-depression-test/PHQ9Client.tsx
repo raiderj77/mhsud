@@ -277,7 +277,7 @@ export function PHQ9Client({ faqData }: Props) {
         <div ref={resultsRef} className="animate-fade-in" aria-live="polite">
           {/* Q9 Crisis Alert */}
           {q9Flagged && (
-            <div className="bg-crisis-50 dark:bg-crisis-950/30 border-2 border-crisis-300 dark:border-crisis-800 rounded-2xl p-5 sm:p-6 mb-5">
+            <div className="bg-crisis-50 dark:bg-crisis-950/30 border-2 border-crisis-300 dark:border-crisis-800 rounded-2xl p-5 sm:p-6 mb-5" role="alert">
               <div className="flex gap-3 items-start">
                 <span className="text-xl">🚨</span>
                 <div>
@@ -309,7 +309,7 @@ export function PHQ9Client({ faqData }: Props) {
                 Your score suggests severe symptoms, support is available
               </h3>
               <p className="text-sm text-crisis-700 dark:text-crisis-400 leading-relaxed mb-3">
-                A score of 20 or above on the PHQ-9 indicates severe depressive symptoms. Reaching out to a healthcare professional or a crisis service is strongly encouraged.
+                A score of 20 or above on the PHQ-9 indicates a severe level of self-reported depressive symptoms. Reaching out to a healthcare professional or a crisis service is strongly encouraged.
               </p>
               <Link
                 href="/crisis-resources"

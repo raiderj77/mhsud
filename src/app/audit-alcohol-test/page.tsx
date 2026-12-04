@@ -53,7 +53,7 @@ export default function AUDITPage() {
         <AnswerBlock
           what="The AUDIT is a 10-question WHO-validated alcohol use screening tool used in clinical and primary care settings."
           who="Anyone wanting to understand their relationship with alcohol using a clinically recognized instrument."
-          bottomLine="AUDIT scores help identify drinking patterns on a standardized scale, results are informational and not a clinical diagnosis."
+          bottomLine="AUDIT scores help identify drinking patterns on a standardized scale. This tool is for informational purposes only. Not a diagnosis or a substitute for professional care."
           lastUpdated="2026-11-26"
         />
       </div>

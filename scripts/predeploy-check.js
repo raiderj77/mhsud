@@ -110,6 +110,43 @@ check("robots.txt", () => {
 
   if (content.includes("sitemap.xml")) pass("Sitemap reference present");
   else fail("Sitemap reference missing from robots.txt");
+
+  // Grouped policy (WS1, RFC 9309 s2.2.1): named groups do not inherit
+  // the * group's rules, so every allowed group must repeat all five
+  // private-path disallows itself. This parses the actual groups instead
+  // of testing that a crawler name merely appears.
+  const PRIVATE_PATHS = ["/api/", "/admin/", "/private/", "/facilities/api/", "/therapists/api/"];
+  const groups = [];
+  let currentGroup = null;
+  for (const rawLine of content.split("\n")) {
+    const line = rawLine.trim();
+    const ua = line.match(/^User-agent:\s*(.+)$/i);
+    if (ua) {
+      if (!currentGroup || currentGroup.rules.length > 0) {
+        currentGroup = { agents: [], rules: [] };
+        groups.push(currentGroup);
+      }
+      currentGroup.agents.push(ua[1].trim());
+    } else if (currentGroup && /^(Allow|Disallow):/i.test(line)) {
+      currentGroup.rules.push(line.replace(/\s+/g, " "));
+    }
+  }
+  const failuresBeforeGroups = failures;
+  for (const group of groups) {
+    if (group.rules.includes("Disallow: /")) continue;
+    if (!group.rules.includes("Allow: /")) continue;
+    for (const path of PRIVATE_PATHS) {
+      if (!group.rules.includes(`Disallow: ${path}`)) {
+        fail(`robots group (${group.agents.join(", ")}) is allowed but missing Disallow: ${path}`);
+      }
+    }
+  }
+  if (failures === failuresBeforeGroups) pass("Every allowed robots group carries all five private-path disallows");
+  for (const blocked of ["CCBot", "Bytespider"]) {
+    const g = groups.find((grp) => grp.agents.some((a) => a.toLowerCase() === blocked.toLowerCase()));
+    if (g && g.rules.includes("Disallow: /")) pass(`${blocked} fully blocked`);
+    else fail(`${blocked} group is not a full Disallow: / block`);
+  }
 });
 
 check("llms.txt", () => {
@@ -221,6 +258,101 @@ check("Maintained external references", () => {
   const hits = retiredUrls.filter((url) => content.includes(url));
   for (const url of hits) fail(`Retired external destination remains: ${url}`);
   if (hits.length === 0) pass("Retired external destinations are absent");
+});
+
+check("Excluded instrument absence", () => {
+  // The instrument whose rights holder denied a public license on
+  // 2026-11-27 is permanently excluded: no page, listing, schema entry,
+  // or public file may name it. Word-boundary patterns keep clinician
+  // surnames in the generated registry data (outside this scan) from
+  // tripping the gate.
+  const files = [
+    ...walkFiles(resolve(ROOT, "src"), /\.(ts|tsx|js|mjs)$/),
+    ...walkFiles(resolve(ROOT, "public"), /\.(ts|tsx|js|mjs|txt)$/),
+  ];
+  const patterns = [/\bDAST\b/, /DAST-10/, /what-is-the-dast-test/];
+  const hits = [];
+  for (const file of files) {
+    const source = readFileSync(file, "utf-8");
+    for (const pattern of patterns) {
+      if (pattern.test(source)) hits.push(`${relative(ROOT, file)} matches ${pattern}`);
+    }
+  }
+  if (hits.length === 0) pass("Permanently excluded instrument absent from src/ and public/");
+  else {
+    for (const hit of hits) console.error(`  ${hit}`);
+    fail("Permanently excluded instrument appears in source or public files");
+  }
+});
+
+check("No unapproved third-party analytics or pixels", () => {
+  const runtimeFiles = [
+    ...walkFiles(resolve(ROOT, "src")),
+    resolve(ROOT, "next.config.mjs"),
+  ].filter(existsSync);
+  const forbidden = [
+    /plausible\.io/i,
+    /mixpanel\.com/i,
+    /hotjar\.com/i,
+    /posthog/i,
+    /usefathom\.com/i,
+    /matomo|piwik/i,
+    /clarity\.ms/i,
+    /connect\.facebook\.net/i,
+    /snap\.licdn\.com/i,
+    /analytics\.tiktok\.com/i,
+    /cdn\.amplitude\.com/i,
+    /cdn\.segment\.com/i,
+  ];
+  const hits = [];
+  for (const file of runtimeFiles) {
+    const source = readFileSync(file, "utf-8");
+    for (const pattern of forbidden) {
+      if (pattern.test(source)) hits.push(`${relative(ROOT, file)} matches ${pattern}`);
+    }
+  }
+  if (hits.length === 0) pass("No unapproved third-party analytics or ad pixels found");
+  else {
+    for (const hit of hits) console.error(`  ${hit}`);
+    fail("Unapproved third-party analytics or pixel runtime remains in production source");
+  }
+});
+
+check("Standing prices and dead products", () => {
+  const scanFiles = [
+    ...walkFiles(resolve(ROOT, "src"), /\.(ts|tsx|js|mjs)$/),
+    ...walkFiles(resolve(ROOT, "public"), /\.txt$/),
+  ];
+  const joined = scanFiles.map((f) => readFileSync(f, "utf-8")).join("\n");
+  if (/\$249\b/.test(joined)) fail("Dead $249 review price appears in source or public files");
+  else pass("Dead $249 price absent");
+  if (/Readiness Review/.test(joined)) fail("Dead Readiness Review product appears in source or public files");
+  else pass("Dead Readiness Review product absent");
+
+  const therapistPricing = ["src/app/therapists/pricing/page.tsx", "src/app/therapists/claim/page.tsx"]
+    .filter((f) => existsSync(resolve(ROOT, f)))
+    .map((f) => readFileSync(resolve(ROOT, f), "utf-8"))
+    .join("\n");
+  if (/\$15\b/.test(therapistPricing)) pass("Standing $15 clinician price present on therapist pricing surfaces");
+  else fail("Standing $15 clinician price missing from therapist pricing surfaces");
+
+  const facilityPricingPath = resolve(ROOT, "src/app/facilities/pricing/page.tsx");
+  if (existsSync(facilityPricingPath) && /\$45\b/.test(readFileSync(facilityPricingPath, "utf-8")))
+    pass("Standing $45 facility price present on facilities pricing page");
+  else fail("Standing $45 facility price missing from facilities pricing page");
+});
+
+check("Checkout stays closed in source", () => {
+  const envExample = resolve(ROOT, ".env.example");
+  if (existsSync(envExample)) {
+    if (/^NEXT_PUBLIC_FACILITY_SERVICES_ORDER_URL=\S/m.test(readFileSync(envExample, "utf-8")))
+      fail("Checkout order URL is set in .env.example; checkout opens only through the gated env change");
+    else pass("Checkout order URL unset in .env.example");
+  }
+  const hardcoded = walkFiles(resolve(ROOT, "src"), /\.(ts|tsx|js|mjs)$/)
+    .filter((f) => /NEXT_PUBLIC_FACILITY_SERVICES_ORDER_URL\s*\|\|\s*["']https?/.test(readFileSync(f, "utf-8")));
+  if (hardcoded.length) fail(`Checkout order URL hardcoded in: ${hardcoded.map((f) => relative(ROOT, f)).join(", ")}`);
+  else pass("No hardcoded checkout order URL fallback in source");
 });
 
 console.log("\n" + "=".repeat(50));

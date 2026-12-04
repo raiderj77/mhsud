@@ -35,7 +35,6 @@ export const AUTHOR_SCHEMA = {
   knowsAbout: [
     "Substance use disorder screening",
     "Alcohol use disorder screening (AUDIT, AUDIT-C)",
-    "Drug use screening (DAST-10)",
     "Co-occurring disorders screening",
     "Addiction counseling",
     "Relapse prevention",

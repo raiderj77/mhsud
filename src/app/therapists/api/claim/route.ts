@@ -49,13 +49,24 @@ export async function POST(request: Request) {
     licensure_proof_number: gate.licensureProofNumber,
   });
 
+  // Failure honesty (protective audit item A-11): if the claim was not
+  // stored, say so and issue nothing. The submitter must never be told a
+  // request exists, or that mail is on its way, when neither is true.
+  if (!inserted) {
+    return Response.json({
+      error: "Your claim could not be saved, so nothing was submitted. Please try again in a few minutes.",
+    }, { status: 503, headers });
+  }
+
   // Least friction means the form is the whole ask, so the sign-in link
   // goes out with the claim instead of waiting for a separate trip to
   // the sign-in page. A failed or rate-limited send never fails the
   // claim, and a duplicate submission moments later sends no second
-  // email.
-  await triggerClaimSignInEmail({
-    inserted: Boolean(inserted),
+  // email. The outcome travels in the response so the form can
+  // distinguish "link sent" from "link unavailable" instead of always
+  // promising mail.
+  const signInEmail = await triggerClaimSignInEmail({
+    inserted: true,
     duplicate,
     send: () => sendSignInLinkEmail(claim.workEmail.toLowerCase()),
   });
@@ -64,5 +75,6 @@ export async function POST(request: Request) {
     reference,
     status: "pending",
     eligibility: "manual-review",
+    signInEmail,
   }, { headers });
 }

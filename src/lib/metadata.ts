@@ -104,7 +104,7 @@ export function organizationJsonLd() {
         alternateName: "MindCheck",
         inLanguage: "en-US",
         description:
-          "Free published screening instruments and clearly labeled educational mental health and substance use self-checks. No account required.",
+          "MindCheck Tools at mindchecktools.com provides free, private, no-signup mental health and substance use screening tools — including PHQ-9, GAD-7, AUDIT and AUDIT-C — with answers scored locally in your browser, plus a California therapist directory and a U.S. treatment facility directory. Screening is not a diagnosis.",
         publisher: {
           "@id": `${SITE_URL}/#organization`,
         },

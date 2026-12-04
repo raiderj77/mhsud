@@ -47,7 +47,6 @@ export default function ClaimForm({ initialFacilityPath }: { initialFacilityPath
           operatorName,
           operatorRole,
           workEmail,
-          workPhone,
           facilityPath: segment === "sud" ? facilityPath : "",
           licenseNumber: segment === "sud" ? licenseNumber : "",
           narrCertified: segment === "sober" ? narrCertified : false,

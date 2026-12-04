@@ -226,7 +226,7 @@ export function GAD7Client({ faqData }: Props) {
                 Your score suggests severe anxiety, support is available
               </h3>
               <p className="text-sm text-crisis-700 dark:text-crisis-400 leading-relaxed mb-3">
-                A score of 15 or above on the GAD-7 indicates severe anxiety symptoms. Talking with a healthcare professional or contacting a crisis service is strongly encouraged.
+                A score of 15 or above on the GAD-7 indicates a severe level of self-reported anxiety symptoms. Talking with a healthcare professional or contacting a crisis service is strongly encouraged.
               </p>
               <Link prefetch={false}
                 href="/crisis-resources"

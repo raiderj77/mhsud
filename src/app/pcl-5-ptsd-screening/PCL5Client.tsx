@@ -69,7 +69,7 @@ const RANGES = [
   { min: 0, max: 10, level: "Minimal", key: "minimal", description: "Your responses suggest minimal levels of PTSD-related symptoms over the past month.", suggestion: "Continue to be mindful of how you are feeling. If you notice changes, consider checking in again." },
   { min: 11, max: 20, level: "Mild", key: "mild", description: "Your responses suggest mild levels of PTSD-related symptoms over the past month, indicating some distress related to a stressful experience.", suggestion: "Consider monitoring your symptoms over the coming weeks. If they persist or worsen, speaking with a healthcare provider can be helpful." },
   { min: 21, max: 32, level: "Moderate", key: "moderate", description: "Your responses suggest moderate levels of PTSD-related symptoms over the past month. Professional evaluation may be beneficial.", suggestion: "Consider reaching out to a mental health professional to discuss how you have been feeling. Early conversations can make a real difference in recovery." },
-  { min: 33, max: 80, level: "Probable PTSD", key: "probable", description: "Your total score meets or exceeds the clinically significant cutoff of 33, which suggests a probable PTSD presentation. Professional evaluation is strongly recommended.", suggestion: "Speaking with a mental health professional who specializes in trauma is strongly encouraged. Veterans can Dial 988 then Press 1, or text 838255, for the Veterans Crisis Line. The SAMHSA Helpline (1-800-662-4357) provides free referrals 24/7." },
+  { min: 33, max: 80, level: "Above the Provisional Cutoff", key: "probable", description: "Your total score meets or exceeds the provisional screening cutoff of 33, the level used to flag a possible PTSD presentation for further evaluation. Professional evaluation is strongly recommended.", suggestion: "Speaking with a mental health professional who specializes in trauma is strongly encouraged. Veterans can Dial 988 then Press 1, or text 838255, for the Veterans Crisis Line. The SAMHSA Helpline (1-800-662-4357) provides free referrals 24/7." },
 ];
 
 function getRange(score: number) {
@@ -323,10 +323,10 @@ export function PCL5Client({ faqData }: Props) {
                 <span className="text-xl">{"\uD83D\uDEA8"}</span>
                 <div>
                   <h3 className="font-serif text-lg font-semibold text-crisis-800 dark:text-crisis-300 mb-2">
-                    Your score suggests probable PTSD
+                    Your score is above the provisional screening cutoff
                   </h3>
                   <p className="text-sm text-crisis-700 dark:text-crisis-400 leading-relaxed mb-3">
-                    Your total score of {totalScore} meets or exceeds the clinically significant cutoff of 33. This does not confirm PTSD, but it strongly suggests that a professional evaluation would be beneficial. You do not have to manage these symptoms alone, effective, evidence-based support is available.
+                    Your total score of {totalScore} meets or exceeds the provisional screening cutoff of 33. This does not confirm PTSD, but it strongly suggests that a professional evaluation would be beneficial. You do not have to manage these symptoms alone, effective, evidence-based support is available.
                   </p>
                   <div className="bg-crisis-100/50 dark:bg-crisis-900/30 rounded-xl p-4 space-y-1.5">
                     <p className="text-xs font-semibold text-crisis-700 dark:text-crisis-400 mb-1">Resources:</p>
@@ -543,7 +543,7 @@ export function PCL5Client({ faqData }: Props) {
             {showScoring && (
               <div className="px-5 pb-5 space-y-3 animate-fade-in">
                 <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                  The PCL-5 adds your responses (0\u20134) across 20 items for a total between 0 and 80. A cutoff score of 33 is widely used in research and clinical settings to indicate probable PTSD:
+                  The PCL-5 adds your responses (0\u20134) across 20 items for a total between 0 and 80. A cutoff score of 33 is widely used in research and clinical settings as the provisional screening cutoff for a possible PTSD presentation:
                 </p>
                 {RANGES.map((r) => {
                   const active = totalScore >= r.min && totalScore <= r.max;
@@ -615,7 +615,7 @@ export function PCL5Client({ faqData }: Props) {
               <div>
                 <h3 className="font-serif text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-2">The Importance of Professional Evaluation</h3>
                 <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                  The PCL-5 is a screening tool, not a clinical assessment. A score of 33 or above suggests probable PTSD, but only a qualified mental health professional can make a proper evaluation through a comprehensive clinical interview that considers your full history, the nature of the traumatic event, and the duration and severity of your symptoms. Many conditions can produce overlapping symptoms, depression, anxiety, grief, and adjustment disorders may present similarly. Professional evaluation ensures you receive the most appropriate support.
+                  The PCL-5 is a screening tool, not a clinical assessment. A score of 33 or above is at or over the provisional screening cutoff, but only a qualified mental health professional can make a proper evaluation through a comprehensive clinical interview that considers your full history, the nature of the traumatic event, and the duration and severity of your symptoms. Many conditions can produce overlapping symptoms, depression, anxiety, grief, and adjustment disorders may present similarly. Professional evaluation ensures you receive the most appropriate support.
                 </p>
               </div>
               <div>

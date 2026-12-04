@@ -94,7 +94,7 @@ export default function AUDITScoreInterpretationPage() {
             heading: "AUDIT Score 0\u20137: Low Risk",
             paragraphs: [
               "A score of 0\u20137 suggests that your current alcohol consumption patterns fall within the low-risk range as defined by WHO guidelines. People in this range are typically drinking within recommended limits and have not experienced significant alcohol-related consequences over the past year. A score of 0 indicates abstinence from alcohol.",
-              "If you scored in this range and feel comfortable with your relationship with alcohol, no specific action is needed. Continue to be mindful of situations where drinking might increase, social pressure, stress, life transitions, and be aware that recommended limits may be lower than many people assume. The National Institute on Alcohol Abuse and Alcoholism defines low-risk drinking as no more than 4 drinks on any single day and no more than 14 per week for men, or 3 drinks per day and 7 per week for women.",
+              "If you scored in this range and feel comfortable with your relationship with alcohol, no formal intervention is usually recommended, and continuing to be mindful of your drinking is enough. Continue to be mindful of situations where drinking might increase, social pressure, stress, life transitions, and be aware that recommended limits may be lower than many people assume. The National Institute on Alcohol Abuse and Alcoholism defines low-risk drinking as no more than 4 drinks on any single day and no more than 14 per week for men, or 3 drinks per day and 7 per week for women.",
             ],
           },
           {
@@ -107,7 +107,7 @@ export default function AUDITScoreInterpretationPage() {
           {
             heading: "AUDIT Score 16\u201319: Harmful Drinking",
             paragraphs: [
-              "A score of 16\u201319 indicates harmful drinking, a pattern in which alcohol is actively causing damage to your physical health, mental well-being, relationships, or ability to meet responsibilities. People in this range often report memory blackouts, injuries while drinking, failed attempts to cut down, guilt or remorse about drinking, or others expressing concern about their alcohol use.",
+              "A score of 16\u201319 indicates harmful drinking, a level of alcohol use that research associates with likely harm to your physical health, mental well-being, relationships, or ability to meet responsibilities. People in this range often report memory blackouts, injuries while drinking, failed attempts to cut down, guilt or remorse about drinking, or others expressing concern about their alcohol use.",
               "At this level, brief intervention alone may not be sufficient. Healthcare providers often recommend more structured support, which can include regular counseling sessions, participation in a support group, or referral to a substance use treatment program. If you scored in this range, speaking with a healthcare provider about your options is a proactive step that can prevent further harm. You can also contact SAMHSA at 1-800-662-4357 for free, confidential treatment referrals.",
             ],
           },

@@ -7,7 +7,11 @@ const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 test("claim response keeps its reference and manual review contract", async () => {
   const source = await read("src/app/therapists/api/claim/route.ts");
   assert.match(source, /const reference = `MCT-T-\$\{randomUUID\(\).toUpperCase\(\)\}`/);
-  assert.match(source, /await insertClaim\([\s\S]*return Response.json\(\{\s*reference,\s*status: "pending",\s*eligibility: "manual-review",\s*\}, \{ headers \}\)/);
+  assert.match(source, /await insertClaim\([\s\S]*return Response.json\(\{\s*reference,\s*status: "pending",\s*eligibility: "manual-review",\s*signInEmail,\s*\}, \{ headers \}\)/);
+  // Failure honesty (protective audit item A-11): a failed insert returns
+  // an error and issues no reference, so the form never promises a claim
+  // or an email that does not exist.
+  assert.match(source, /if \(!inserted\) \{\s*return Response\.json\(\{\s*error: "Your claim could not be saved, so nothing was submitted\. Please try again in a few minutes\.",\s*\}, \{ status: 503, headers \}\);/);
   assert.match(source, /work_email: claim\.workEmail\.toLowerCase\(\),\s*license_number: claim\.licenseNumber,/);
   assert.equal([...source.matchAll(/return Response\.json\(\{\s*error: "[^"]+" \}, \{ status: (?:400|404|415), headers \}\)/g)].length, 3);
   for (const status of [400, 404, 415]) assert.match(source, new RegExp(`status: ${status}, headers`));

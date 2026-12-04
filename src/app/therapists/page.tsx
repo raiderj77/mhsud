@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { TherapistBreadcrumbs } from "@/components/TherapistBreadcrumbs";
 import { createMetadata } from "@/lib/metadata";
-import { getClaimedOverlays, getDirectoryStrength } from "@/lib/professionalServer";
+import { getClaimedOverlays } from "@/lib/professionalServer";
 import { registryProviders, therapistSnapshot } from "@/lib/therapists";
 import { MODALITIES, basicSearchParams, detailFilterMode, hasDetailFilters, matchesDetailFilters, parseDetailFilters } from "@/lib/professionalCore.mjs";
 import { activeZipPrefix, LICENSE_NOTE, matchesNpi, nameMatchScore, normalizeNpiQuery, REGISTRY_URL, SPECIALTIES, therapistPath } from "@/lib/therapistsCore.mjs";
@@ -58,7 +58,6 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
     (!specialty || provider.specialties.includes(specialty)) &&
     (!zipPrefix || (provider.zip ?? "").startsWith(zipPrefix))
   );
-  const strength = await getDirectoryStrength();
   if (npiQuery) {
     // An NPI identifies exactly one provider, so it wins over the name
     // field and the other filters.
@@ -75,10 +74,11 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
         a.provider.name.localeCompare(b.provider.name) ||
         a.provider.city.localeCompare(b.provider.city))
       .map(entry => entry.provider);
-  } else if (strength?.size) {
-    matches.sort((a, b) => a.city.localeCompare(b.city) ||
-      (strength.get(b.slug) ?? 0) - (strength.get(a.slug) ?? 0));
   }
+  // Browsing order is the registry order. Claimed-profile completeness
+  // (photo, bio, specialties, contact details) never changes public
+  // ordering: claiming and paying never buy placement (protective audit
+  // item A-9, 2026-12-04).
   // Detail filters run over claimed-profile overlay data only: insurance,
   // modality, language, fees, telehealth, and availability are details only
   // claimed providers supply, so while any of them is on, unclaimed listings

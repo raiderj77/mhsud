@@ -13,6 +13,14 @@ export const retiredNonBlogNotFoundPaths = Object.freeze([
   "/dast-10-score-interpretation",
 ]);
 
+// Retired behind an explicit 410 Gone handler (a route.ts that answers
+// 410), as distinct from the not-found set above: this path once served
+// real content and was deliberately retired, so it gets the stronger
+// "gone" signal instead of a plain 404.
+export const retiredGonePaths = Object.freeze([
+  "/what-is-the-dast-test",
+]);
+
 /** @type {import('next').NextConfig} */
 const quarantinedRedirects = [
   ["/depression-test-for-seniors", "/phq-9-depression-test"],
@@ -167,6 +175,31 @@ const nextConfig = {
         source: "/:path(phq-9-depression-test|gad-7-anxiety-test|audit-alcohol-test|audit-c-alcohol-screen|cage-aid-substance-abuse-screening|dass-21-depression-anxiety-stress|pcl-5-ptsd-screening|pc-ptsd-5-screening|spin-social-anxiety-test|msi-bpd-screening|asrs-adhd-screening|scoff-eating-disorder-screening|aq-10-autism-screening|crafft-substance-screening|who-assist-substance-screening|ces-d-depression-scale|k6-distress-scale|phq-4-anxiety-depression-screen|postpartum-depression-test|ace-questionnaire|who-5-wellbeing-index|athens-insomnia-scale|holmes-rahe-stress-inventory|rosenberg-self-esteem-scale|ucla-loneliness-scale|brief-resilience-scale|big-five-personality-test|attachment-style-quiz|burnout-assessment-tool|compassion-fatigue-test|grief-assessment|mental-load-calculator|maternal-mental-health)",
         headers: [
           { key: "Referrer-Policy", value: "no-referrer" },
+          {
+            // Sensitive-route CSP (protective audit item A-12): the same
+            // policy as the global rule above minus the analytics origin,
+            // so the browser itself enforces the zero-external-requests
+            // rule on tool and result routes as a second layer behind the
+            // app code. 'unsafe-inline' stays: Next.js serves inline
+            // flight scripts on these pages and there is no nonce
+            // infrastructure in this codebase to replace it with.
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "frame-ancestors 'none'",
+              "form-action 'self'",
+              "manifest-src 'self'",
+              "worker-src 'self'",
+              "script-src 'self' 'unsafe-inline'",
+              "style-src 'self' 'unsafe-inline'",
+              "font-src 'self'",
+              "img-src 'self' data: https:",
+              "connect-src 'self'",
+              "frame-src 'none'",
+            ].join("; "),
+          },
         ],
       },
       {
