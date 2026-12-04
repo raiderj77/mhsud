@@ -4,7 +4,7 @@ export const SITE_AUTHOR = {
   name: "Jason Ramirez",
   credential: "CADC-II",
   credentialFull: "Certified Alcohol and Drug Counselor Level II (CADC-II)",
-  experience: "11 years of clinical experience in substance use counseling",
+  experience: "12 years of clinical experience in substance use counseling",
   role: "Clinical Reviewer",
   email: "hello@mindchecktools.com",
   linkedin: "https://www.linkedin.com/in/jason-ramirez-9262591a3/",

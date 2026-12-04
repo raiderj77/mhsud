@@ -10,7 +10,7 @@ export const metadata: Metadata = createMetadata({
   path: "/about/jason-ramirez",
   title: "Jason Ramirez, CADC-II, Clinical Reviewer",
   description:
-    "Jason Ramirez is a Certified Alcohol and Drug Counselor Level II (CADC-II) with 11 years of substance use counseling experience and the named clinical reviewer for MindCheck Tools.",
+    "Jason Ramirez is a Certified Alcohol and Drug Counselor Level II (CADC-II) with 12 years of substance use counseling experience and the named clinical reviewer for MindCheck Tools.",
   keywords: [
     "Jason Ramirez CADC-II",
     "certified alcohol and drug counselor",
