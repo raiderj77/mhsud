@@ -4,6 +4,7 @@
  * (SAMHSA National Directory + CA DHCS roster) into src/data/facilities/.
  */
 import { facilityPolicies } from "@/lib/facilityIndexing.mjs";
+import { applyFacilityCorrections } from "@/lib/facilityCorrections.mjs";
 import indexData from "@/data/facilities/index.json";
 
 export interface FacilityLicense {
@@ -40,6 +41,8 @@ export interface Facility {
   ownership: string | null;
   nppesNpi: string | null;
   license: FacilityLicense | null;
+  /** Public correction note from facilityCorrections.mjs, present only when a reviewed correction applies. */
+  correctionNote?: string;
   slug: string;
   path: string;
 }
@@ -100,8 +103,9 @@ export async function getStateFacilities(stateCode: string): Promise<Facility[] 
   if (cached) return cached;
   try {
     const mod = (await import(`@/data/facilities/by-state/${code}.json`)) as { default: Facility[] };
-    stateCache.set(code, mod.default);
-    return mod.default;
+    const corrected = applyFacilityCorrections(mod.default);
+    stateCache.set(code, corrected);
+    return corrected;
   } catch {
     return null;
   }

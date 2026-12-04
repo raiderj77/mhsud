@@ -3,7 +3,7 @@ import { TherapistBreadcrumbs } from "@/components/TherapistBreadcrumbs";
 import { createMetadata } from "@/lib/metadata";
 import { getClaimedOverlays, getDirectoryStrength } from "@/lib/professionalServer";
 import { registryProviders, therapistSnapshot } from "@/lib/therapists";
-import { MODALITIES, hasDetailFilters, matchesDetailFilters, parseDetailFilters } from "@/lib/professionalCore.mjs";
+import { MODALITIES, basicSearchParams, detailFilterMode, hasDetailFilters, matchesDetailFilters, parseDetailFilters } from "@/lib/professionalCore.mjs";
 import { activeZipPrefix, LICENSE_NOTE, matchesNpi, nameMatchScore, normalizeNpiQuery, REGISTRY_URL, SPECIALTIES, therapistPath } from "@/lib/therapistsCore.mjs";
 
 const PAGE_SIZE = 30;
@@ -86,15 +86,17 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
   const overlays = await getClaimedOverlays();
   const detailFilters = parseDetailFilters(search);
   const detailActive = hasDetailFilters(detailFilters);
+  // A failed overlay lookup (overlays === null) must never read as
+  // "zero claimed profiles": in "unavailable" mode the detail filters
+  // are not applied at all and the unfiltered listings show instead.
+  const detailMode = detailFilterMode(overlays, detailFilters);
   const overlayBySlug = new Map((overlays ?? []).map(overlay => [overlay.slug, overlay]));
   const claimedInScope = matches.filter(provider => overlayBySlug.has(provider.slug)).length;
-  if (detailActive) {
-    matches = overlays
-      ? matches.filter(provider => {
-          const overlay = overlayBySlug.get(provider.slug);
-          return overlay !== undefined && matchesDetailFilters(overlay, detailFilters);
-        })
-      : [];
+  if (detailMode === "applied") {
+    matches = matches.filter(provider => {
+      const overlay = overlayBySlug.get(provider.slug);
+      return overlay !== undefined && matchesDetailFilters(overlay, detailFilters);
+    });
   }
   const insuranceOptions = [...new Set((overlays ?? []).flatMap(overlay => overlay.insurances))].sort();
   const languageOptions = [...new Set((overlays ?? []).flatMap(overlay => overlay.languages))].sort();
@@ -102,7 +104,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
   const requested = Number(search.page);
   const page = Number.isSafeInteger(requested) ? Math.max(1, Math.min(requested, pageCount)) : 1;
   const visible = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const noResultsMessage = detailActive
+  const noResultsMessage = detailMode === "applied"
     ? "No claimed profiles match these detail filters. Widen them, or clear the detail filters to see every listing."
     : npiQuery
       ? "No provider with that NPI number. Check the number, or try searching by name."
@@ -126,6 +128,14 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
     if (detailFilters.telehealth) params.set("telehealth", "1");
     if (detailFilters.availability) params.set("availability", detailFilters.availability);
     return `/therapists?${params}#listings`;
+  }
+
+  // The way out of a claimed-only dead end: drop every detail filter,
+  // keep the basic search (name, NPI, ZIP, city, specialty) untouched.
+  function clearDetailLink() {
+    const params = basicSearchParams({ name: nameQuery, npi: npiInput, zip: zipPrefix, city, specialty });
+    const query = params.toString();
+    return query ? `/therapists?${query}#listings` : "/therapists#listings";
   }
 
   return (
@@ -281,15 +291,48 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
       )}
       <section className="mt-8" aria-labelledby="listings">
         <h2 id="listings" className="scroll-mt-20 text-xl font-semibold">Provider listings</h2>
-        {detailActive && (
+        {detailMode === "applied" && (
           <p className="mt-2 rounded-lg border border-neutral-400 p-3">
             Detail filters are on, so these results are claimed profiles only: {claimedInScope} claimed
             {" "}{claimedInScope === 1 ? "profile is" : "profiles are"} in this search area, out of {(overlays ?? []).length} claimed
             {" "}in the whole directory. Unclaimed listings are hidden while detail filters are on.
           </p>
         )}
-        {!cities.length ? <p className="mt-2">The registry snapshot has not been loaded yet.</p> : (
-          <p className="mt-2">{matches.length ? `${matches.length.toLocaleString()} listings. Page ${page} of ${pageCount}.` : noResultsMessage}</p>
+        {detailMode === "unavailable" && (
+          <p className="mt-2 rounded-lg border border-neutral-400 p-3">
+            Detail filters are unavailable right now, so these results show every listing that matches
+            your search. The claimed-profile details behind those filters (insurance, language, fees,
+            telehealth, and availability) could not be loaded.
+          </p>
+        )}
+        {!cities.length ? <p className="mt-2">The registry snapshot has not been loaded yet.</p> : matches.length ? (
+          <p className="mt-2">{`${matches.length.toLocaleString()} listings. Page ${page} of ${pageCount}.`}</p>
+        ) : (
+          <>
+            <p className="mt-2">{noResultsMessage}</p>
+            {detailActive && (
+              <p className="mt-2">
+                <Link href={clearDetailLink()} className="inline-flex min-h-[44px] items-center underline">
+                  Clear the detail filters and keep this search
+                </Link>
+              </p>
+            )}
+            <section aria-labelledby="no-results-help" className="mt-4 rounded-xl border border-neutral-400 p-4">
+              <h3 id="no-results-help" className="font-semibold">Other ways to find care</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5">
+                <li>
+                  <a href="https://findtreatment.gov" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center underline">FindTreatment.gov</a>
+                  {" "}is the SAMHSA national locator for substance use and mental health treatment programs.
+                </li>
+                <li>Your county behavioral health department can connect you with local public programs and intake lines.</li>
+                <li>
+                  If you need help right now, call or text{" "}
+                  <a href="tel:988" className="inline-flex min-h-[44px] items-center font-semibold underline">988</a>
+                  {" "}(Suicide &amp; Crisis Lifeline, free and confidential, 24/7).
+                </li>
+              </ul>
+            </section>
+          </>
         )}
         {visible.length > 0 && (
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
