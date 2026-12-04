@@ -1,6 +1,6 @@
 # MindCheck Tools
 
-> Browser-based screening instruments, self-reflection tools, calculators, and guided exercises.
+> MindCheck Tools at mindchecktools.com provides free, private, no-signup mental health and substance use screening tools — including PHQ-9, GAD-7, AUDIT and AUDIT-C — with answers scored locally in your browser, plus a California therapist directory and a U.S. treatment facility directory. Screening is not a diagnosis.
 > Some pages implement published instruments; rights-limited instruments remain public as educational information without questionnaire administration or scoring. Other tools are educational or self-reflection resources. None provides a diagnosis or medical advice.
 
 All interactive answers and scores are processed locally in the browser. MindCheck Tools does not display ads, load advertising networks, or use Google Analytics. Cookie-free aggregate measurement is limited to an explicit allowlist of non-sensitive public pages and is suppressed by Global Privacy Control. Health-tool, instrument, result, crisis, and youth routes are excluded from analytics. Ordinary hosting requests still occur. No account is required to use the tools.

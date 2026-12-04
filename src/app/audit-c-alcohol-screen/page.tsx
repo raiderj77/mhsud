@@ -38,7 +38,7 @@ const FAQ_DATA = [
 export default function AUDITCPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolPageJsonLd({ name: "AUDIT-C Alcohol Screening Test", description: "A free online implementation of the AUDIT-C, a validated 3-question rapid alcohol screening tool derived from the WHO's AUDIT. Used in primary care for quick identification of hazardous drinking.", url: TOOL_URL, datePublished: "2025-01-01", dateModified: "2026-05-12" })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolPageJsonLd({ name: "AUDIT-C Alcohol Screening Test", description: "A free online implementation of the AUDIT-C, a validated 3-question rapid alcohol screening tool derived from the WHO's AUDIT. Used in primary care for quick identification of hazardous drinking.", url: TOOL_URL, datePublished: "2026-02-17", dateModified: "2026-12-03" })) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ_DATA)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "AUDIT-C Alcohol Screen", url: TOOL_URL }])) }} />
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-6">
@@ -46,14 +46,14 @@ export default function AUDITCPage() {
           what="The AUDIT-C, a 3-question brief alcohol screening used in primary care to identify hazardous drinking patterns."
           who="Anyone who wants a quick validated check of their alcohol consumption against clinical risk thresholds."
           bottomLine="The AUDIT-C is a brief initial screen, a positive result suggests taking the full AUDIT for a more detailed assessment. This tool is for informational purposes only. Not a diagnosis or a substitute for professional care."
-          lastUpdated="2026-03-20"
+          lastUpdated="2026-12-03"
         />
       </div>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-4">
-        <AuthorByline publishedDate="2025-01-01" modifiedDate="2026-03-20" />
+        <AuthorByline publishedDate="2026-02-17" modifiedDate="2026-12-03" />
       </div>
             <p className="text-sm text-gray-500 mt-6 mb-0 text-center">
-        Last updated: March 16, 2026
+        Last updated: December 3, 2026
       </p>
 <AUDITCClient faqData={FAQ_DATA} />
 

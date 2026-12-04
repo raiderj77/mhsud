@@ -48,8 +48,8 @@ export default function PHQ9Page() {
               name: "PHQ-9 Depression Test",
               description: "A free browser-based implementation of the published nine-item PHQ-9 depression screening instrument. It provides a symptom score, not a diagnosis or treatment decision.",
               url: TOOL_URL,
-              datePublished: "2025-01-01",
-              dateModified: "2026-08-02",
+              datePublished: "2026-02-17",
+              dateModified: "2026-11-26",
             }),
     }),
         }}
@@ -114,8 +114,8 @@ export default function PHQ9Page() {
     <div className="flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400 mt-1">
       <span>
         Published:{" "}
-        <time dateTime="2025-01-01">
-          {new Date("2025-01-01T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+        <time dateTime="2026-02-17">
+          {new Date("2026-02-17T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
         </time>
       </span>
       <span>
@@ -133,7 +133,7 @@ export default function PHQ9Page() {
           what="The PHQ-9 is a published nine-question self-report screener for depression-related symptoms during the past two weeks."
           who="Adults who want to summarize recent symptoms before deciding whether to discuss them with a qualified healthcare professional."
           bottomLine="The result is a symptom-range score you can share with a clinician. It does not diagnose depression or determine treatment."
-          lastUpdated="2026-08-02"
+          lastUpdated="2026-11-26"
         />
       </div>
 

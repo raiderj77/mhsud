@@ -51,8 +51,8 @@ export default function GAD7Page() {
               name: "GAD-7 Anxiety Test",
               description: "A free online implementation of the GAD-7 (Generalized Anxiety Disorder-7) questionnaire, a clinically validated screening tool for measuring anxiety severity.",
               url: TOOL_URL,
-              datePublished: "2025-01-01",
-              dateModified: "2026-05-12",
+              datePublished: "2026-02-17",
+              dateModified: "2026-11-26",
             }),
     }),
         }}
@@ -102,8 +102,8 @@ export default function GAD7Page() {
     <div className="flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400 mt-1">
       <span>
         Published:{" "}
-        <time dateTime="2025-01-01">
-          {new Date("2025-01-01T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+        <time dateTime="2026-02-17">
+          {new Date("2026-02-17T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
         </time>
       </span>
       <span>
@@ -121,7 +121,7 @@ export default function GAD7Page() {
           what="The GAD-7 is a clinically validated 7-question tool that measures generalized anxiety disorder severity."
           who="Anyone experiencing worry, nervousness, or anxiety symptoms who wants a standardized self-assessment."
           bottomLine="Your score indicates anxiety severity on a recognized clinical scale, always discuss results with a mental health professional."
-          lastUpdated="2026-03-20"
+          lastUpdated="2026-11-26"
         />
       </div>
 
