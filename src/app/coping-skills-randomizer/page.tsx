@@ -77,7 +77,7 @@ export default function CopingSkillsPage() {
         <AnswerBlock
           what="A tool that randomly suggests evidence-based coping skills from categories like grounding, self-soothing, distraction, and movement."
           who="Anyone feeling overwhelmed who needs a quick coping strategy but cannot think of one in the moment."
-          bottomLine="Having a go-to list of coping skills builds resilience, save the ones that work for you. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
+          bottomLine="Having a go-to list of coping skills builds resilience. The favorites you mark here are kept only while this page is open, so write down the ones that work for you. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
           lastUpdated="2026-03-20"
         />
       </div>
