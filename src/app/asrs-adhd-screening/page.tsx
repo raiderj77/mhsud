@@ -48,8 +48,8 @@ export default function ASRSPage() {
               name: "ASRS v1.1 Adult ADHD Screening Test",
               description: "A free online implementation of the ASRS v1.1 (Adult ADHD Self-Report Scale), a WHO-developed 6-item screening tool for adult ADHD.",
               url: TOOL_URL,
-              datePublished: "2025-01-01",
-              dateModified: "2026-05-12",
+              datePublished: "2026-03-03",
+              dateModified: "2026-11-26",
             }),
     }),
         }}
@@ -92,14 +92,14 @@ export default function ASRSPage() {
         </h1>
       </div>
       <p className="text-sm text-gray-500 mt-6 mb-0 text-center">
-        Last updated: March 16, 2026
+        Last updated: November 26, 2026
       </p>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-6">
         <AnswerBlock
           what="The ASRS v1.1 Part A, a six-question adult ADHD screener drawn from the full 18-question symptom checklist. This page offers the six-question screener."
           who="Adults who want to take the standard clinical ADHD screening tool used by healthcare providers."
           bottomLine="The ASRS is widely used in clinical settings, share your results with a healthcare provider for next steps. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
-          lastUpdated="2026-03-20"
+          lastUpdated="2026-11-26"
         />
       </div>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-4">
@@ -111,14 +111,14 @@ export default function ASRSPage() {
     <div className="flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400 mt-1">
       <span>
         Published:{" "}
-        <time dateTime="2025-01-01">
-          {new Date("2025-01-01T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+        <time dateTime="2026-03-03">
+          {new Date("2026-03-03T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
         </time>
       </span>
       <span>
         Last reviewed:{" "}
-        <time dateTime="2026-03-20">
-          {new Date("2026-03-20T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+        <time dateTime="2026-11-26">
+          {new Date("2026-11-26T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
         </time>
       </span>
     </div>

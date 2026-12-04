@@ -221,6 +221,7 @@ const nextConfig = {
 
   async redirects() {
     return [
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
       { source: "/phq9", destination: "/phq-9-depression-test", permanent: true },
       { source: "/gad7", destination: "/gad-7-anxiety-test", permanent: true },
       { source: "/audit", destination: "/audit-alcohol-test", permanent: true },

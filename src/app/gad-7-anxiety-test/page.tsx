@@ -118,7 +118,7 @@ export default function GAD7Page() {
       </div>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-6">
         <AnswerBlock
-          what="The GAD-7 is a clinically validated 7-question tool that measures generalized anxiety disorder severity."
+          what="The GAD-7 is a clinically validated 7-question tool that measures generalized anxiety symptom severity."
           who="Anyone experiencing worry, nervousness, or anxiety symptoms who wants a standardized self-assessment."
           bottomLine="Your score indicates anxiety severity on a recognized clinical scale, always discuss results with a mental health professional."
           lastUpdated="2026-11-26"

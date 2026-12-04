@@ -54,10 +54,10 @@ export default function AccessibilityPage() {
               <strong>Keyboard navigation:</strong> Tool questions, buttons, toggles, and navigation are designed for keyboard use. You can use Tab to move between controls and Enter or Space to activate applicable controls. Please report any keyboard barrier you encounter.
             </p>
             <p>
-              <strong>Color contrast:</strong> Our design targets WCAG AA contrast ratios in light and dark modes. We test changes and treat any reported contrast failure as an accessibility defect.
+              <strong>Color contrast:</strong> Our design targets WCAG AA contrast ratios in the site&rsquo;s light design. We test changes and treat any reported contrast failure as an accessibility defect.
             </p>
             <p>
-              <strong>Dark mode:</strong> A system-aware dark mode is available to reduce eye strain and improve readability in low-light conditions. You can toggle it manually using the theme button in the navigation bar.
+              <strong>Display theme:</strong> The site is currently presented in a single light design. There is no dark mode and no theme toggle in the navigation. An earlier light/dark option was retired, and nothing on the site now reads or sets a theme preference. If a light-only design is a barrier for you, please tell us through the contact options below.
             </p>
             <p>
               <strong>Responsive design:</strong> Our site is designed for mobile through desktop layouts without requiring horizontal scrolling in core flows.

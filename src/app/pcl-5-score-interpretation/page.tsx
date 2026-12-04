@@ -121,7 +121,7 @@ export default function PCL5ScoreInterpretationPage() {
           {
             heading: "PCL-5 Score 11–20: Mild Post-Traumatic Stress Symptoms",
             paragraphs: [
-              "A score of 11–20 suggests mild trauma-related symptoms that are present but below the clinical threshold typically used for a probable PTSD screen. You may be experiencing occasional intrusive thoughts, some avoidance of reminders, mild sleep difficulties, or intermittent irritability related to past experiences.",
+              "A score of 11–20 suggests mild trauma-related symptoms that are present but below the provisional screening cutoff typically used (31–33). You may be experiencing occasional intrusive thoughts, some avoidance of reminders, mild sleep difficulties, or intermittent irritability related to past experiences.",
               "At this level, monitoring is often the primary recommendation. Pay attention to whether symptoms are stable, improving, or worsening over time. Self-care strategies, grounding techniques, mindfulness, regular exercise, and maintaining supportive relationships, can be helpful. If symptoms persist beyond a few weeks or begin to interfere with work, relationships, or daily functioning, consider speaking with a mental health professional.",
             ],
           },

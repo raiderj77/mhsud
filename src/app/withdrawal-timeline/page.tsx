@@ -47,8 +47,8 @@ export default function WithdrawalTimelinePage() {
               name: "Withdrawal Timeline Tool",
               description: "An informational tool showing detailed withdrawal timelines for alcohol, opioids, benzodiazepines, stimulants, methamphetamine, cannabis, and nicotine. Includes hour-by-hour and day-by-day symptom phases, severity ratings, safety warnings, and post-acute withdrawal information.",
               url: TOOL_URL,
-              datePublished: "2025-01-01",
-              dateModified: "2026-05-12",
+              datePublished: "2026-03-04",
+              dateModified: "2026-08-29",
             })
           ),
         }}
@@ -75,17 +75,17 @@ export default function WithdrawalTimelinePage() {
           what="A timeline showing expected withdrawal symptoms and their duration for alcohol, opioids, benzodiazepines, and stimulants."
           who="Anyone considering stopping substance use who wants to understand what withdrawal may look like and how long it lasts."
           bottomLine="Some withdrawals can be medically dangerous, always consult a healthcare provider before stopping abruptly. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
-          lastUpdated="2026-03-20"
+          lastUpdated="2026-08-29"
         />
       </div>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-4">
-        <AuthorByline publishedDate="2025-01-01" modifiedDate="2026-03-20" />
+        <AuthorByline publishedDate="2026-03-04" modifiedDate="2026-08-29" />
       </div>
 
 
 
             <p className="text-sm text-gray-500 mt-6 mb-0 text-center">
-        Last updated: March 16, 2026
+        Last updated: August 29, 2026
       </p>
 <WithdrawalTimelineClient faqData={FAQ_DATA} />
     </>

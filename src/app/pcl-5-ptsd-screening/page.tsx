@@ -112,7 +112,7 @@ export default function PCL5Page() {
         <AnswerBlock
           what="The PCL-5, a comprehensive 20-item PTSD screening that maps directly to DSM-5 diagnostic criteria."
           who="Anyone who has experienced trauma and wants a detailed assessment of PTSD symptom severity across all four symptom clusters."
-          bottomLine="The PCL-5 is the gold standard PTSD self-report, and a score of 31-33 or above is at or over the provisional screening cutoff. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
+          bottomLine="A PCL-5 score of 31-33 or above is at or over the provisional screening cutoff. This tool is for informational purposes only. Not a substitute for professional mental health treatment."
           lastUpdated="2026-03-20"
         />
       </div>

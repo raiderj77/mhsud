@@ -46,12 +46,12 @@ const FAQ_DATA = [
   {
     question: "How long does each screening take?",
     answer:
-      "Both tools are brief. The PHQ-9 has 9 items and typically takes 2–3 minutes to complete. The GAD-7 has 7 items and typically takes 1–2 minutes. Together, they can be administered in under 5 minutes, which is why many primary care practices routinely include both on intake paperwork or electronic health record check-ins.",
+      "Both tools are brief. The PHQ-9 has 9 items and typically takes about 3 minutes to complete. The GAD-7 has 7 items and typically takes about 2 minutes. Together, they can be administered in about 5 minutes, which is why many primary care practices routinely include both on intake paperwork or electronic health record check-ins.",
   },
   {
     question: "Are the PHQ-9 and GAD-7 clinically validated tools?",
     answer:
-      "Yes. Both tools have undergone extensive psychometric validation. The PHQ-9 was developed and validated by Kroenke and Spitzer (2001) in primary care populations with strong sensitivity (88%) and specificity (88%) for major depressive disorder. The GAD-7 was validated by Spitzer, Kroenke, Williams, and Löwe (2006) with sensitivity of 89% and specificity of 82% for generalized anxiety disorder. Both are endorsed by the World Health Organization, SAMHSA, and major professional medical associations.",
+      "Yes. Both tools have undergone extensive psychometric validation. The PHQ-9 was developed and validated by Kroenke and Spitzer (2001) in primary care populations with strong sensitivity (88%) and specificity (88%) for major depressive disorder. The GAD-7 was validated by Spitzer, Kroenke, Williams, and Löwe (2006) with sensitivity of 89% and specificity of 82% for generalized anxiety disorder. Both are distributed through PHQ Screeners for clinical and research use.",
   },
   {
     question: "What should I do if I score high on both the PHQ-9 and GAD-7?",
@@ -169,10 +169,7 @@ export default function Phq9VsGad7Page() {
           <section className="mt-10 mb-10">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">What is the PHQ-9?</h2>
             <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-              The PHQ-9 (Patient Health Questionnaire-9) is a 9-item self-report screening tool developed to detect and measure the severity of major depressive disorder. It was developed by Kroenke, Spitzer, and Williams (2001) as part of the broader PHQ family of instruments and is now the most widely used depression screener in the world. The PHQ-9 is endorsed by the{" "}
-              <a href="https://www.who.int/" className="text-sky-600 dark:text-sky-400 hover:underline font-semibold" rel="noopener noreferrer" target="_blank">World Health Organization</a>,{" "}
-              <a href="https://www.cdc.gov/" className="text-sky-600 dark:text-sky-400 hover:underline font-semibold" rel="noopener noreferrer" target="_blank">CDC</a>, and{" "}
-              <a href="https://www.samhsa.gov/" className="text-sky-600 dark:text-sky-400 hover:underline font-semibold" rel="noopener noreferrer" target="_blank">SAMHSA</a>.
+              The PHQ-9 (Patient Health Questionnaire-9) is a 9-item self-report screening tool developed to detect and measure the severity of major depressive disorder. It was developed by Kroenke, Spitzer, and Williams (2001) as part of the broader PHQ family of instruments and is one of the most widely used depression screeners in clinical practice and research.
             </p>
             <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
               The nine questions map directly to the DSM-5 diagnostic criteria for major depressive disorder. Each question asks how often in the past two weeks you have been bothered by a symptom, rated on a 0–3 scale (Not at all / Several days / More than half the days / Nearly every day). The symptoms assessed are:
@@ -254,8 +251,8 @@ export default function Phq9VsGad7Page() {
                   </tr>
                   <tr>
                     <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium">Administration time</td>
-                    <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">~2–3 minutes</td>
-                    <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">~1–2 minutes</td>
+                    <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">~3 minutes</td>
+                    <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">~2 minutes</td>
                   </tr>
                   <tr className="bg-slate-50 dark:bg-slate-900/30">
                     <td className="p-3 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium">Sensitivity / Specificity</td>
@@ -284,7 +281,7 @@ export default function Phq9VsGad7Page() {
           <section className="mb-10">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Can you take both the PHQ-9 and GAD-7 at the same time?</h2>
             <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-              Yes, and this is exactly how they are most often used in clinical practice. Many primary care offices, behavioral health programs, and telehealth platforms include both tools on intake forms because depression and anxiety are highly comorbid. The combined PHQ-9 + GAD-7 administration takes under 5 minutes and provides a comprehensive baseline across both symptom domains.
+              Yes, and this is exactly how they are most often used in clinical practice. Many primary care offices, behavioral health programs, and telehealth platforms include both tools on intake forms because depression and anxiety are highly comorbid. The combined PHQ-9 + GAD-7 administration takes about 5 minutes and provides a comprehensive baseline across both symptom domains.
             </p>
             <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
               The{" "}
@@ -300,7 +297,7 @@ export default function Phq9VsGad7Page() {
           <section className="mb-10">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Which tool should I take, PHQ-9 or GAD-7?</h2>
             <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-              The short answer: if you are uncertain, take both. They take under 5 minutes combined. However, your symptom pattern can help guide the choice:
+              The short answer: if you are uncertain, take both. They take about 5 minutes combined. However, your symptom pattern can help guide the choice:
             </p>
             <div className="space-y-4 mb-6">
               <div className="border-l-4 border-sky-400 pl-4">
@@ -416,7 +413,7 @@ export default function Phq9VsGad7Page() {
                   PHQ-9 Depression Screening →
                 </Link>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-                  Free, validated 9-question depression screening tool. Takes about 2 minutes.
+                  Free, validated 9-question depression screening tool. Takes about 3 minutes.
                 </p>
               </li>
               <li className="pt-3 border-t border-slate-200 dark:border-slate-700">
@@ -424,7 +421,7 @@ export default function Phq9VsGad7Page() {
                   GAD-7 Anxiety Screening →
                 </Link>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-                  Free, validated 7-question anxiety screening tool. Takes about 1–2 minutes.
+                  Free, validated 7-question anxiety screening tool. Takes about 2 minutes.
                 </p>
               </li>
               <li className="pt-3 border-t border-slate-200 dark:border-slate-700">

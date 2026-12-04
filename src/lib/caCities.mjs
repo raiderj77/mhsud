@@ -125,3 +125,14 @@ export function canonicalizeCity(city, zip) {
   }
   return cleaned;
 }
+
+const CA_PLACE_NAME_SET = new Set(CA_PLACE_NAMES);
+
+// True when a city string is one of the canonical California place names
+// this module recognizes. Registry records sometimes carry a non-California
+// or misspelled city (a clinician's mailing city, for example); such values
+// must not be offered as California city filters. The listing itself is
+// never dropped, only the filter option.
+export function isCanonicalCaliforniaCity(city) {
+  return CA_PLACE_NAME_SET.has(city);
+}
