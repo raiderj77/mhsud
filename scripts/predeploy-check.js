@@ -87,19 +87,26 @@ check("robots.txt", () => {
     "Applebot-Extended",
     "DuckAssistBot",
     "Amazonbot",
+    "Meta-WebIndexer",
   ];
   for (const crawler of requiredCrawlers) {
     if (content.includes(crawler)) pass(`${crawler} rule present`);
     else fail(`${crawler} rule missing from robots.txt`);
   }
 
-  for (const crawler of ["Bytespider", "Meta-ExternalAgent"]) {
-    if (content.includes(crawler)) pass(`${crawler} blocked`);
-    else fail(`${crawler} not blocked in robots.txt`);
-  }
+  if (/User-agent:\s*Bytespider\s*\n\s*Disallow:\s*\//.test(content)) pass("Bytespider blocked");
+  else fail("Bytespider not blocked in robots.txt");
 
-  if (/Bingbot[\s\S]*?Crawl-delay:\s*10/i.test(content)) pass("Bingbot Crawl-delay: 10");
-  else fail("Bingbot Crawl-delay: 10 missing");
+  if (/User-agent:\s*Meta-ExternalAgent\s*\n\s*Allow:\s*\//.test(content)) pass("Meta-ExternalAgent allowed");
+  else fail("Meta-ExternalAgent not allowed in robots.txt");
+
+  // Crawl-delay removed per WS1 (Jason ruling 2026-12-03): the Bing delay gated ChatGPT + Meta AI.
+  if (/Crawl-delay/i.test(content)) fail("Crawl-delay present in robots.txt (removed per WS1 2026-12-03)");
+  else pass("No Crawl-delay (removed per WS1 2026-12-03)");
+
+  if (content.includes("Disallow: /facilities/api/") && content.includes("Disallow: /therapists/api/"))
+    pass("Nested API disallows present");
+  else fail("Nested API disallows missing from robots.txt");
 
   if (content.includes("sitemap.xml")) pass("Sitemap reference present");
   else fail("Sitemap reference missing from robots.txt");

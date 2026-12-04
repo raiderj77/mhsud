@@ -1,54 +1,136 @@
 # Standard search engines
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: Bingbot
 Allow: /
-Crawl-delay: 10
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 # AI search crawlers (ALLOW for visibility in AI answers)
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
+
+User-agent: Meta-WebIndexer
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: Applebot
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 # AI training crawlers (allow for maximum parametric knowledge)
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 # Block aggressive/low-value crawlers
 User-agent: CCBot
-Disallow: /
-
-User-agent: Meta-ExternalAgent
 Disallow: /
 
 User-agent: Bytespider
@@ -60,6 +142,8 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
+Disallow: /facilities/api/
+Disallow: /therapists/api/
 
 Sitemap: https://mindchecktools.com/sitemap.xml
 Sitemap: https://mindchecktools.com/therapists/sitemap.xml
