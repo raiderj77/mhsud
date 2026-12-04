@@ -460,6 +460,43 @@ export function hasDetailFilters(filters) {
 }
 
 /**
+ * How the directory page may treat the detail filters for one request.
+ * The claimed-overlay lookup returns an array on success (possibly
+ * empty) and null on failure.
+ * - "off": no detail filters were requested.
+ * - "applied": the lookup succeeded, so detail filters run over
+ *   claimed profiles only, and a zero result is a genuine zero.
+ * - "unavailable": the visitor asked for detail filters but the lookup
+ *   failed. The page must say the filters are unavailable and show the
+ *   unfiltered listings; a failed lookup is never "zero claimed
+ *   profiles".
+ * @param {unknown[] | null} overlays
+ * @param {ReturnType<typeof parseDetailFilters>} filters
+ */
+export function detailFilterMode(overlays, filters) {
+  if (!hasDetailFilters(filters)) return "off";
+  return overlays === null ? "unavailable" : "applied";
+}
+
+/**
+ * The basic-search parameters that survive clearing the detail
+ * filters: name, NPI, ZIP, city, and specialty stay exactly as the
+ * visitor set them; every detail-filter parameter (insurance,
+ * language, modality, fee range, telehealth, availability) and
+ * pagination are dropped.
+ * @param {{name?: string, npi?: string, zip?: string, city?: string, specialty?: string}} basic
+ */
+export function basicSearchParams({ name = "", npi = "", zip = "", city = "", specialty = "" } = {}) {
+  const params = new URLSearchParams();
+  if (name) params.set("name", name);
+  if (npi) params.set("npi", npi);
+  if (zip) params.set("zip", zip);
+  if (city) params.set("city", city);
+  if (specialty) params.set("specialty", specialty);
+  return params;
+}
+
+/**
  * @param {{insurances: string[], languages: string[], modalities: string[],
  * specialty_fees: {amount: number}[], session_fee: string, telehealth: boolean,
  * accepting_new: boolean, availability_status: string | null}} profile

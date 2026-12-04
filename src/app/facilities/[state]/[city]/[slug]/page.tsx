@@ -121,6 +121,12 @@ export default async function FacilityPage({ params }: Params) {
         <FactList title="Languages and accessibility" items={facility.languages} />
         <FactList title="Ages served" items={facility.agesServed} />
       </div>
+      {facility.correctionNote && (
+        <section aria-label="Listing correction" className="mt-6 rounded-lg border border-slate-300 p-4">
+          <h3 className="text-base font-semibold text-slate-900 dark:text-neutral-50 dark:print:!text-slate-900">Listing correction</h3>
+          <p className="mt-1 text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">{facility.correctionNote}</p>
+        </section>
+      )}
       {facility.ownership && (
         <p className="mt-4 text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">
           <strong>Organization type:</strong> {facility.ownership}
