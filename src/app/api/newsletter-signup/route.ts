@@ -10,7 +10,7 @@ import { NextResponse } from "next/server";
  * Privacy contract (AGENTS.md, Email + Privacy architecture):
  * - Email address only. The source is a fixed generic label; the
  *   request page, referrer, screener, score, and any health state are
- *   never recorded, so a subscription can never be combined with
+ *   not captured, so a subscription cannot be combined with
  *   health information.
  * - The browser never talks to the database directly and no capture
  *   key ships in client code. This route uses the project's
@@ -27,7 +27,27 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Split-based email shape check. A regular expression with nested
+// quantifiers over the address is a polynomial-backtracking (ReDoS)
+// risk on uncontrolled input, so the shape is checked with splits.
+function isPlausibleEmail(value: string): boolean {
+  if (value.length === 0 || value.length > 254 || /\s/.test(value)) {
+    return false;
+  }
+  const parts = value.split("@");
+  if (parts.length !== 2) {
+    return false;
+  }
+  const [local, domain] = parts;
+  if (!local || !domain) {
+    return false;
+  }
+  const labels = domain.split(".");
+  if (labels.length < 2) {
+    return false;
+  }
+  return labels.every((label) => label.length > 0);
+}
 
 export async function POST(request: Request) {
   let body: { email?: unknown; website?: unknown };
@@ -43,7 +63,7 @@ export async function POST(request: Request) {
   }
 
   const email = typeof body.email === "string" ? body.email.trim() : "";
-  if (!EMAIL_PATTERN.test(email) || email.length > 254) {
+  if (!isPlausibleEmail(email)) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });
   }
 
