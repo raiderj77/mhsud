@@ -158,7 +158,7 @@ export function AUDITCClient({ faqData }: Props) {
           ))}
         </div>
         <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2">Last updated: December 3, 2026</p>
-        <ToolReviewerBio />
+        <ToolReviewerBio lastReviewed="December 5, 2026" />
       </header>
 
       {!accepted && (
@@ -447,7 +447,7 @@ export function AUDITCClient({ faqData }: Props) {
               The AUDIT-C is derived from the AUDIT developed by the World Health Organization. It is not public domain. MindCheck Tools treats it under the same noncommercial boundary as the AUDIT and keeps this screening free and separate from any paid product.
             </p>
             <p className="text-xs text-neutral-500 dark:text-neutral-400">This tool is for educational purposes only. Not medical advice, a diagnosis, or a treatment recommendation.</p>
-            <ToolReviewerBio />
+            <ToolReviewerBio lastReviewed="December 5, 2026" />
           </footer>
         </div>
       )}
