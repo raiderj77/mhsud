@@ -8,6 +8,7 @@ import {
   SITE_URL,
 } from "@/lib/metadata";
 import { ToolReviewerBio } from "@/components/ToolReviewerBio";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 const PAGE_URL = `${SITE_URL}/how-to-talk-to-your-doctor-about-mental-health`;
 
@@ -329,6 +330,9 @@ export default function DoctorGuidePage() {
               ))}
             </div>
           </section>
+
+          {/* Newsletter Signup (educational guide page; never on screener or result pages) */}
+          <NewsletterSignup />
 
           {/* Related Tools */}
           <section>

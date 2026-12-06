@@ -4,6 +4,7 @@ import { createMetadata, breadcrumbJsonLd, faqJsonLd, SITE_URL } from "@/lib/met
 import { ToolGrid } from "@/components/ToolGrid";
 import type { ToolCategory, Tool } from "@/components/ToolGrid";
 import { SITE_AUTHOR } from "@/config/author";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 export const metadata: Metadata = createMetadata({
   path: "/",
@@ -912,6 +913,13 @@ export default function HomePage() {
               .
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Newsletter Signup (non-sensitive page; see NewsletterSignup) */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+        <div className="max-w-2xl mx-auto">
+          <NewsletterSignup />
         </div>
       </section>
 

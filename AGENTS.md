@@ -558,6 +558,21 @@ Never record that a subscriber took a specific screener, received a specific sco
 
 Suppress email capture during active assessment and crisis states.
 
+Newsletter signup (added 2026-12-06, owner-approved): an optional educational
+newsletter signup form (src/components/NewsletterSignup.tsx) appears only on
+non-sensitive pages (home, About, and educational guides). It posts to the
+same-origin /api/newsletter-signup route, which stores an email address only
+in the shared fleet subscriber list (Supabase project yfd-hub, table
+public.fleet_subscribers, site = 'mindcheck', fixed generic source label; no
+page path, screener, score, or health state is recorded). Storage keys live in
+server environment variables (FLEET_CAPTURE_ENDPOINT, FLEET_CAPTURE_KEY) and
+never ship in client code; the table allows anonymous INSERT only. The
+newsletter itself is educational only and is held until a subscriber base
+exists; Beehiiv is the assigned newsletter home (owner decision, 2026-12-05)
+for the eventual migration of this list. Removal path: delete the component
+from its pages, remove the route, and remove the 'mindcheck' value from the
+fleet_subscribers site allowlist.
+
 ## Automation and cost discipline
 
 Automate low-risk repetitive work:
