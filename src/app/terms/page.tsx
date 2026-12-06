@@ -108,7 +108,7 @@ export default function TermsPage() {
           <section>
             <h2>Privacy and data practices</h2>
             <p>
-              Our <Link href="/privacy">Privacy Policy</Link>, <Link href="/consumer-health-data-privacy">Consumer Health Data Privacy Notice</Link>, and <Link href="/cookies">Cookie Policy</Link> describe how we handle data. In summary: questionnaire answers and scores are processed locally and are not intentionally sent to MindCheck Tools. Ordinary page requests can create hosting records. Prints, downloads, copies, device or browser sync, backups, and shared browser or device access are outside this boundary. Journaling, planning, recovery check-in, and sobriety tools may save entries in this browser when the page displays a local-storage notice. The site does not offer a newsletter signup. MindCheck Tools does not use Google Analytics or display advertising. When enabled for the production project, cookie-free Vercel Web Analytics is restricted to a positive allowlist of topic-neutral and professional pages, strips query strings and fragments, sends no custom events, and honors Global Privacy Control.
+              Our <Link href="/privacy">Privacy Policy</Link>, <Link href="/consumer-health-data-privacy">Consumer Health Data Privacy Notice</Link>, and <Link href="/cookies">Cookie Policy</Link> describe how we handle data. In summary: questionnaire answers and scores are processed locally and are not intentionally sent to MindCheck Tools. Ordinary page requests can create hosting records. Prints, downloads, copies, device or browser sync, backups, and shared browser or device access are outside this boundary. Journaling, planning, recovery check-in, and sobriety tools may save entries in this browser when the page displays a local-storage notice. A few non-sensitive pages offer an optional educational newsletter signup that collects an email address only, never combined with screening data. MindCheck Tools does not use Google Analytics or display advertising. When enabled for the production project, cookie-free Vercel Web Analytics is restricted to a positive allowlist of topic-neutral and professional pages, strips query strings and fragments, sends no custom events, and honors Global Privacy Control.
             </p>
           </section>
 
@@ -118,7 +118,7 @@ export default function TermsPage() {
               If you are located in the EEA or UK, you have rights under the General Data Protection Regulation (GDPR) including:
             </p>
             <p>
-              <strong>Right to access:</strong> You can request information about what personal data we process. Screening answers and scores are processed locally and are not intentionally sent to MindCheck Tools. The site does not offer a newsletter signup or require an account.
+              <strong>Right to access:</strong> You can request information about what personal data we process. Screening answers and scores are processed locally and are not intentionally sent to MindCheck Tools. The site does not require an account; the optional newsletter signup collects an email address only.
             </p>
             <p>
               <strong>Right to erasure:</strong> You can ask us to delete eligible personal information we hold by contacting privacy@mindchecktools.com. You can clear browser-local tool data through the tool&apos;s reset control or your browser settings. Legal, security, and technical exceptions may apply.

@@ -30,7 +30,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="text-neutral-500 dark:text-neutral-400 leading-relaxed">
-            Effective Date: January 1, 2026 | Last updated: December 2, 2026 (scoped analytics disclosure)
+            Effective Date: January 1, 2026 | Last updated: December 6, 2026 (optional educational newsletter signup added)
           </p>
         </header>
 
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
               The short version
             </h2>
             <p className="text-lg leading-relaxed">
-              <strong>Your screening answers and scores are processed locally and are not intentionally sent to MindCheck Tools.</strong> We do not collect or store them in an application database. Ordinary page requests can create hosting records that include the requested URL and network information. If you choose to print, download, or copy a local reflection, that copy is handled by your browser, device, printer, and any sync or backup services you use. Access through a shared browser or device is outside this boundary. Separate journaling, safety-plan, worry-log, recovery check-in, and sobriety tools save entries in your browser when their page says so. You can use every tool without an account or email. The site does not offer a newsletter signup.
+              <strong>Your screening answers and scores are processed locally and are not intentionally sent to MindCheck Tools.</strong> We do not collect or store them in an application database. Ordinary page requests can create hosting records that include the requested URL and network information. If you choose to print, download, or copy a local reflection, that copy is handled by your browser, device, printer, and any sync or backup services you use. Access through a shared browser or device is outside this boundary. Separate journaling, safety-plan, worry-log, recovery check-in, and sobriety tools save entries in your browser when their page says so. You can use every tool without an account or email. A few non-sensitive pages also offer an optional educational newsletter signup, described in this policy.
             </p>
           </div>
 
@@ -110,7 +110,7 @@ export default function PrivacyPage() {
           <section>
             <h2>Do you collect personal information?</h2>
             <p>
-              We do not require an account, registration, or email address to use our tools. The current site has no newsletter signup or email-marketing submission endpoint.
+              We do not require an account, registration, or email address to use our tools. If you choose to join the educational newsletter on a page that offers the signup form, we collect the email address you submit and store it on our subscriber list. That is the only personal information the signup collects: it is never connected to a screening you take, your answers, or your scores, and we do not record which page you signed up from. Subscribing is always optional and is never required to use any tool.
             </p>
             <p>
               If you contact us voluntarily, we receive the information you choose to include in your message. Please do not send screening answers or other sensitive health information by email.
@@ -169,7 +169,7 @@ export default function PrivacyPage() {
           <section>
             <h2>Children&apos;s privacy</h2>
             <p>
-              MindCheck Tools is a general-audience educational site. Any youth-oriented tool identifies its intended age range and should be used with a parent, guardian, or qualified professional when appropriate. The application processes screening answers locally and does not automatically send them to a MindCheck Tools server or application database; a screenshot, printout, download, or other copy a user creates is controlled by that user&apos;s browser, device, and chosen services. The site does not offer a newsletter signup. Children under 13 should not send a contact message. If you are a parent or guardian and believe a child provided personal information, contact privacy@mindchecktools.com so we can investigate and address it.
+              MindCheck Tools is a general-audience educational site. Any youth-oriented tool identifies its intended age range and should be used with a parent, guardian, or qualified professional when appropriate. The application processes screening answers locally and does not automatically send them to a MindCheck Tools server or application database; a screenshot, printout, download, or other copy a user creates is controlled by that user&apos;s browser, device, and chosen services. Children under 13 should not send a contact message or submit a newsletter signup. If you are a parent or guardian and believe a child provided personal information, contact privacy@mindchecktools.com so we can investigate and address it.
             </p>
           </section>
 
@@ -191,7 +191,7 @@ export default function PrivacyPage() {
               Under the General Data Protection Regulation, you have the right to access, rectify, erase, restrict processing, data portability, and object to processing of your personal data. MindCheck Tools does not use Google Analytics. If cookie-free Vercel Web Analytics is enabled, it is limited to allowlisted non-sensitive pages and is suppressed when Global Privacy Control is active.
             </p>
             <p>
-              <strong>GDPR Article 9, Special category data:</strong> Health data is classified as special category data under Article 9 of the GDPR. Screening results are processed in your browser, and the application does not automatically send them to a MindCheck Tools server or application database. A screenshot, printout, download, or other copy you create is controlled by your browser, device, and chosen services. The site does not offer a newsletter signup.
+              <strong>GDPR Article 9, Special category data:</strong> Health data is classified as special category data under Article 9 of the GDPR. Screening results are processed in your browser, and the application does not automatically send them to a MindCheck Tools server or application database. A screenshot, printout, download, or other copy you create is controlled by your browser, device, and chosen services. The optional newsletter signup collects an email address only and is never combined with screening data.
             </p>
 
             <h3>Washington My Health My Data Act (MHMDA)</h3>

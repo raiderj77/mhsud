@@ -7,6 +7,7 @@ import {
   SITE_URL,
 } from "@/lib/metadata";
 import { AUTHOR_SCHEMA, SITE_AUTHOR } from "@/config/author";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 const PAGE_URL = `${SITE_URL}/about`;
 const LAST_REVIEWED = "2026-08-02";
@@ -163,6 +164,10 @@ export default function AboutPage() {
                 .
               </li>
             </ul>
+          </section>
+
+          <section>
+            <NewsletterSignup />
           </section>
 
           <section>
