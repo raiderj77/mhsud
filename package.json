@@ -59,6 +59,7 @@
     "minimatch": "^11.0.1",
     "flat-cache": {
       "rimraf": "^6.1.4"
-    }
+    },
+    "css-what": "8.1.0"
   }
 }
