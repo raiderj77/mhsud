@@ -49,3 +49,10 @@ test("noncommercial instruments never link from results to the MindCheck directo
     assert.doesNotMatch(client, /ScreeningDirectoryLinks|["'`]\/(?:therapists|facilities)/, path);
   }
 });
+
+test("therapist pricing discloses that detail filters show claimed listings only", () => {
+  const pricing = read("src/app/therapists/pricing/page.tsx");
+  assert.match(pricing, /claiming or paying never changes it/);
+  assert.match(pricing, /those filters show claimed listings only/);
+  assert.doesNotMatch(pricing, /never changes how a listing is ordered or shown/);
+});
