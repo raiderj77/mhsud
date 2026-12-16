@@ -11,7 +11,7 @@ Site: MindCheckTools
 Live URL: https://mindchecktools.com
 Repo: raiderj77/mhsud
 Top competitor to beat: SAMHSA FindTreatment.gov and Psychology Today directory (directory competitors — beat them on listing accuracy and seeker speed to a phone number)
-Primary money action: Seeker finds treatment fast (primary visitor action). Operator action: claim / fix a facility listing. The $495 review is GATED — attorney review pending, checkout is CLOSED. Do not enable any payment or Stripe link.
+Primary money action: Seeker finds treatment fast (primary visitor action). Operator action: claim / fix a facility listing. The one-time review offers ($495, later $249) are RETIRED by owner decision; do not revive them. Paid directory listing checkout is CLOSED pending attorney review. Do not enable any payment or Stripe link.
 Primary keyword / money page: substance use treatment facilities — /facilities and city pages (sitemap is exactly 12,709 URLs as of 2026-11-14; any change to that count must be intentional and explained)
 
 You are upgrading this site to get more traffic and more revenue, in that order — but only inside the site-specific rules below, which put safety, accuracy, rights, privacy, accessibility, and security ahead of traffic and revenue.
@@ -155,7 +155,7 @@ PHASE 5 — UX
 PHASE 6 — CRO / CONVERSION (cash register)
 - Primary CTA above the fold on homepage and money pages, repeated after value sections. Never on result pages ahead of the result, never in H4 crisis states, never using the forbidden manipulative patterns.
 - Trust without fabrication: real disclosures, real contact/domain email, no fake testimonials, counts, or badges.
-- Checkout / lead path clicked end to end in production (test mode only for payments). A broken checkout outranks every other fix. The $495 review checkout stays CLOSED — attorney review pending; do not enable any payment or Stripe link.
+- Checkout / lead path clicked end to end in production (test mode only for payments). A broken checkout outranks every other fix. The one-time review offers are RETIRED. Paid directory listing checkout stays CLOSED pending attorney review; do not enable any payment or Stripe link.
 - Email capture: never combine newsletter identity with health state; never record that a subscriber took a specific screener, received a specific score, viewed a sensitive condition page, or used crisis help; suppress email capture during active assessment and crisis states; never lead result pages with newsletter capture. Within those limits: one clear offer, one list, form proven sending.
 
 PHASE 7 — PERFORMANCE / CORE WEB VITALS

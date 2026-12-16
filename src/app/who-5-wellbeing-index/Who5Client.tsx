@@ -1,6 +1,6 @@
 "use client";
 
-import { ScreeningDirectoryLinks } from "@/components/ScreeningDirectoryLinks";
+import { PublicTreatmentLocator } from "@/components/PublicTreatmentLocator";
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { DisclaimerGate } from "@/components/DisclaimerGate";
@@ -319,7 +319,7 @@ export function Who5Client({ faqData }: Props) {
           </div>
         </section>
 
-        <ScreeningDirectoryLinks />
+        <PublicTreatmentLocator />
 
         {/* Related Tools */}
         <div className="mb-8">
