@@ -36,7 +36,7 @@ export default function TherapistPricingPage() {
       </ul>
       <p className="mt-6 font-medium">{"Founding rate: subscribe at today's price and keep it for as long as your subscription stays active."}</p>
       <p className="mt-3 text-neutral-700 dark:text-neutral-300">
-        Claiming or paying never changes how a listing is ordered or shown to the public. Directory order is the registry order for every listing, claimed or not.
+        Directory order is the registry order for every listing, and claiming or paying never changes it. The insurance, language, fee, approach, telehealth, and availability filters use details that only claimed providers supply, so those filters show claimed listings only.
       </p>
     </div>
   );

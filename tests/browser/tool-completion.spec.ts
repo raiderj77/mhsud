@@ -59,11 +59,35 @@ test('AUDIT: all ten questions reach results and reset', async ({ page }) => {
   await page.goto('/audit-alcohol-test');
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Begin Self-Check', exact: true }).click();
+  // AUDIT is noncommercial-only, so its results use the federal locator and
+  // never the MindCheck directories, which are planned to carry paid listings.
   const directories = page.getByRole('navigation', { name: 'Provider directories' });
-  await expect(directories).toHaveCount(0);
+  const locator = page.getByRole('navigation', { name: 'Public treatment locator' });
+  await expect(locator).toHaveCount(0);
   const groups = page.getByRole('radiogroup');
   await expect(groups).toHaveCount(10);
   for (let index = 0; index < 10; index++) await groups.nth(index).getByRole('radio').first().click();
+  await page.getByRole('button', { name: 'View My Results', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Start Over', exact: true })).toBeVisible();
+  const search = locator.getByRole('link', { name: /^Search FindTreatment\.gov/ });
+  await expect(search).toBeVisible();
+  await expect(search).toHaveAttribute('href', 'https://findtreatment.gov');
+  await expect(search).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(directories).toHaveCount(0);
+  await expect(page.locator('main').locator('a[href^="/therapists"], a[href^="/facilities"]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Start Over', exact: true }).click();
+  await expect(locator).toHaveCount(0);
+});
+
+test('GAD-7: results show the two neutral directory links and reset clears them', async ({ page }) => {
+  await page.goto('/gad-7-anxiety-test');
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Begin Self-Check', exact: true }).click();
+  const directories = page.getByRole('navigation', { name: 'Provider directories' });
+  await expect(directories).toHaveCount(0);
+  const groups = page.getByRole('radiogroup');
+  await expect(groups).toHaveCount(7);
+  for (let index = 0; index < 7; index++) await groups.nth(index).getByRole('radio').first().click();
   await page.getByRole('button', { name: 'View My Results', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Start Over', exact: true })).toBeVisible();
   const therapists = directories.getByRole('link', { name: 'Browse Los Angeles therapists' });

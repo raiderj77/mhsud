@@ -34,3 +34,25 @@ test("every result directory href is static and carries no answers, score, resul
   }
   assert.doesNotMatch(links, /<Link\b|onClick=|href=\{/);
 });
+
+test("noncommercial instruments never link from results to the MindCheck directories", () => {
+  const locator = read("src/components/PublicTreatmentLocator.tsx");
+  assert.deepEqual([...locator.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), ["https://findtreatment.gov"]);
+  assert.match(locator, /rel="noopener noreferrer"/);
+  for (const path of [
+    "src/app/audit-alcohol-test/AUDITClient.tsx",
+    "src/app/audit-c-alcohol-screen/AUDITCClient.tsx",
+    "src/app/who-5-wellbeing-index/Who5Client.tsx",
+  ]) {
+    const client = read(path);
+    assert.match(client, /<PublicTreatmentLocator \/>/, path);
+    assert.doesNotMatch(client, /ScreeningDirectoryLinks|["'`]\/(?:therapists|facilities)/, path);
+  }
+});
+
+test("therapist pricing discloses that detail filters show claimed listings only", () => {
+  const pricing = read("src/app/therapists/pricing/page.tsx");
+  assert.match(pricing, /claiming or paying never changes it/);
+  assert.match(pricing, /those filters show claimed listings only/);
+  assert.doesNotMatch(pricing, /never changes how a listing is ordered or shown/);
+});
