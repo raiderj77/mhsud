@@ -110,9 +110,9 @@ export function ToolGrid({
   return (
     <>
       {/* ============ SELF-CHECK TOOLS SECTION ============ */}
-      <section id="tools" className="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+      <section id="tools" aria-labelledby="tool-library-title" className="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
         <div className="mb-8">
-          <h2 className="font-serif text-heading font-bold text-neutral-900 dark:text-neutral-50 mb-2">
+          <h2 id="tool-library-title" className="text-2xl sm:text-3xl tracking-tight font-bold text-neutral-900 dark:text-neutral-50 mb-2">
             Free Mental Health Tools and Information
           </h2>
           <p className="text-neutral-500 dark:text-neutral-400">
@@ -125,9 +125,9 @@ export function ToolGrid({
           <label htmlFor="tool-search" className="sr-only">
             Search tools
           </label>
-          <div className="relative">
+          <div className="relative flex items-center rounded-xl border border-neutral-300 bg-white px-3 focus-within:ring-2 focus-within:ring-sage-700 dark:border-neutral-700 dark:bg-night-800 dark:focus-within:ring-sage-300">
             <svg
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400 dark:text-neutral-500 pointer-events-none"
+              className="h-5 w-5 shrink-0 text-neutral-600 pointer-events-none"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -141,10 +141,10 @@ export function ToolGrid({
               type="search"
               role="searchbox"
               aria-label="Search tools by name, description, or category"
-              placeholder="Search tools, depression, anxiety, alcohol, burnout..."
+              placeholder="Search tools by topic or name"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-11 pr-12 py-3 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-night-800 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 text-base focus:outline-none focus:ring-2 focus:ring-sage-700 dark:focus:ring-sage-300 focus:border-sage-700 transition-colors"
+              className="min-h-[48px] w-full min-w-0 border-0 bg-transparent pl-3 pr-10 text-base text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-500 focus:outline-none focus:ring-0"
             />
             {search && (
               <button
