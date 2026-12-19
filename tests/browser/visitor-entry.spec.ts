@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('visitor can reach the tool chooser by keyboard on a narrow screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const findTool = page.getByRole('link', { name: 'Find a tool', exact: true });
+  const findTool = page.getByRole('link', { name: 'Find a self-check', exact: true });
   await expect(findTool).toBeVisible();
   await findTool.focus();
   await findTool.press('Enter');

@@ -639,65 +639,51 @@ export default function HomePage() {
         }}
       />
 
-      {/* Hero */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-10">
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 bg-sage-50 dark:bg-sage-950/30 text-sage-700 dark:text-sage-400 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide uppercase mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-sage-500" />
-            Free &amp; Private
+      {/* Homepage entry points */}
+      <section className="mx-auto max-w-6xl px-4 pb-10 pt-5 sm:px-6 sm:pt-8" aria-label="Start with MindCheck Tools">
+        <div className="grid gap-5 rounded-[1.75rem] bg-[#123b36] p-5 text-white sm:p-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-10 lg:p-12">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-[#beead9]">Free · No account needed</p>
+            <h1 className="mb-3 max-w-xl text-3xl sm:text-4xl md:text-5xl leading-tight font-bold tracking-tight">
+              MindCheck Tools: private mental health self-checks
+            </h1>
+            <p className="mb-4 max-w-xl text-base leading-relaxed text-[#e2f7ee] sm:text-lg">
+              Explore mental health and substance use screeners, educational self-checks, and recovery tools. Screening is not a diagnosis.
+            </p>
+            <Link href="/screening-tools#choose-a-tool" className="inline-flex min-h-[48px] items-center rounded-xl bg-white px-5 py-2.5 font-bold text-[#153e37] hover:bg-[#e5f4ee] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              Find a self-check
+            </Link>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#d7eee5]">
+              Screening answers and scores are processed in your browser and are not intentionally sent to MindCheck Tools. Each tool explains any optional saving on your device.
+            </p>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight font-bold text-neutral-900 dark:text-neutral-50 mb-3">
-            MindCheck Tools: private mental health{" "}
-            <span className="text-sage-600 dark:text-sage-400">self-checks</span>
-          </h1>
-          <p className="text-base text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
-            Find a free mental health self-check, learn about alcohol and substance use, or try a practical recovery tool. No account is needed. Screening is not a diagnosis.
-          </p>
-          <p className="text-lg text-neutral-800 dark:text-neutral-200 mb-4">Find a treatment program near you.</p>
-          <div className="flex flex-wrap gap-3 mb-5">
-            <Link href="/facilities" className="btn-primary text-base">Find treatment</Link>
-            <Link href="/screening-tools#choose-a-tool" className="btn-primary text-base">
-              Find a tool
-            </Link>
-            <Link href="/screening-tools#recovery-tools" className="btn-secondary text-base">
-              Recovery tools
-            </Link>
+          <div id="visitor-needs" className="rounded-2xl border border-[#b1d9ca] bg-[#f1f9f5] p-4 text-[#163b33] sm:p-6">
+            <h2 className="text-xl font-bold sm:text-2xl">Find help</h2>
+            <p className="mt-1 text-sm leading-relaxed text-[#34544d]">Browse directories independently of any screening result.</p>
+            <div className="mt-3 grid gap-2">
+              <Link href="/therapists" className="flex min-h-[48px] items-center justify-between gap-3 rounded-xl border border-[#c3dbd1] bg-white px-3 py-2.5 text-sm font-bold hover:border-[#34685a] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#286657]">
+                Find a California therapist <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <Link href="/facilities" className="flex min-h-[48px] items-center justify-between gap-3 rounded-xl border border-[#c3dbd1] bg-white px-3 py-2.5 text-sm font-bold hover:border-[#34685a] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#286657]">
+                Find U.S. substance use treatment <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
           </div>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-5">
-            Maintained by MindCheck Tools. Screening content is reviewed within the stated credential scope by{" "}
-            <Link
-              href="/about/jason-ramirez"
-              className="underline hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
-            >
-              {SITE_AUTHOR.name}, {SITE_AUTHOR.credential}
-            </Link>
-            .
-          </p>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed max-w-xl">
-            Screening answers and scores are processed locally and are not intentionally sent to MindCheck Tools. Each tool explains its sources, limits, and any optional saving on your device.
-          </p>
         </div>
+        <p className="mx-auto mt-4 max-w-5xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+          Screening content is reviewed within the stated credential scope by{" "}
+          <Link href="/about/jason-ramirez" className="font-semibold underline underline-offset-2">
+            {SITE_AUTHOR.name}, {SITE_AUTHOR.credential}
+          </Link>
+          .
+        </p>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12" aria-labelledby="visitor-needs">
-        <h2 id="visitor-needs" className="font-serif text-2xl sm:text-3xl font-bold text-neutral-900 mb-4">
-          What do you need today?
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Link href="/screening-tools" className="card block p-5 hover:border-sage-600 hover:shadow-md">
-            <h3 className="font-serif text-xl font-bold text-sage-800 underline underline-offset-4">Take a Screening</h3>
-            <p className="mt-2 text-sm text-neutral-700">Browse published screeners and educational self-checks.</p>
-          </Link>
-          <Link href="/therapists" className="card block p-5 hover:border-sage-600 hover:shadow-md">
-            <h3 className="font-serif text-xl font-bold text-sage-800 underline underline-offset-4">Find a Therapist</h3>
-            <p className="mt-2 text-sm text-neutral-700">Browse California therapist listings by city or specialty.</p>
-          </Link>
-          <Link href="/facilities" className="card block p-5 hover:border-sage-600 hover:shadow-md">
-            <h3 className="font-serif text-xl font-bold text-sage-800 underline underline-offset-4">Find Treatment</h3>
-            <p className="mt-2 text-sm text-neutral-700">Browse substance use treatment programs by state.</p>
-          </Link>
-        </div>
-      </section>
+      <ToolGrid
+        tools={TOOLS}
+        toolCategories={TOOL_CATEGORIES}
+        targetedScreenings={[]}
+      />
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-16" aria-labelledby="choose-a-path">
         <h2 id="choose-a-path" className="font-serif text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-neutral-50 mb-3">
@@ -782,12 +768,6 @@ export default function HomePage() {
       </section>
 
 
-      {/* Tools Grid + Targeted Screenings (client component for search/filter) */}
-      <ToolGrid
-        tools={TOOLS}
-        toolCategories={TOOL_CATEGORIES}
-        targetedScreenings={[]}
-      />
 
       {/* GEO Content Sections */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-16">
