@@ -9,7 +9,7 @@ test("homepage search finds information pages without treating them as screeners
       : route.abort(),
   );
   await page.goto("/", { waitUntil: "networkidle" });
-  const search = page.getByRole("searchbox", { name: /search tools/ });
+  const search = page.getByRole("searchbox", { name: /search tools/i });
   const interactive = page.locator("#tools");
   const info = page.getByRole("region", { name: "Matching information pages" });
   for (const [query, href] of [
