@@ -41,12 +41,12 @@ for (const width of [390, 1280]) {
       await page.keyboard.press('Escape');
       await expect(mobile).toBeFocused();
     }
-    const cards = page.getByRole('region', { name: 'What do you need today?' });
-    await expect(cards.getByRole('link')).toHaveCount(3);
-    await expect(cards.getByRole('link', { name: /Take a Screening/ })).toHaveAttribute('href', '/screening-tools');
-    await expect(cards.getByRole('link', { name: /Find a Therapist/ })).toHaveAttribute('href', '/therapists');
-    await expect(cards.getByRole('link', { name: /Find Treatment/ })).toHaveAttribute('href', '/facilities');
-    expect((await new AxeBuilder({ page }).include('#visitor-needs, #visitor-needs + div').analyze()).violations).toEqual([]);
+    const entry = page.getByRole('region', { name: 'Start with MindCheck Tools' });
+    await expect(entry.getByRole('link')).toHaveCount(4);
+    await expect(entry.getByRole('link', { name: 'Find a self-check', exact: true })).toHaveAttribute('href', '/screening-tools#choose-a-tool');
+    await expect(entry.getByRole('link', { name: 'Find a California therapist', exact: true })).toHaveAttribute('href', '/therapists');
+    await expect(entry.getByRole('link', { name: 'Find U.S. substance use treatment', exact: true })).toHaveAttribute('href', '/facilities');
+    expect((await new AxeBuilder({ page }).include('section[aria-label="Start with MindCheck Tools"]').analyze()).violations).toEqual([]);
   });
 }
 

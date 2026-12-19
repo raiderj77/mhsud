@@ -62,7 +62,7 @@ type FilterCategory = (typeof FILTER_CATEGORIES)[number];
 /* ------------------------------------------------------------------ */
 
 function matchesSearch(query: string, ...fields: string[]): boolean {
-  const q = query.toLowerCase();
+  const q = query.trim().toLowerCase();
   return fields.some((f) => f.toLowerCase().includes(q));
 }
 
@@ -105,7 +105,14 @@ export function ToolGrid({
     });
   }, [targetedScreenings, search, activeFilter]);
 
-  const totalResults = filteredTools.length + filteredTargeted.length;
+  // Information pages can match discovery search, but never appear as screeners.
+  const filteredInformation = informationTools.filter((tool) =>
+    activeFilter !== TARGETED_FILTER &&
+    (activeFilter === ALL_FILTER || tool.category === activeFilter) &&
+    matchesSearch(search, tool.title, tool.description, tool.category)
+  );
+  const interactiveResults = filteredTools.length + filteredTargeted.length;
+  const totalResults = interactiveResults + filteredInformation.length;
 
   return (
     <>
@@ -163,7 +170,7 @@ export function ToolGrid({
 
         {/* Filter tabs */}
         <p className="sr-only" role="status" aria-live="polite">
-          {totalResults} {totalResults === 1 ? "tool" : "tools"} shown
+          {totalResults} {totalResults === 1 ? "result" : "results"} shown
         </p>
 
         <div className="mb-8" role="group" aria-label="Filter tools by category">
@@ -193,7 +200,7 @@ export function ToolGrid({
         {isFiltering && totalResults === 0 && (
           <div className="text-center py-12" role="status" aria-live="polite">
             <p className="text-neutral-500 dark:text-neutral-400 text-lg">
-              No tools found for &ldquo;{search.trim() || activeFilter}&rdquo;
+              No matching tools or information pages for &ldquo;{search.trim() || activeFilter}&rdquo;
             </p>
             <button
               type="button"
@@ -230,7 +237,7 @@ export function ToolGrid({
           </div>
         ) : (
           /* Filtered view: unified grid */
-          totalResults > 0 && (
+          interactiveResults > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {filteredTools.map((tool) => (
                 <ToolCard key={tool.href} tool={tool} />
@@ -242,13 +249,17 @@ export function ToolGrid({
           )
         )}
       </section>
-      <section aria-labelledby="restricted-instruments" className="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
-        <h2 id="restricted-instruments" className="font-serif text-heading font-bold mb-4">About restricted instruments</h2>
-        <p className="mb-4">Information only: these pages have no questionnaire or score.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {informationTools.map((tool) => <ToolCard key={tool.href} tool={tool} headingLevel="h3" />)}
-        </div>
-      </section>
+      {filteredInformation.length > 0 && (
+        <section aria-labelledby="restricted-instruments" className="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+          <h2 id="restricted-instruments" className="font-serif text-heading font-bold mb-4">
+            {isFiltering ? "Matching information pages" : "About restricted instruments"}
+          </h2>
+          <p className="mb-4">Information only: these pages have no questionnaire or score.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {filteredInformation.map((tool) => <ToolCard key={tool.href} tool={tool} headingLevel="h3" />)}
+          </div>
+        </section>
+      )}
 
       {/* ============ TARGETED SCREENINGS SECTION ============ */}
       {/* Show as separate section only in default (unfiltered) view */}
@@ -328,7 +339,7 @@ function ToolCard({
             : `${tool.questions} ${tool.questions === 1 ? "question" : "questions"}`}
         </span>
         <span>{tool.time}</span>
-        <span>&#128274; Private</span>
+        {tool.badge !== "Information" && <span>&#128274; Private</span>}
       </div>
     </>
   );

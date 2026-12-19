@@ -26,9 +26,14 @@ test("search's restricted set (registry Information Only) matches the screening-
   assert.deepEqual(registryInformationRoutes, screeningToolsRestricted);
 });
 
-test("homepage tool search excludes restricted instruments and links to their information section", () => {
+test("homepage search keeps restricted-instrument matches separate from interactive results", () => {
   assert.match(toolGrid, /tool\.badge !== "Information"/);
   assert.match(toolGrid, /About restricted instruments/);
+  assert.match(toolGrid, /const q = query\.trim\(\)\.toLowerCase\(\)/);
+  assert.match(toolGrid, /filteredInformation = informationTools\.filter/);
+  assert.match(toolGrid, /totalResults = interactiveResults \+ filteredInformation\.length/);
+  assert.match(toolGrid, /Matching information pages/);
+  assert.match(toolGrid, /these pages have no questionnaire or score/);
 });
 
 test("restricted instruments stay browsable by condition and on the screening-tools page", () => {
