@@ -5,12 +5,12 @@ export function CrisisBanner() {
   return (
     <aside
       aria-label="Clinical disclaimer and crisis support"
-      className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-sm leading-snug text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
+      className="border-b border-amber-200 bg-amber-50 px-4 py-1 text-sm leading-snug text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-0">
           <p className="flex-1 basis-[230px]">
-            Educational screening, not a diagnosis or treatment. <strong>Immediate danger?</strong> Call your local emergency services.
+            Screening is not a diagnosis or treatment. <strong>Immediate danger?</strong> Call local emergency services.
           </p>
           <div className="flex flex-wrap items-center gap-x-3">
             <span className="font-medium">U.S. crisis resources:</span>
@@ -41,7 +41,7 @@ export function CrisisBanner() {
         </div>
         <details className="border-t border-amber-200/80 dark:border-amber-800">
           <summary className="min-h-[44px] cursor-pointer rounded py-3 font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2">
-            More crisis resources and screening limits
+            More crisis resources
           </summary>
           <div className="space-y-1 pb-2">
             <p>This is not crisis counseling.</p>
