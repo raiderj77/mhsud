@@ -654,7 +654,7 @@ export default function HomePage() {
               Find a self-check
             </Link>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#d7eee5]">
-              Answers and scores are processed in your browser and are not intentionally sent to MindCheck Tools. Each tool explains any optional saving on your device.
+              Screening answers and scores are processed in your browser and are not intentionally sent to MindCheck Tools. Each tool explains any optional saving on your device.
             </p>
           </div>
           <div id="visitor-needs" className="rounded-2xl border border-[#b1d9ca] bg-[#f1f9f5] p-4 text-[#163b33] sm:p-6">

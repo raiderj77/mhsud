@@ -10,7 +10,7 @@ export function CrisisBanner() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-0">
           <p className="flex-1 basis-[230px]">
-            <strong>Immediate danger?</strong> Call your local emergency services.
+            Educational screening, not a diagnosis or treatment. <strong>Immediate danger?</strong> Call your local emergency services.
           </p>
           <div className="flex flex-wrap items-center gap-x-3">
             <span className="font-medium">U.S. crisis resources:</span>
@@ -29,13 +29,22 @@ export function CrisisBanner() {
             text 988
           </a>
           </div>
+          <span className="inline-flex flex-wrap items-center gap-x-1"><span>Outside the U.S.:</span> <a
+            href="https://findahelpline.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={crisisLinkClass}
+            aria-label="find local crisis support by country and language through Find A Helpline"
+          >
+            find local crisis support
+          </a></span>
         </div>
         <details className="border-t border-amber-200/80 dark:border-amber-800">
           <summary className="min-h-[44px] cursor-pointer rounded py-3 font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2">
             More crisis resources and screening limits
           </summary>
           <div className="space-y-1 pb-2">
-            <p>These are educational screening tools only, not a diagnosis or treatment. This is not crisis counseling.</p>
+            <p>This is not crisis counseling.</p>
             <p>U.S. Crisis Text Line: <a
             href="sms:741741"
             className={crisisLinkClass}
@@ -60,15 +69,6 @@ export function CrisisBanner() {
           >
             Official 988 help options
           </a>
-              <span>Outside the U.S., <a
-            href="https://findahelpline.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={crisisLinkClass}
-            aria-label="find local crisis support by country and language through Find A Helpline"
-          >
-            find local crisis support
-          </a>.</span>
             </div>
           </div>
         </details>
