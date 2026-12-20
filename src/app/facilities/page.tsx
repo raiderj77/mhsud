@@ -39,35 +39,40 @@ export default async function FacilitiesHubPage() {
       </p>
 
       <h2 className="mt-8 text-2xl font-semibold text-slate-900 dark:text-neutral-50 dark:print:!text-slate-900">For people looking for treatment</h2>
-      <p className="mt-3 text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">
-        Browse the directory below to find a program&rsquo;s own phone number and website, then
-        contact the program directly. This site does not take messages, bookings, or personal
-        information from people seeking treatment, and it does not recommend one program over
-        another. If you need help right now, call or text <strong>988</strong> (Suicide &amp;
-        Crisis Lifeline) or the SAMHSA National Helpline at <strong>1-800-662-4357</strong>.
-      </p>
+      <section className="mt-3 space-y-3 rounded-2xl border border-[#d8cee9] bg-white p-4 dark:border-[#514762] dark:bg-[#252037] sm:p-5 print:!bg-white">
+        <p className="text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">
+          Browse the directory below to find a program&rsquo;s own phone number and website, then
+          contact the program directly. This site does not take messages, bookings, or personal
+          information from people seeking treatment, and it does not recommend one program over
+          another. If you need help right now, call or text <strong>988</strong> (Suicide &amp;
+          Crisis Lifeline) or the SAMHSA National Helpline at <strong>1-800-662-4357</strong>.
+        </p>
 
-      <p className="mt-3 text-slate-800">
-        Looking for an individual provider?{" "}
-        <Link className="inline-flex min-h-[44px] items-center underline" href="/therapists">Browse California therapists</Link>.
-      </p>
+        <p className="text-slate-800 dark:text-neutral-100">
+          Looking for an individual provider?{" "}
+          <Link className="inline-flex min-h-[44px] items-center underline" href="/therapists">Browse California therapists</Link>.
+        </p>
+      </section>
 
       <h2 className="mt-8 text-2xl font-semibold text-slate-900 dark:text-neutral-50 dark:print:!text-slate-900">Sober living homes</h2>
-      <p className="mt-3 text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">
-        There is no national registry of sober living homes, so this directory does not pretend
-        to list them all. Certified homes (through a NARR state affiliate) and operator-claimed
-        homes are handled on the{" "}
-        <Link className="underline" href="/sober-living">
-          sober living page
-        </Link>
-        .
-      </p>
+      <section className="mt-3 rounded-2xl border border-[#d8cee9] bg-white p-4 dark:border-[#514762] dark:bg-[#252037] sm:p-5 print:!bg-white">
+        <p className="text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">
+          There is no national registry of sober living homes, so this directory does not pretend
+          to list them all. Certified homes (through a NARR state affiliate) and operator-claimed
+          homes are handled on the{" "}
+          <Link className="underline" href="/sober-living">
+            sober living page
+          </Link>
+          .
+        </p>
+      </section>
 
       <h2 className="mt-8 text-2xl font-semibold text-slate-900 dark:text-neutral-50 dark:print:!text-slate-900">Browse programs by state</h2>
       <DirectoryBrowse label="Filter states" items={index.states.map((s) => ({ href: `/facilities/${s.code.toLowerCase()}`, label: `${s.name} — ${s.facilityCount.toLocaleString()} programs` }))} />
 
       <h2 className="mt-8 text-2xl font-semibold text-slate-900 dark:text-neutral-50 dark:print:!text-slate-900">For program operators</h2>
-      <ol className="mt-3 list-decimal space-y-2 pl-6 text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">
+      <section className="mt-3 rounded-2xl border border-[#d8cee9] bg-white p-4 dark:border-[#514762] dark:bg-[#252037] sm:p-5 print:!bg-white">
+      <ol className="list-decimal space-y-2 pl-6 text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">
         <li>
           <strong>Run the free listing check.</strong> Enter your program&rsquo;s name and state
           and see exactly what the federal directory and — in California — the state licensing
@@ -104,6 +109,7 @@ export default async function FacilitiesHubPage() {
         certification for sober living homes — before selling services. We do not evaluate
         quality of care, and we do not steer people toward any program.
       </p>
+      </section>
 
       <DirectoryContext facilities={facilities} />
       <div className="mt-10">

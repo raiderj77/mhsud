@@ -10,31 +10,32 @@ export function ContactCard({ profile }: { profile: PublicProfile }) {
   const modalities = modalityDisplay(profile);
   const feeRows = specialtyFeeDisplay(profile);
   return (
-    <section className="mt-6 space-y-3 rounded-lg border border-neutral-400 p-4">
+    <section className="mt-6 space-y-4 rounded-2xl border border-neutral-400 bg-white p-4 dark:bg-neutral-900 sm:p-6">
       <h2 className="text-xl font-semibold">Contact and availability</h2>
       <ProfileContact slug={profile.slug} phone={profile.phone} email={profile.public_email} website={profile.website} />
       {profile.bio && <p className="whitespace-pre-wrap break-words">{profile.bio}</p>}
+      <div className="grid gap-3 sm:grid-cols-2">
       {([
         ["Specialties", profile.specialties],
         ["Treatment approaches", profile.approaches],
         ["Populations served", profile.populations],
       ] as const).map(([label, items]) => items.length > 0 && (
-        <div key={label}><h3 className="font-medium">{label}</h3><ul className="list-disc pl-5">
+        <div key={label} className="rounded-xl border border-neutral-300 p-3 dark:border-neutral-700"><h3 className="font-medium">{label}</h3><ul className="list-disc pl-5">
           {items.map((item, index) => <li key={index}>{item}</li>)}
         </ul></div>
       ))}
       {profile.insurances.length > 0 && (
-        <div><h3 className="font-medium">Insurance accepted</h3><ul className="list-disc pl-5">
+        <div className="rounded-xl border border-neutral-300 p-3 dark:border-neutral-700"><h3 className="font-medium">Insurance accepted</h3><ul className="list-disc pl-5">
           {profile.insurances.map((item, index) => <li key={index}>{item}</li>)}
         </ul></div>
       )}
       {profile.languages.length > 0 && (
-        <div><h3 className="font-medium">Languages</h3><ul className="list-disc pl-5">
+        <div className="rounded-xl border border-neutral-300 p-3 dark:border-neutral-700"><h3 className="font-medium">Languages</h3><ul className="list-disc pl-5">
           {profile.languages.map((item, index) => <li key={index}>{item}</li>)}
         </ul></div>
       )}
       {modalities.length > 0 && (
-        <div><h3 className="font-medium">Therapy specialties</h3><ul className="list-disc pl-5">
+        <div className="rounded-xl border border-neutral-300 p-3 dark:border-neutral-700"><h3 className="font-medium">Therapy specialties</h3><ul className="list-disc pl-5">
           {modalities.map(modality => (
             <li key={modality.id}>{modality.href
               ? <a className="underline" href={modality.href}>{modality.name}</a>
@@ -43,7 +44,7 @@ export function ContactCard({ profile }: { profile: PublicProfile }) {
         </ul></div>
       )}
       {feeRows.length > 0 ? (
-        <div><h3 className="font-medium">Fees by specialty</h3><ul className="list-disc pl-5">
+        <div className="rounded-xl border border-neutral-300 p-3 dark:border-neutral-700"><h3 className="font-medium">Fees by specialty</h3><ul className="list-disc pl-5">
           {feeRows.map(row => (
             <li key={row.modalityId}>{row.name} {row.amountLabel}{row.note && <> ({row.note})</>}</li>
           ))}
@@ -54,6 +55,7 @@ export function ContactCard({ profile }: { profile: PublicProfile }) {
       {profile.office_area && <p>Service area {profile.office_area}</p>}
       {profile.years_in_practice !== null && <p>Years in practice {profile.years_in_practice}</p>}
       {profile.education && <p>Education {profile.education}</p>}
+      </div>
       {availability.state !== "none" && (
         <p><span className={availability.state === "fresh" && availability.label === "Accepting new patients"
           ? "inline-flex items-center rounded-full bg-navy px-3 py-1 text-sm font-medium text-white"
@@ -88,21 +90,28 @@ export function ProfilePresentation({ provider, profile, share = false }: {
 
   return (
     <>
-      <h1 className="mt-3 break-words text-3xl font-bold">{provider.name}</h1>
-      <p className="mt-2 text-lg text-neutral-800 dark:text-neutral-200">{provider.city}, California</p>
-      {photo && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo} alt="" width={160} height={160} referrerPolicy="no-referrer"
-          className="mt-4 aspect-square rounded-lg object-cover" />
-      )}
+      <header className="mt-3 rounded-2xl border border-neutral-400 bg-white p-5 dark:bg-neutral-900 sm:p-6">
+        <div className="flex flex-wrap items-start gap-5">
+          <div className="min-w-0 flex-1">
+            <h1 className="break-words text-3xl font-bold">{provider.name}</h1>
+            <p className="mt-2 text-lg text-neutral-800 dark:text-neutral-200">{provider.city}, California</p>
+            {display.credential && <p className="mt-1 text-neutral-700 dark:text-neutral-300">{display.credential}</p>}
+          </div>
+          {photo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photo} alt="" width={160} height={160} referrerPolicy="no-referrer"
+              className="aspect-square rounded-lg object-cover" />
+          )}
+        </div>
+      </header>
       {profile && <ContactCard profile={profile} />}
       {share && profile && <ProfileShare slug={provider.slug} url={`${SITE_URL}${therapistPath(provider.slug)}`} />}
-      <section className="mt-6 rounded-lg border border-neutral-400 p-4">
+      <section className="mt-6 rounded-2xl border border-neutral-400 bg-white p-4 dark:bg-neutral-900 sm:p-6">
         <h2 className="text-xl font-semibold">What the registry shows</h2>
-        <dl className="mt-3 space-y-3">
-          <div><dt className="font-medium">Provider specialties</dt><dd>{provider.specialties.join(", ")}</dd></div>
+        <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-neutral-300 p-3 dark:border-neutral-700"><dt className="font-medium">Provider specialties</dt><dd>{provider.specialties.join(", ")}</dd></div>
           {display.credential && (
-            <div><dt className="font-medium">Credentials on file</dt>
+            <div className="rounded-xl border border-neutral-300 p-3 dark:border-neutral-700"><dt className="font-medium">Credentials on file</dt>
               <dd>{display.credential}
                 {display.credentialSource === "clinician" && (
                   <>
@@ -116,7 +125,7 @@ export function ProfilePresentation({ provider, profile, share = false }: {
             </div>
           )}
           {profile && display.licenseNumbers && (
-            <div><dt className="font-medium">{display.licenseSource === "clinician" ? "California license numbers" : "California license numbers reported to the registry"}</dt>
+            <div className="rounded-xl border border-neutral-300 p-3 dark:border-neutral-700"><dt className="font-medium">{display.licenseSource === "clinician" ? "California license numbers" : "California license numbers reported to the registry"}</dt>
               <dd>{display.licenseNumbers}
                 {display.licenseSource === "clinician" && (
                   <>
@@ -129,7 +138,7 @@ export function ProfilePresentation({ provider, profile, share = false }: {
               </dd>
             </div>
           )}
-          <div><dt className="font-medium">National Provider Identifier (NPI)</dt><dd>{provider.npi}</dd></div>
+          <div className="rounded-xl border border-neutral-300 p-3 dark:border-neutral-700"><dt className="font-medium">National Provider Identifier (NPI)</dt><dd>{provider.npi}</dd></div>
         </dl>
         <p className="mt-4">
           <span className={profile
@@ -150,7 +159,7 @@ export function ProfilePresentation({ provider, profile, share = false }: {
         )}
       </section>
       {receipt && (
-        <section className="mt-6 rounded-lg border border-neutral-400 p-4">
+        <section className="mt-6 rounded-2xl border border-neutral-400 bg-white p-4 dark:bg-neutral-900 sm:p-6">
           <h2 className="text-xl font-semibold">{receipt.title}</h2>
           <p className="mt-2">{receipt.basisLine}</p>
           <p className="mt-1">{receipt.sourceLine}.{" "}
