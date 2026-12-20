@@ -60,7 +60,7 @@ const WELLNESS_TOOLS = [
 ];
 
 const RECOVERY_TOOLS = [
-  { href: "/screening-tools#alcohol-substance", label: "Recovery" },
+  { href: "/screening-tools#recovery-tools", label: "Recovery" },
   { href: "/sobriety-calculator", label: "Sobriety Calculator" },
   { href: "/money-saved-recovery-calculator", label: "Money Saved" },
   { href: "/health-recovery-timeline", label: "Health Timeline" },
@@ -100,7 +100,7 @@ const FOOTER_LINK_CLASS =
 
 export function Footer() {
   return (
-    <footer className="no-print border-t border-sand-200 dark:border-neutral-800 bg-sand-100 dark:bg-night-950 mt-20">
+    <footer className="no-print border-t border-sand-200 dark:border-neutral-800 bg-[#f2ecf8] dark:bg-[#251e32] mt-16">
       {/* 988 Crisis Lifeline Banner */}
       <div className="bg-crisis-50 dark:bg-crisis-950/40 border-b border-crisis-200 dark:border-crisis-800 py-3 px-4 text-center">
         <p className="text-base text-crisis-700 dark:text-crisis-300">
@@ -118,9 +118,9 @@ export function Footer() {
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10">
         {/* Top section: Brand + columns */}
-        <nav aria-label="Footer navigation" className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-10">
+        <nav aria-label="Footer navigation" className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-8 items-start">
           <h2 className="sr-only">Footer navigation</h2>
 
           {/* Brand column */}
@@ -131,10 +131,10 @@ export function Footer() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
               </div>
-              <span className="font-serif font-bold text-neutral-800 dark:text-neutral-100">MindCheck Tools</span>
+              <span className="text-lg font-bold tracking-tight text-[#262036] dark:text-[#fff9ff]">MindCheck Tools</span>
             </div>
             <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed mb-5">
-              Private mental health self-checks, calculators, and rights-aware instrument information. Interactive answers are processed in your browser and are not sent to us; information-only pages ask no assessment questions.
+              Private mental health self-checks, calculators, and rights-aware instrument information. Interactive answers are processed in your browser and are not intentionally sent to MindCheck Tools; information-only pages ask no assessment questions.
             </p>
 
             {/* Resources links */}
@@ -151,13 +151,13 @@ export function Footer() {
           </div>
 
           {/* Screening Tools column */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">Screening &amp; Instrument Information</h3>
-            <div className="space-y-4">
+          <details className="group min-w-0 rounded-2xl border border-[#d9cee7] bg-white/65 px-3 dark:border-[#655672] dark:bg-[#302541] lg:col-span-3">
+            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-2 rounded-lg py-2 text-sm font-bold text-[#362450] marker:content-none dark:text-[#fff1ff] [&::-webkit-details-marker]:hidden">Screening &amp; Instrument Information<span aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180">&#x2304;</span></summary>
+            <div className="space-y-3 pb-3">
               {SCREENING_TOOLS.map((group) => (
                 <div key={group.heading}>
                   <h4 className="text-xs font-semibold text-sage-600 dark:text-sage-400 mb-1.5">{group.heading}</h4>
-                  <ul>
+                  <ul className="pb-3">
                     {group.links.map((link) => (
                       <li key={link.href}>
                         <Link href={link.href} className={FOOTER_LINK_CLASS}>
@@ -169,12 +169,12 @@ export function Footer() {
                 </div>
               ))}
             </div>
-          </div>
+          </details>
 
           {/* Wellness & Stress column */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">Stress &amp; Well-Being</h3>
-            <ul>
+          <details className="group min-w-0 rounded-2xl border border-[#d9cee7] bg-white/65 px-3 dark:border-[#655672] dark:bg-[#302541] lg:col-span-3">
+            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-2 rounded-lg py-2 text-sm font-bold text-[#362450] marker:content-none dark:text-[#fff1ff] [&::-webkit-details-marker]:hidden">Stress &amp; Well-Being<span aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180">&#x2304;</span></summary>
+            <ul className="pb-3">
               {WELLNESS_TOOLS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={FOOTER_LINK_CLASS}>
@@ -184,12 +184,12 @@ export function Footer() {
               ))}
             </ul>
 
-          </div>
+          </details>
 
           {/* Recovery Tools column */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">Recovery Tools</h3>
-            <ul>
+          <details className="group min-w-0 rounded-2xl border border-[#d9cee7] bg-white/65 px-3 dark:border-[#655672] dark:bg-[#302541] lg:col-span-3">
+            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-2 rounded-lg py-2 text-sm font-bold text-[#362450] marker:content-none dark:text-[#fff1ff] [&::-webkit-details-marker]:hidden">Recovery Tools<span aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180">&#x2304;</span></summary>
+            <ul className="pb-3">
               {RECOVERY_TOOLS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={FOOTER_LINK_CLASS}>
@@ -198,7 +198,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         </nav>
 
         {/* Crisis Resources */}
