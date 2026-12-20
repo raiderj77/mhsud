@@ -24,8 +24,8 @@ export default function PrivacyPage() {
         }}
       />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <header className="mb-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+        <header className="mb-10 border-b border-neutral-200 dark:border-neutral-800 pb-8">
           <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-4">
             Privacy Policy
           </h1>
@@ -34,10 +34,38 @@ export default function PrivacyPage() {
           </p>
         </header>
 
+        <div className="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:items-start">
+          <nav aria-label="On this page" className="mb-8 lg:mb-0">
+            <div className="lg:sticky lg:top-24 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5">
+              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">On this page</p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed">
+              <li><a href="#the-short-version" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">The short version</a></li>
+              <li><a href="#what-data-do-we-collect-from-the-self-check-tools" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">What data do we collect from the self-check tools?</a></li>
+              <li><a href="#do-you-use-cookies" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Do you use cookies?</a></li>
+              <li><a href="#what-data-is-collected-through-analytics" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">What data is collected through analytics?</a></li>
+              <li><a href="#hosting-and-technical-request-logs" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Hosting and technical request logs</a></li>
+              <li><a href="#do-you-collect-personal-information" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Do you collect personal information?</a></li>
+              <li><a href="#data-retention" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Data retention</a></li>
+              <li><a href="#no-display-advertising" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">No display advertising</a></li>
+              <li><a href="#reflection-summaries" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Reflection summaries</a></li>
+              <li><a href="#third-party-links" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Third-party links</a></li>
+              <li><a href="#children-s-privacy" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Children&apos;s privacy</a></li>
+              <li><a href="#data-security" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Data security</a></li>
+              <li><a href="#your-rights" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Your rights</a></li>
+              <li><a href="#california-heading" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">California Privacy Rights (CCPA/CPRA)</a></li>
+              <li><a href="#state-heading" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Additional U.S. State Privacy Rights</a></li>
+              <li><a href="#related-policies" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Related policies</a></li>
+              <li><a href="#changes-to-this-policy" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Changes to this policy</a></li>
+              <li><a href="#contact" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Contact</a></li>
+              </ul>
+            </div>
+          </nav>
+
+
         <div className="prose-mh space-y-8">
           {/* The Hook */}
           <div className="card p-6 sm:p-8 border-sage-200 dark:border-sage-800">
-            <h2 className="font-serif text-xl font-semibold text-sage-700 dark:text-sage-400 mt-0 mb-3">
+            <h2 id="the-short-version" className="font-serif text-xl font-semibold text-sage-700 dark:text-sage-400 mt-0 mb-3">
               The short version
             </h2>
             <p className="text-lg leading-relaxed">
@@ -46,8 +74,8 @@ export default function PrivacyPage() {
           </div>
 
           {/* Detailed Sections */}
-          <section>
-            <h2>What data do we collect from the self-check tools?</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="what-data-do-we-collect-from-the-self-check-tools">What data do we collect from the self-check tools?</h2>
             <p>
               <strong>The questionnaire code does not intentionally submit answers or scores.</strong> Questionnaire answers and scores, including those for the PHQ-9, GAD-7, AUDIT, and AUDIT-C, are processed locally using client-side JavaScript and are not intentionally sent to MindCheck Tools. Ordinary page requests are separate and can create hosting records.
             </p>
@@ -56,8 +84,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Do you use cookies?</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="do-you-use-cookies">Do you use cookies?</h2>
             <p>
               We use browser <strong>localStorage</strong> for the light/dark theme preference and for tools that need to preserve a journal or plan between visits. Those tools are the safety plan, CBT thought record, worry-time scheduler, daily recovery check-in, and sobriety calculator. Their pages display a local-storage notice before the interactive tool.
             </p>
@@ -75,8 +103,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>What data is collected through analytics?</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="what-data-is-collected-through-analytics">What data is collected through analytics?</h2>
             <p>
               When enabled for the production project, Vercel Web Analytics separately counts visits and page views without cookies. The application uses a positive route allowlist, removes query strings and fragments from the event URL, sends no custom events, and returns no event when Global Privacy Control is active. Assessment, result, crisis, condition-specific, blog-detail, and interactive-tool routes are excluded. For an allowed page view, Vercel&apos;s{" "}
               <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer">Web Analytics privacy documentation</a>{" "}
@@ -90,8 +118,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Hosting and technical request logs</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="hosting-and-technical-request-logs">Hosting and technical request logs</h2>
             <p>
               Vercel hosts MindCheck Tools and may process ordinary request information such as IP
               address, browser and user-agent details, requested URL, timestamps, and security events.
@@ -107,8 +135,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Do you collect personal information?</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="do-you-collect-personal-information">Do you collect personal information?</h2>
             <p>
               We do not require an account, registration, or email address to use our tools. If you choose to join the educational newsletter on a page that offers the signup form, we collect the email address you submit and store it on our subscriber list. That is the only personal information the signup collects: it is never connected to a screening you take, your answers, or your scores, and we do not record which page you signed up from. Subscribing is always optional and is never required to use any tool.
             </p>
@@ -117,8 +145,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Data retention</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="data-retention">Data retention</h2>
             <p>
               We retain data for the minimum period necessary:
             </p>
@@ -133,8 +161,8 @@ export default function PrivacyPage() {
             </ul>
           </section>
 
-          <section>
-            <h2>No display advertising</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="no-display-advertising">No display advertising</h2>
             <p>
               MindCheck Tools does not display ads or load advertising networks. This applies across the site, including public education, screening, result, professional, and crisis pages. We do not use retargeting or health-interest advertising.
             </p>
@@ -146,8 +174,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Reflection summaries</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="reflection-summaries">Reflection summaries</h2>
             <p>
               Our screening tools offer a &quot;Download Reflection Summary&quot; feature that generates a summary of your results as an HTML file using client-side JavaScript. The application does not automatically upload the summary, answers, or score to a MindCheck Tools server or application database. Your browser creates the file locally, and your browser, device, downloads folder, and any sync or backup service you use may retain or process it.
             </p>
@@ -156,8 +184,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Third-party links</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="third-party-links">Third-party links</h2>
             <p>
               Our site may link to external resources such as crisis hotlines, professional organizations, and educational materials. These external sites have their own privacy policies. We are not responsible for their content or data practices, but we only link to resources we believe are reputable.
             </p>
@@ -166,22 +194,22 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Children&apos;s privacy</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="children-s-privacy">Children&apos;s privacy</h2>
             <p>
               MindCheck Tools is a general-audience educational site. Any youth-oriented tool identifies its intended age range and should be used with a parent, guardian, or qualified professional when appropriate. The application processes screening answers locally and does not automatically send them to a MindCheck Tools server or application database; a screenshot, printout, download, or other copy a user creates is controlled by that user&apos;s browser, device, and chosen services. Children under 13 should not send a contact message or submit a newsletter signup. If you are a parent or guardian and believe a child provided personal information, contact privacy@mindchecktools.com so we can investigate and address it.
             </p>
           </section>
 
-          <section>
-            <h2>Data security</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="data-security">Data security</h2>
             <p>
               Assessment code does not automatically send questionnaire responses to a MindCheck Tools server or save them in an application database, so MindCheck Tools does not maintain an application database of those answers. Browser-local tool entries and user-created screenshots, printouts, or downloads can remain on a browser, device, printer, sync service, or backup. The site is served over HTTPS and uses restrictive response headers, a content security policy, no-store controls on sensitive routes, and dependency review. No security measure can eliminate every risk, especially risks from a shared device, browser extension, downloaded file, or software outside our control.
             </p>
           </section>
 
-          <section>
-            <h2>Your rights</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="your-rights">Your rights</h2>
             <p>
               Depending on where you live, you have specific rights regarding your personal data:
             </p>
@@ -227,7 +255,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section id="california-privacy" aria-labelledby="california-heading">
+          <section id="california-privacy" aria-labelledby="california-heading" className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2 id="california-heading">California Privacy Rights (CCPA/CPRA)</h2>
 
             <p>
@@ -301,7 +329,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section id="state-privacy" aria-labelledby="state-heading">
+          <section id="state-privacy" aria-labelledby="state-heading" className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2 id="state-heading">Additional U.S. State Privacy Rights</h2>
             <p>
               U.S. state privacy laws have different coverage thresholds, exemptions, and request
@@ -318,22 +346,22 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Related policies</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="related-policies">Related policies</h2>
             <p>
               For more details, see our <Link href="/consumer-health-data-privacy">Consumer Health Data Privacy Notice</Link> (health-topic request and service data), <Link href="/cookies">Cookie Policy</Link> (browser storage and choices), and <Link href="/terms">Terms of Use</Link> (use limitations and legal terms).
             </p>
           </section>
 
-          <section>
-            <h2>Changes to this policy</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="changes-to-this-policy">Changes to this policy</h2>
             <p>
               If we make material changes to this privacy policy, particularly if we begin collecting any data we do not currently collect, we will update the &quot;Last updated&quot; date at the top of this page. For significant changes, we will also add a notice on the homepage.
             </p>
           </section>
 
-          <section>
-            <h2>Contact</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="contact">Contact</h2>
             <p>
               If you have questions about this privacy policy or how our tools work, you can reach us at:
             </p>
@@ -348,6 +376,7 @@ export default function PrivacyPage() {
               <strong>Our commitment:</strong> We built MindCheck Tools because we believe mental health screening should be free, private, and accessible. Our operating policy is to collect only data needed to deliver, secure, and improve the site within the boundaries described above.
             </p>
           </div>
+        </div>
         </div>
       </div>
     </>

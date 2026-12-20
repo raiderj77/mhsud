@@ -29,8 +29,8 @@ export default function ConsumerHealthDataPrivacyPage() {
         }}
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-        <header className="mb-10">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+        <header className="mb-10 border-b border-neutral-200 dark:border-neutral-800 pb-8">
           <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50">
             Consumer Health Data Privacy Notice
           </h1>
@@ -44,9 +44,27 @@ export default function ConsumerHealthDataPrivacyPage() {
           </p>
         </header>
 
+        <div className="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:items-start">
+          <nav aria-label="On this page" className="mb-8 lg:mb-0">
+            <div className="lg:sticky lg:top-24 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5">
+              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">On this page</p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed">
+              <li><a href="#the-most-important-distinction" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">The most important distinction</a></li>
+              <li><a href="#categories-collected-and-why" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Categories collected and why</a></li>
+              <li><a href="#sources" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Sources</a></li>
+              <li><a href="#sharing-and-service-providers" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Sharing and service providers</a></li>
+              <li><a href="#no-display-advertising" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">No display advertising</a></li>
+              <li><a href="#your-choices-and-requests" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Your choices and requests</a></li>
+              <li><a href="#retention-and-security" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Retention and security</a></li>
+              <li><a href="#changes-and-contact" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Changes and contact</a></li>
+              </ul>
+            </div>
+          </nav>
+
+
         <div className="prose-mh space-y-8">
           <section className="card border-sage-200 p-6 dark:border-sage-800 sm:p-8">
-            <h2 className="mt-0 font-serif text-xl font-semibold text-sage-700 dark:text-sage-300">
+            <h2 id="the-most-important-distinction" className="mt-0 font-serif text-xl font-semibold text-sage-700 dark:text-sage-300">
               The most important distinction
             </h2>
             <p>
@@ -63,8 +81,8 @@ export default function ConsumerHealthDataPrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Categories collected and why</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="categories-collected-and-why">Categories collected and why</h2>
             <ul>
               <li>
                 <strong>Website request data:</strong> requested path, IP address, user-agent or
@@ -91,8 +109,8 @@ export default function ConsumerHealthDataPrivacyPage() {
             </ul>
           </section>
 
-          <section>
-            <h2>Sources</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="sources">Sources</h2>
             <p>
               Request data comes from your browser, device, and network when you visit the site. If
               analytics is enabled, analytics data comes from the same sources on allowlisted pages.
@@ -102,8 +120,8 @@ export default function ConsumerHealthDataPrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Sharing and service providers</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="sharing-and-service-providers">Sharing and service providers</h2>
             <p>We do not sell consumer health data. Limited information is processed by:</p>
             <ul>
               <li>
@@ -125,8 +143,8 @@ export default function ConsumerHealthDataPrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>No display advertising</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="no-display-advertising">No display advertising</h2>
             <p>
               MindCheck Tools does not display ads or load advertising networks on any page.
               We do not use screening activity, answers, scores, or other consumer health information
@@ -136,8 +154,8 @@ export default function ConsumerHealthDataPrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Your choices and requests</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="your-choices-and-requests">Your choices and requests</h2>
             <ul>
               <li>
                 Use browser controls to clear local storage and cookies. MindCheck Tools does not use Google Analytics or display advertising. Global Privacy Control suppresses any enabled Vercel Web Analytics events.
@@ -162,8 +180,8 @@ export default function ConsumerHealthDataPrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Retention and security</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="retention-and-security">Retention and security</h2>
             <p>
               Browser-local health entries remain on your device until you reset the tool, clear site
               data, or the browser removes them. Hosting/security log retention follows Vercel&apos;s
@@ -181,8 +199,8 @@ export default function ConsumerHealthDataPrivacyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Changes and contact</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="changes-and-contact">Changes and contact</h2>
             <p>
               We will update this notice before collecting, using, or sharing an additional category
               of consumer health data or using it for a materially different purpose when notice or
@@ -202,6 +220,7 @@ export default function ConsumerHealthDataPrivacyPage() {
               </a>.
             </p>
           </section>
+        </div>
         </div>
       </div>
     </>

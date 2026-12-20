@@ -218,50 +218,94 @@ export function SafetyPlanClient({ faqData }: Props) {
 
   const numericStep = typeof step === "number" ? step : 7;
 
-  /* ── Step indicator ────────────────────────────────── */
+  const stepCounts = [
+    plan.warningSigns.filter((s) => s.trim()).length,
+    plan.copingStrategies.filter((s) => s.trim()).length,
+    plan.distractionPeople.filter((c) => c.name.trim() || c.phone.trim()).length,
+    plan.helpPeople.filter((c) => c.name.trim() || c.phone.trim()).length,
+    plan.professionals.filter((c) => c.name.trim() || c.phone.trim()).length,
+    plan.environmentSteps.length +
+      (plan.environmentNotes.trim() ? 1 : 0) +
+      (plan.reasonsToLive.trim() ? 1 : 0),
+  ];
+  const startedSteps = stepCounts.filter((n) => n > 0).length;
 
-  function StepIndicator() {
+  /* ── Step rail ─────────────────────────────────────── */
+
+  function StepRail() {
     return (
-      <div className="mb-6">
-        <div className="flex items-center justify-center gap-1 sm:gap-2 mb-2">
-          {STEP_TITLES.map((_, i) => {
+      <nav aria-label="Safety plan steps" className="print:hidden">
+        <ol className="flex items-center justify-center gap-1 sm:gap-2 lg:flex-col lg:items-stretch lg:justify-start lg:gap-1.5">
+          {STEP_TITLES.map((title, i) => {
             const sNum = i + 1;
             const done = numericStep > sNum;
             const active = numericStep === sNum;
             return (
-              <div key={i} className="flex items-center gap-1 sm:gap-2">
+              <li key={i} className="flex items-center gap-1 sm:gap-2 lg:gap-0 lg:w-full">
                 <button
                   onClick={() => setStep(sNum as AppStep)}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                    done
-                      ? "bg-sage-600 text-white"
-                      : active
-                      ? "bg-sage-600 text-white ring-2 ring-offset-2 ring-sage-400 dark:ring-offset-night-800"
-                      : "bg-sand-200 dark:bg-neutral-700 text-neutral-500 dark:text-neutral-400 hover:bg-sand-300 dark:hover:bg-neutral-600"
+                  aria-label={`Step ${sNum}: ${title}`}
+                  aria-current={active ? "step" : undefined}
+                  className={`flex items-center justify-center lg:justify-start lg:gap-3 rounded-full lg:rounded-xl lg:w-full lg:px-3 lg:py-2.5 transition-all ${
+                    active
+                      ? "lg:bg-sage-50 lg:dark:bg-sage-950/30 lg:ring-1 lg:ring-sage-400"
+                      : "lg:hover:bg-sand-100 lg:dark:hover:bg-night-700"
                   }`}
-                  aria-label={`Step ${sNum}: ${STEP_TITLES[i]}`}
                 >
-                  {done ? (
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  ) : (
-                    sNum
+                  <span
+                    className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
+                      done
+                        ? "bg-sage-600 text-white"
+                        : active
+                        ? "bg-sage-600 text-white ring-2 ring-offset-2 ring-sage-400 dark:ring-offset-night-800"
+                        : "bg-sand-200 dark:bg-neutral-700 text-neutral-500 dark:text-neutral-400"
+                    }`}
+                  >
+                    {done ? (
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    ) : (
+                      sNum
+                    )}
+                  </span>
+                  <span
+                    className={`hidden lg:inline text-sm font-medium text-left ${
+                      active ? "text-sage-800 dark:text-sage-200" : "text-neutral-600 dark:text-neutral-300"
+                    }`}
+                  >
+                    {title}
+                  </span>
+                  {stepCounts[i] > 0 && (
+                    <span className="hidden lg:inline-flex ml-auto min-w-[1.5rem] items-center justify-center rounded-full bg-sand-100 dark:bg-night-700 px-1.5 py-0.5 text-xs font-semibold text-neutral-600 dark:text-neutral-300">
+                      {stepCounts[i]}
+                    </span>
                   )}
                 </button>
                 {i < 5 && (
-                  <div className={`w-4 sm:w-8 h-0.5 ${done ? "bg-sage-400 dark:bg-sage-600" : "bg-sand-200 dark:bg-neutral-700"}`} />
+                  <div className={`w-4 sm:w-8 h-0.5 lg:hidden ${done ? "bg-sage-400 dark:bg-sage-600" : "bg-sand-200 dark:bg-neutral-700"}`} />
                 )}
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
         {typeof step === "number" && (
-          <p className="text-center text-sm font-medium text-sage-700 dark:text-sage-400">
-            Step {step}: {STEP_TITLES[step - 1]}
-          </p>
+          <>
+            <p className="text-center lg:text-left text-sm font-medium text-sage-700 dark:text-sage-400 mt-2 lg:mt-3">
+              Step {step}: {STEP_TITLES[step - 1]}
+            </p>
+            <div
+              className="lg:hidden mt-2 h-1.5 rounded-full bg-sand-200 dark:bg-neutral-700 overflow-hidden"
+              aria-hidden="true"
+            >
+              <div
+                className="h-full bg-sage-500 rounded-full transition-all duration-500"
+                style={{ width: `${(startedSteps / STEP_TITLES.length) * 100}%` }}
+              />
+            </div>
+          </>
         )}
-      </div>
+      </nav>
     );
   }
 
@@ -341,7 +385,9 @@ export function SafetyPlanClient({ faqData }: Props) {
       {/* ── Tool Card ── */}
       <div className="bg-white dark:bg-night-800 rounded-2xl shadow-lg border border-sand-200 dark:border-neutral-700 p-6 sm:p-8 mb-8 print:shadow-none print:border-0 print:p-0">
 
-        {step !== "review" && <StepIndicator />}
+        <div className="lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8 print:block">
+        {step !== "review" && <StepRail />}
+        <div className="min-w-0">
 
         {/* ── Step 1: Warning Signs ── */}
         {step === 1 && (
@@ -467,7 +513,7 @@ export function SafetyPlanClient({ faqData }: Props) {
 
             <div className="space-y-4">
               {plan.distractionPeople.map((entry, i) => (
-                <div key={i} className="flex gap-3">
+                <div key={i} className="flex flex-col sm:flex-row gap-3 rounded-xl border border-sand-200 dark:border-neutral-700 bg-sand-50/60 dark:bg-night-900/60 p-3">
                   <input
                     type="text"
                     value={entry.name}
@@ -481,7 +527,7 @@ export function SafetyPlanClient({ faqData }: Props) {
                     value={entry.phone}
                     onChange={(e) => updateContact("distractionPeople", i, "phone", e.target.value)}
                     placeholder="Phone (optional)"
-                    className="w-40 px-4 py-3 rounded-xl border border-sand-200 dark:border-neutral-600 bg-sand-50 dark:bg-night-900 text-neutral-800 dark:text-neutral-200 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-sage-400"
+                    className="w-full sm:w-40 px-4 py-3 rounded-xl border border-sand-200 dark:border-neutral-600 bg-sand-50 dark:bg-night-900 text-neutral-800 dark:text-neutral-200 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-sage-400"
                     aria-label={`Phone for distraction contact ${i + 1}`}
                   />
                 </div>
@@ -515,7 +561,7 @@ export function SafetyPlanClient({ faqData }: Props) {
 
             <div className="space-y-4">
               {plan.helpPeople.map((entry, i) => (
-                <div key={i} className="flex gap-3">
+                <div key={i} className="flex flex-col sm:flex-row gap-3 rounded-xl border border-sand-200 dark:border-neutral-700 bg-sand-50/60 dark:bg-night-900/60 p-3">
                   <input
                     type="text"
                     value={entry.name}
@@ -529,7 +575,7 @@ export function SafetyPlanClient({ faqData }: Props) {
                     value={entry.phone}
                     onChange={(e) => updateContact("helpPeople", i, "phone", e.target.value)}
                     placeholder="Phone number"
-                    className="w-40 px-4 py-3 rounded-xl border border-sand-200 dark:border-neutral-600 bg-sand-50 dark:bg-night-900 text-neutral-800 dark:text-neutral-200 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-sage-400"
+                    className="w-full sm:w-40 px-4 py-3 rounded-xl border border-sand-200 dark:border-neutral-600 bg-sand-50 dark:bg-night-900 text-neutral-800 dark:text-neutral-200 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-sage-400"
                     aria-label={`Help contact phone ${i + 1}`}
                   />
                 </div>
@@ -562,7 +608,7 @@ export function SafetyPlanClient({ faqData }: Props) {
               {plan.professionals.map((entry, i) => {
                 const isPreset = i < 3;
                 return (
-                  <div key={i} className={`flex gap-3 ${isPreset ? "opacity-90" : ""}`}>
+                  <div key={i} className={`flex flex-col sm:flex-row gap-3 rounded-xl border border-sand-200 dark:border-neutral-700 bg-sand-50/60 dark:bg-night-900/60 p-3 ${isPreset ? "opacity-90" : ""}`}>
                     <input
                       type="text"
                       value={entry.name}
@@ -580,7 +626,7 @@ export function SafetyPlanClient({ faqData }: Props) {
                       value={entry.phone}
                       onChange={(e) => updateContact("professionals", i, "phone", e.target.value)}
                       placeholder="Phone number"
-                      className={`w-48 sm:w-56 px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-sage-400 ${
+                      className={`w-full sm:w-48 lg:w-56 px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-sage-400 ${
                         isPreset
                           ? "border-crisis-200 dark:border-crisis-800 bg-crisis-50/50 dark:bg-crisis-950/20 text-crisis-800 dark:text-crisis-200 font-medium"
                           : "border-sand-200 dark:border-neutral-600 bg-sand-50 dark:bg-night-900 text-neutral-800 dark:text-neutral-200 placeholder:text-neutral-400"
@@ -714,11 +760,19 @@ export function SafetyPlanClient({ faqData }: Props) {
 
             {/* Step summaries */}
             {[
-              { title: "Step 1: My Warning Signs", items: plan.warningSigns.filter((s) => s.trim()) },
-              { title: "Step 2: Things I Can Do on My Own", items: plan.copingStrategies.filter((s) => s.trim()) },
-            ].map(({ title, items }) => (
+              { title: "Step 1: My Warning Signs", step: 1 as AppStep, items: plan.warningSigns.filter((s) => s.trim()) },
+              { title: "Step 2: Things I Can Do on My Own", step: 2 as AppStep, items: plan.copingStrategies.filter((s) => s.trim()) },
+            ].map(({ title, step: editStep, items }) => (
               <div key={title} className="border border-sand-200 dark:border-neutral-700 rounded-xl p-4 print:border-neutral-300">
-                <h3 className="text-sm font-bold text-neutral-700 dark:text-neutral-200 mb-2 print:text-black">{title}</h3>
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <h3 className="text-sm font-bold text-neutral-700 dark:text-neutral-200 print:text-black">{title}</h3>
+                  <button
+                    onClick={() => setStep(editStep)}
+                    className="print:hidden shrink-0 text-xs font-semibold text-sage-700 dark:text-sage-400 hover:underline"
+                  >
+                    Edit
+                  </button>
+                </div>
                 {items.length > 0 ? (
                   <ul className="list-disc list-inside space-y-1 text-sm text-neutral-600 dark:text-neutral-400 print:text-neutral-700">
                     {items.map((item, i) => <li key={i}>{item}</li>)}
@@ -730,14 +784,22 @@ export function SafetyPlanClient({ faqData }: Props) {
             ))}
 
             {[
-              { title: "Step 3: People & Places for Distraction", contacts: plan.distractionPeople },
-              { title: "Step 4: People I Can Ask for Help", contacts: plan.helpPeople },
-              { title: "Step 5: Professionals & Crisis Contacts", contacts: plan.professionals },
-            ].map(({ title, contacts }) => {
+              { title: "Step 3: People & Places for Distraction", step: 3 as AppStep, contacts: plan.distractionPeople },
+              { title: "Step 4: People I Can Ask for Help", step: 4 as AppStep, contacts: plan.helpPeople },
+              { title: "Step 5: Professionals & Crisis Contacts", step: 5 as AppStep, contacts: plan.professionals },
+            ].map(({ title, step: editStep, contacts }) => {
               const filled = contacts.filter((c) => c.name.trim());
               return (
                 <div key={title} className="border border-sand-200 dark:border-neutral-700 rounded-xl p-4 print:border-neutral-300">
-                  <h3 className="text-sm font-bold text-neutral-700 dark:text-neutral-200 mb-2 print:text-black">{title}</h3>
+                  <div className="flex items-start justify-between gap-3 mb-2">
+                  <h3 className="text-sm font-bold text-neutral-700 dark:text-neutral-200 print:text-black">{title}</h3>
+                  <button
+                    onClick={() => setStep(editStep)}
+                    className="print:hidden shrink-0 text-xs font-semibold text-sage-700 dark:text-sage-400 hover:underline"
+                  >
+                    Edit
+                  </button>
+                </div>
                   {filled.length > 0 ? (
                     <div className="space-y-1.5">
                       {filled.map((c, i) => (
@@ -755,7 +817,15 @@ export function SafetyPlanClient({ faqData }: Props) {
             })}
 
             <div className="border border-sand-200 dark:border-neutral-700 rounded-xl p-4 print:border-neutral-300">
-              <h3 className="text-sm font-bold text-neutral-700 dark:text-neutral-200 mb-2 print:text-black">Step 6: Making My Environment Safer</h3>
+              <div className="flex items-start justify-between gap-3 mb-2">
+              <h3 className="text-sm font-bold text-neutral-700 dark:text-neutral-200 print:text-black">Step 6: Making My Environment Safer</h3>
+              <button
+                onClick={() => setStep(6)}
+                className="print:hidden shrink-0 text-xs font-semibold text-sage-700 dark:text-sage-400 hover:underline"
+              >
+                Edit
+              </button>
+            </div>
               {plan.environmentSteps.length > 0 || plan.environmentNotes.trim() ? (
                 <div className="space-y-1">
                   {plan.environmentSteps.map((s, i) => (
@@ -777,7 +847,15 @@ export function SafetyPlanClient({ faqData }: Props) {
 
             {plan.reasonsToLive.trim() && (
               <div className="bg-sage-50 dark:bg-sage-950/20 border border-sage-200 dark:border-sage-800 rounded-xl p-4 print:bg-white print:border-neutral-300">
-                <h3 className="text-sm font-bold text-sage-800 dark:text-sage-300 mb-1 print:text-black">My Reasons for Living</h3>
+                <div className="flex items-start justify-between gap-3 mb-1">
+                <h3 className="text-sm font-bold text-sage-800 dark:text-sage-300 print:text-black">My Reasons for Living</h3>
+                <button
+                  onClick={() => setStep(6)}
+                  className="print:hidden shrink-0 text-xs font-semibold text-sage-700 dark:text-sage-400 hover:underline"
+                >
+                  Edit
+                </button>
+              </div>
                 <p className="text-sm text-sage-700 dark:text-sage-400 print:text-neutral-700">{plan.reasonsToLive}</p>
               </div>
             )}
@@ -832,6 +910,8 @@ export function SafetyPlanClient({ faqData }: Props) {
             </p>
           </div>
         )}
+        </div>
+        </div>
       </div>
 
       <div className="print:hidden">
@@ -840,13 +920,13 @@ export function SafetyPlanClient({ faqData }: Props) {
           <h2 className="font-serif text-2xl font-bold text-neutral-800 dark:text-neutral-100 mb-4">
             How to Use This Safety Planning Tool
           </h2>
-          <ol className="list-decimal list-inside space-y-2 text-neutral-600 dark:text-neutral-400 leading-relaxed">
-            <li><strong>Work through each step</strong>, Go at your own pace. You can jump between steps using the step indicator.</li>
-            <li><strong>Be specific</strong>, Names, phone numbers, and concrete actions are more helpful during a crisis than vague ideas.</li>
-            <li><strong>Fill in what you can</strong>, Not every field needs to be filled. Even a partially completed plan is valuable.</li>
-            <li><strong>Print your plan</strong>, Keep a paper copy in your wallet, on your fridge, or next to your bed. Give a copy to someone you trust.</li>
-            <li><strong>Check the save status</strong>, When browser storage is available, the plan auto-saves to this browser profile. Print a copy for reliable offline access.</li>
-            <li><strong>Review and update regularly</strong>, Your plan should evolve as your life changes. Update it with your therapist or on your own.</li>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <li className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-800 p-4"><strong>Work through each step</strong>, Go at your own pace. You can jump between steps using the step indicator.</li>
+            <li className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-800 p-4"><strong>Be specific</strong>, Names, phone numbers, and concrete actions are more helpful during a crisis than vague ideas.</li>
+            <li className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-800 p-4"><strong>Fill in what you can</strong>, Not every field needs to be filled. Even a partially completed plan is valuable.</li>
+            <li className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-800 p-4"><strong>Print your plan</strong>, Keep a paper copy in your wallet, on your fridge, or next to your bed. Give a copy to someone you trust.</li>
+            <li className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-800 p-4"><strong>Check the save status</strong>, When browser storage is available, the plan auto-saves to this browser profile. Print a copy for reliable offline access.</li>
+            <li className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-800 p-4"><strong>Review and update regularly</strong>, Your plan should evolve as your life changes. Update it with your therapist or on your own.</li>
           </ol>
         </section>
 

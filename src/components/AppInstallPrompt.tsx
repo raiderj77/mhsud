@@ -77,13 +77,13 @@ export function AppInstallPrompt() {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-50 animate-fade-in pb-safe px-4 py-3 md:bottom-4 md:left-auto md:right-4 md:max-w-md md:mx-0 md:px-0 md:py-0"
+      className="mx-auto w-full max-w-5xl px-4 pb-10 pt-3 sm:px-6"
       role="region"
       aria-labelledby="app-install-title"
     >
-      <div className="mx-auto max-w-lg bg-white dark:bg-night-800 rounded-xl shadow-lg border border-sand-200 dark:border-neutral-700 overflow-hidden">
-        <div className="p-4 md:p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-          <div className="flex-shrink-0 hidden sm:flex items-center justify-center w-12 h-12 rounded-lg bg-sage-100 dark:bg-sage-900">
+      <div className="rounded-2xl border border-violet-200 bg-violet-50 dark:border-violet-900/70 dark:bg-violet-950/30">
+        <div className="flex flex-col items-start gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
+          <div className="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-violet-100 dark:bg-violet-900/50 sm:flex">
             <span className="text-2xl" aria-hidden="true">📱</span>
           </div>
 

@@ -18,22 +18,48 @@ export default function TermsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Terms of Use", url: `${SITE_URL}/terms` }])) }} />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <header className="mb-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+        <header className="mb-10 border-b border-neutral-200 dark:border-neutral-800 pb-8">
           <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-3">Terms of Use</h1>
           <p className="text-sm text-neutral-500 dark:text-neutral-400">Last updated: September 2, 2026 (provider-status clarification)</p>
         </header>
 
+        <div className="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:items-start">
+          <nav aria-label="On this page" className="mb-8 lg:mb-0">
+            <div className="lg:sticky lg:top-24 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5">
+              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">On this page</p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed">
+              <li><a href="#acceptance-of-terms" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Acceptance of terms</a></li>
+              <li><a href="#not-medical-advice-critical-disclaimer" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Not medical advice, critical disclaimer</a></li>
+              <li><a href="#no-provider-patient-relationship" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">No provider-patient relationship</a></li>
+              <li><a href="#emergency-situations" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Emergency situations</a></li>
+              <li><a href="#limitation-of-liability" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Limitation of liability</a></li>
+              <li><a href="#accuracy-of-information" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Accuracy of information</a></li>
+              <li><a href="#intellectual-property" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Intellectual property</a></li>
+              <li><a href="#user-responsibilities" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">User responsibilities</a></li>
+              <li><a href="#privacy-and-data-practices" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Privacy and data practices</a></li>
+              <li><a href="#your-rights-under-gdpr-european-economic-area-and-united-kingdom" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Your rights under GDPR (European Economic Area &amp; United Kingdom)</a></li>
+              <li><a href="#your-rights-under-ccpa-cpra-california" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Your rights under CCPA/CPRA (California)</a></li>
+              <li><a href="#do-not-sell-or-share-my-personal-information" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Do Not Sell or Share My Personal Information</a></li>
+              <li><a href="#third-party-links-and-resources" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Third-party links and resources</a></li>
+              <li><a href="#changes-to-these-terms" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Changes to these terms</a></li>
+              <li><a href="#governing-law" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Governing law</a></li>
+              <li><a href="#contact" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Contact</a></li>
+              </ul>
+            </div>
+          </nav>
+
+
         <div className="prose-mh space-y-8">
-          <section>
-            <h2>Acceptance of terms</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="acceptance-of-terms">Acceptance of terms</h2>
             <p>
               By accessing or using MindCheck Tools (&quot;the Site,&quot; located at mindchecktools.com), you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, please do not use the Site.
             </p>
           </section>
 
-          <section>
-            <h2>Not medical advice, critical disclaimer</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="not-medical-advice-critical-disclaimer">Not medical advice, critical disclaimer</h2>
             <p>
               <strong>MindCheck Tools does not provide medical advice, diagnoses, or treatment recommendations.</strong> All tools, questionnaires, screeners, checklists, and content on this Site are provided for educational and self-reflection purposes only.
             </p>
@@ -45,15 +71,15 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
-            <h2>No provider-patient relationship</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="no-provider-patient-relationship">No provider-patient relationship</h2>
             <p>
               Your use of MindCheck Tools does not create a provider-patient, therapist-client, or counselor-client relationship. MindCheck Tools is not a healthcare provider, mental health service, crisis service, or medical facility. Named contributors and reviewers provide editorial review within their stated scope; they do not provide individualized care through the Site.
             </p>
           </section>
 
-          <section>
-            <h2>Emergency situations</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="emergency-situations">Emergency situations</h2>
             <p>
               <strong>If you are experiencing a medical or mental health emergency, including thoughts of harming yourself or others, please call your local emergency number (911 in the US) or go to your nearest emergency room immediately.</strong>
             </p>
@@ -62,8 +88,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Limitation of liability</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="limitation-of-liability">Limitation of liability</h2>
             <p>
               To the fullest extent permitted by applicable law, MindCheck Tools, its owners, operators, and contributors shall not be liable for any direct, indirect, incidental, consequential, special, or exemplary damages arising out of or in connection with your use of the Site, including but not limited to:
             </p>
@@ -75,8 +101,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Accuracy of information</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="accuracy-of-information">Accuracy of information</h2>
             <p>
               We make reasonable efforts to ensure that the information on this Site is accurate and up to date. Published instruments are identified with their source, scoring reference, and known reuse terms or public-use status. Scoring ranges and interpretive language are checked against the cited publications or official materials.
             </p>
@@ -85,8 +111,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Intellectual property</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="intellectual-property">Intellectual property</h2>
             <p>
               Rights and reuse terms differ among published instruments. Consult each tool&apos;s identified source and publisher terms before reproducing it. Original MindCheck Tools text, original educational tools, page designs, and visual elements are protected by applicable intellectual property laws.
             </p>
@@ -95,8 +121,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
-            <h2>User responsibilities</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="user-responsibilities">User responsibilities</h2>
             <p>
               You agree to use the Site for lawful purposes and in accordance with these Terms. If you are under the age of majority where you live, use youth-oriented material with a parent or guardian when required. Children under 13 must not send a contact message.
             </p>
@@ -105,15 +131,15 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Privacy and data practices</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="privacy-and-data-practices">Privacy and data practices</h2>
             <p>
               Our <Link href="/privacy">Privacy Policy</Link>, <Link href="/consumer-health-data-privacy">Consumer Health Data Privacy Notice</Link>, and <Link href="/cookies">Cookie Policy</Link> describe how we handle data. In summary: questionnaire answers and scores are processed locally and are not intentionally sent to MindCheck Tools. Ordinary page requests can create hosting records. Prints, downloads, copies, device or browser sync, backups, and shared browser or device access are outside this boundary. Journaling, planning, recovery check-in, and sobriety tools may save entries in this browser when the page displays a local-storage notice. A few non-sensitive pages offer an optional educational newsletter signup that collects an email address only, never combined with screening data. MindCheck Tools does not use Google Analytics or display advertising. When enabled for the production project, cookie-free Vercel Web Analytics is restricted to a positive allowlist of topic-neutral and professional pages, strips query strings and fragments, sends no custom events, and honors Global Privacy Control.
             </p>
           </section>
 
-          <section>
-            <h2>Your rights under GDPR (European Economic Area &amp; United Kingdom)</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="your-rights-under-gdpr-european-economic-area-and-united-kingdom">Your rights under GDPR (European Economic Area &amp; United Kingdom)</h2>
             <p>
               If you are located in the EEA or UK, you have rights under the General Data Protection Regulation (GDPR) including:
             </p>
@@ -137,8 +163,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Your rights under CCPA/CPRA (California)</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="your-rights-under-ccpa-cpra-california">Your rights under CCPA/CPRA (California)</h2>
             <p>
               If you are a California resident, the California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA) provide you with specific rights including:
             </p>
@@ -159,36 +185,36 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section id="do-not-sell">
-            <h2>Do Not Sell or Share My Personal Information</h2>
+          <section id="do-not-sell" className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="do-not-sell-or-share-my-personal-information">Do Not Sell or Share My Personal Information</h2>
             <p>
               MindCheck Tools does not sell your personal information or use it for targeted advertising. Display advertising and Google Analytics are absent. Read our <Link href="/cookies">Cookie Policy</Link> for the cookie-free aggregate measurement boundary and browser controls. We honor the Global Privacy Control (GPC) signal. Contact us to exercise applicable privacy rights.
             </p>
           </section>
 
-          <section>
-            <h2>Third-party links and resources</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="third-party-links-and-resources">Third-party links and resources</h2>
             <p>
               This Site contains links to external websites and crisis resources. We are not responsible for the content, privacy practices, or availability of these external sites. Links are provided as a convenience and do not constitute an endorsement.
             </p>
           </section>
 
-          <section>
-            <h2>Changes to these terms</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="changes-to-these-terms">Changes to these terms</h2>
             <p>
               We may update these Terms of Use from time to time. Material changes will be reflected in the &quot;Last updated&quot; date at the top of this page. Your continued use of the Site after changes constitutes acceptance of the updated terms.
             </p>
           </section>
 
-          <section>
-            <h2>Governing law</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="governing-law">Governing law</h2>
             <p>
               These Terms of Use are governed by and construed in accordance with the laws of the State of California, United States, without regard to conflict of law principles.
             </p>
           </section>
 
-          <section>
-            <h2>Contact</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="contact">Contact</h2>
             <p>
               For questions about these Terms of Use, contact us at:
             </p>
@@ -197,6 +223,7 @@ export default function TermsPage() {
               <strong>Privacy inquiries:</strong> privacy@mindchecktools.com
             </p>
           </section>
+        </div>
         </div>
       </div>
     </>

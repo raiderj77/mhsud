@@ -64,7 +64,7 @@ export function ScoreInterpretationLayout({
   blogGuideHref,
 }: ScoreInterpretationProps) {
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
       {/* Header */}
       <header className="mb-10">
         <div className="flex flex-wrap items-center gap-2 mb-4">
@@ -89,37 +89,75 @@ export function ScoreInterpretationLayout({
         </p>
       </div>
 
-      {/* Score Ranges Table */}
-      <section className="mb-10">
+      {/* Section nav */}
+      <nav
+        aria-label="On this page"
+        className="mb-10 flex flex-wrap gap-2 lg:sticky lg:top-16 lg:z-20 lg:bg-sand-50/95 lg:dark:bg-night-900/95 lg:backdrop-blur lg:rounded-xl lg:border lg:border-sand-200 lg:dark:border-neutral-700 lg:p-3"
+      >
+        {[
+          { href: "#score-ranges", label: `${testAbbreviation} Score Ranges` },
+          { href: "#cannot-tell-you", label: `What Your ${testAbbreviation} Score Cannot Tell You` },
+          { href: "#factors", label: `Factors That Can Affect Your ${testAbbreviation} Score` },
+          { href: "#doctor-conversation", label: `How to Use Your ${testAbbreviation} Score in a Conversation With Your Doctor` },
+          { href: "#faq", label: `Frequently Asked Questions About ${testAbbreviation} Scores` },
+          { href: "#sources", label: "Sources" },
+          { href: "#related-tools", label: "Related Tools" },
+        ].map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            className="inline-flex min-h-[36px] items-center rounded-full border border-sage-300 dark:border-sage-700 bg-white dark:bg-night-800 px-3 py-1.5 text-xs font-medium text-sage-700 dark:text-sage-400 hover:bg-sage-50 dark:hover:bg-sage-950/30"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      {/* Score Ranges */}
+      <section className="mb-10 scroll-mt-32" id="score-ranges">
         <h2 className="font-serif text-heading font-bold text-neutral-900 dark:text-neutral-50 mb-4">
           {testAbbreviation} Score Ranges
         </h2>
+        <div role="region" aria-label={`${testAbbreviation} score ranges`} tabIndex={0} className="rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500">
         <div
-          className="overflow-x-auto rounded-xl border border-sand-200 dark:border-neutral-700"
-          role="region"
-          aria-label={`${testAbbreviation} score range table`}
-          tabIndex={0}
+          className="flex flex-col sm:flex-row gap-1 mb-4"
+          role="img"
+          aria-label={`${testAbbreviation} score bands in order: ${scoreRanges.map((r) => `${r.range}, ${r.label}`).join("; ")}`}
         >
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-sand-50 dark:bg-night-700">
-                <th scope="col" className="px-4 py-3 text-left font-semibold text-neutral-700 dark:text-neutral-200">Score Range</th>
-                <th scope="col" className="px-4 py-3 text-left font-semibold text-neutral-700 dark:text-neutral-200">Severity</th>
-                <th scope="col" className="px-4 py-3 text-left font-semibold text-neutral-700 dark:text-neutral-200">What It Means</th>
-                <th scope="col" className="px-4 py-3 text-left font-semibold text-neutral-700 dark:text-neutral-200">Suggested Next Step</th>
-              </tr>
-            </thead>
-            <tbody>
-              {scoreRanges.map((r, i) => (
-                <tr key={i} className={`${r.colorClass} border-t border-sand-200 dark:border-neutral-700`}>
-                  <td className={`px-4 py-3 font-semibold ${r.textColorClass}`}>{r.range}</td>
-                  <td className={`px-4 py-3 font-medium ${r.textColorClass}`}>{r.label}</td>
-                  <td className="px-4 py-3 text-neutral-600 dark:text-neutral-300">{r.meaning}</td>
-                  <td className="px-4 py-3 text-neutral-600 dark:text-neutral-300">{r.nextStep}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {scoreRanges.map((r, i) => {
+            const nums = r.range.match(/\d+/g)?.map(Number) ?? [];
+            const span = nums.length >= 2 ? nums[1] - nums[0] + 1 : 1;
+            return (
+              <div
+                key={i}
+                className={`${r.colorClass} rounded-lg px-3 py-2 text-center`}
+                style={{ flexGrow: span, flexBasis: 0 }}
+                aria-hidden="true"
+              >
+                <p className={`text-sm font-bold ${r.textColorClass}`}>{r.range}</p>
+                <p className={`text-xs font-medium ${r.textColorClass}`}>{r.label}</p>
+              </div>
+            );
+          })}
+        </div>
+        <ul className="space-y-3">
+          {scoreRanges.map((r, i) => (
+            <li
+              key={i}
+              className={`rounded-xl border border-sand-200 dark:border-neutral-700 border-l-8 ${r.colorClass} p-4 sm:p-5`}
+            >
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                <span className={`text-lg font-bold ${r.textColorClass}`}>{r.range}</span>
+                <span className={`text-base font-semibold ${r.textColorClass}`}>{r.label}</span>
+              </div>
+              <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">{r.meaning}</p>
+              <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mt-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-200">Suggested Next Step:</span>{" "}
+                {r.nextStep}
+              </p>
+            </li>
+          ))}
+        </ul>
         </div>
         <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2">
           These ranges come from published research. Color and text labels are both provided, color is not the only indicator.
@@ -127,7 +165,7 @@ export function ScoreInterpretationLayout({
       </section>
 
       {/* What your score cannot tell you */}
-      <section className="mb-10">
+      <section className="mb-10 scroll-mt-32" id="cannot-tell-you">
         <h2 className="font-serif text-heading font-bold text-neutral-900 dark:text-neutral-50 mb-4">
           What Your {testAbbreviation} Score Cannot Tell You
         </h2>
@@ -141,7 +179,7 @@ export function ScoreInterpretationLayout({
 
       {/* Score-specific subsections */}
       {scoreBands.map((band, i) => (
-        <section key={i} className="mb-8">
+        <section key={i} className="mb-6 rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-5 sm:p-6">
           <h2 className="font-serif text-xl font-semibold text-neutral-800 dark:text-neutral-100 mb-3">
             {band.heading}
           </h2>
@@ -152,7 +190,7 @@ export function ScoreInterpretationLayout({
       ))}
 
       {/* Factors that affect your score */}
-      <section className="mb-10">
+      <section className="mb-10 scroll-mt-32" id="factors">
         <h2 className="font-serif text-heading font-bold text-neutral-900 dark:text-neutral-50 mb-4">
           Factors That Can Affect Your {testAbbreviation} Score
         </h2>
@@ -173,7 +211,7 @@ export function ScoreInterpretationLayout({
 
 
       {/* How to use this score in a conversation with your doctor */}
-      <section className="mb-10">
+      <section className="mb-10 scroll-mt-32" id="doctor-conversation">
         <h2 className="font-serif text-heading font-bold text-neutral-900 dark:text-neutral-50 mb-4">
           How to Use Your {testAbbreviation} Score in a Conversation With Your Doctor
         </h2>
@@ -192,13 +230,13 @@ export function ScoreInterpretationLayout({
       </section>
 
       {/* FAQ */}
-      <section className="mb-10">
+      <section className="mb-10 scroll-mt-32" id="faq">
         <h2 className="font-serif text-heading font-bold text-neutral-900 dark:text-neutral-50 mb-5">
           Frequently Asked Questions About {testAbbreviation} Scores
         </h2>
-        <div className="space-y-6">
+        <div className="space-y-4">
           {faqs.map((faq, i) => (
-            <div key={i}>
+            <div key={i} className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-5">
               <h3 className="font-serif text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-2">
                 {faq.question}
               </h3>
@@ -209,7 +247,7 @@ export function ScoreInterpretationLayout({
       </section>
 
       {/* Sources */}
-      <section className="mb-8">
+      <section className="mb-8 scroll-mt-32" id="sources">
         <h2 className="font-serif text-heading font-bold text-neutral-900 dark:text-neutral-50 mb-4">Sources</h2>
         <div className="card p-5 sm:p-6">
           <ul className="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
@@ -229,7 +267,7 @@ export function ScoreInterpretationLayout({
       </section>
 
       {/* Related Tools */}
-      <section className="mb-8">
+      <section className="mb-8 scroll-mt-32" id="related-tools">
         <h2 className="font-serif text-xl font-semibold text-neutral-800 dark:text-neutral-100 mb-4">Related Tools</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {relatedTools.map((t) => (

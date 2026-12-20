@@ -89,15 +89,15 @@ export default function SafetyPlanPage() {
         }}
       />
 
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-8 text-center">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8">
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-neutral-800 dark:text-neutral-100">
           Safety Plan
         </h1>
+        <p className="text-sm text-gray-500 mt-3 mb-0">
+          Last updated: September 2, 2026
+        </p>
       </div>
-      <p className="text-sm text-gray-500 mt-6 mb-0 text-center">
-        Last updated: September 2, 2026
-      </p>
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-6">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
         <AnswerBlock
           what="A guided safety planning tool based on the Stanley-Brown Safety Plan that creates a personalized crisis response strategy."
           who="Anyone who experiences suicidal thoughts or emotional crises and wants a structured plan for staying safe."
@@ -105,7 +105,7 @@ export default function SafetyPlanPage() {
           lastUpdated="2026-08-30"
         />
       </div>
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-4">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 mt-4">
         <div className="border-l-4 border-sage-200 dark:border-sage-800 pl-4 my-6">
   <div className="flex flex-col gap-1">
     <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
@@ -130,7 +130,7 @@ export default function SafetyPlanPage() {
       </div>
 
       <LocalStorageNotice dataDescription="your safety-plan entries" />
-      <div className="max-w-2xl mx-auto px-4 sm:px-6">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <ToolReviewerBio lastReviewed="August 2, 2026" />
       </div>
       <SafetyPlanClient faqData={FAQ_DATA} />

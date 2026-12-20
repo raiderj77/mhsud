@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 function FactList({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
-    <div>
+    <div className="rounded-xl border border-slate-300 p-3 dark:border-neutral-700">
       <h3 className="text-base font-semibold text-slate-900 dark:text-neutral-50 dark:print:!text-slate-900">{title}</h3>
       <ul className="mt-1 list-disc pl-5 text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">
         {items.map((i) => (
@@ -105,15 +105,15 @@ export default async function FacilityPage({ params }: Params) {
             No website address in the directory record — call the program directly.
           </p>
         )}
+        <p className="mt-2 text-sm text-slate-600 dark:text-neutral-400 dark:print:!text-slate-600">
+          This page shows the program&rsquo;s own public contact details. Contact the program
+          directly — MindCheck Tools does not relay messages or take personal information from
+          people seeking treatment.
+        </p>
       </div>
-      <p className="mt-2 text-sm text-slate-600 dark:text-neutral-400 dark:print:!text-slate-600">
-        This page shows the program&rsquo;s own public contact details. Contact the program
-        directly — MindCheck Tools does not relay messages or take personal information from
-        people seeking treatment.
-      </p>
 
       <h2 className="mt-8 text-2xl font-semibold text-slate-900 dark:text-neutral-50 dark:print:!text-slate-900">What the record shows</h2>
-      <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 rounded-2xl border border-[#d8cee9] bg-white p-4 dark:border-[#514762] dark:bg-[#252037] sm:grid-cols-2 sm:p-5 print:!bg-white">
         <FactList title="Type of care" items={facility.careTypes} />
         <FactList title="Service settings" items={facility.settings} />
         <FactList title="Payment and funding accepted" items={facility.payment} />
@@ -122,7 +122,7 @@ export default async function FacilityPage({ params }: Params) {
         <FactList title="Ages served" items={facility.agesServed} />
       </div>
       {facility.correctionNote && (
-        <section aria-label="Listing correction" className="mt-6 rounded-lg border border-slate-300 p-4">
+        <section aria-label="Listing correction" className="mt-6 rounded-2xl border border-slate-300 bg-white p-4 dark:border-[#514762] dark:bg-[#252037] print:!bg-white">
           <h3 className="text-base font-semibold text-slate-900 dark:text-neutral-50 dark:print:!text-slate-900">Listing correction</h3>
           <p className="mt-1 text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">{facility.correctionNote}</p>
         </section>
@@ -134,7 +134,7 @@ export default async function FacilityPage({ params }: Params) {
       )}
 
       {facility.license && (
-        <section className="mt-8 rounded-lg border border-slate-300 p-4">
+        <section className="mt-8 rounded-2xl border border-slate-300 bg-white p-4 dark:border-[#514762] dark:bg-[#252037] print:!bg-white">
           <h2 className="text-xl font-semibold text-slate-900 dark:text-neutral-50 dark:print:!text-slate-900">California licensing record</h2>
           <ul className="mt-2 space-y-1 text-slate-800 dark:text-neutral-100 dark:print:!text-slate-800">
             <li>
@@ -164,10 +164,8 @@ export default async function FacilityPage({ params }: Params) {
         </section>
       )}
 
-      <div className="mt-8">
+      <div className="mt-8 grid gap-6">
         <ClaimCta facility={facility} />
-      </div>
-      <div className="mt-6">
         <ProvenanceNote facility={facility} />
       </div>
     </div>

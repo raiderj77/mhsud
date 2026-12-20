@@ -117,11 +117,11 @@ export default function RootLayout({
         </a>
         <OfflineIndicator />
         <CrisisBanner />
-        <AppInstallPrompt />
         <Navbar />
         <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-20 focus:outline-none">
           <ToolClassificationNotice />
           {children}
+          <AppInstallPrompt />
         </main>
         <Footer />
       </body>

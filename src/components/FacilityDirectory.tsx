@@ -26,11 +26,13 @@ export function FindingsList({ findings }: { findings: Finding[] }) {
   return (
     <div className="space-y-4">
       {findings.map((f) => (
-        <article key={f.id} className={`rounded-lg border p-4 ${KIND_STYLES[f.kind]}`}>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
-            {KIND_LABELS[f.kind]}
-          </p>
-          <h3 className="mt-1 text-lg font-semibold text-slate-900">{f.title}</h3>
+        <article key={f.id} className={`rounded-2xl border p-4 sm:p-5 ${KIND_STYLES[f.kind]}`}>
+          <header>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+              {KIND_LABELS[f.kind]}
+            </p>
+            <h3 className="mt-1 text-lg font-semibold text-slate-900">{f.title}</h3>
+          </header>
           <p className="mt-1 text-slate-800">{f.detail}</p>
           <p className="mt-2 text-sm text-slate-700">
             <strong>How it gets fixed:</strong> {f.fix}
@@ -45,7 +47,7 @@ export function ProvenanceNote({ facility }: { facility?: Facility }) {
   const index = getDirectoryIndex();
   const samhsa = index.sources.find((s) => s.id === "samhsa");
   return (
-    <aside className="rounded-lg border border-slate-300 bg-white p-4 text-sm text-slate-700">
+    <aside className="rounded-2xl border border-slate-300 bg-white p-4 text-sm text-slate-700 sm:p-5">
       <h2 className="text-base font-semibold text-slate-900">Where this information comes from</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5">
         <li>
@@ -80,7 +82,7 @@ export function ProvenanceNote({ facility }: { facility?: Facility }) {
 export function ClaimCta({ facility }: { facility: Facility }) {
   const claimHref = `/facilities/claim?facility=${encodeURIComponent(facility.path)}`;
   return (
-    <aside className="rounded-lg border border-sage-700 bg-sage-50 p-4">
+    <aside className="rounded-2xl border border-sage-700 bg-sage-50 p-4 sm:p-5">
       <h2 className="text-lg font-semibold text-slate-900">Is this your program?</h2>
       <p className="mt-1 text-slate-800">
         Operators can run a free listing check on this page&rsquo;s data, claim the listing, and —
