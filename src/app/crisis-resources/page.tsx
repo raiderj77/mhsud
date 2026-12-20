@@ -198,9 +198,9 @@ export default function CrisisResourcesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Crisis Resources", url: `${SITE_URL}/crisis-resources` }])) }} />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-10 sm:py-16">
-        <header className="mb-6 sm:mb-10">
-          <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-3 sm:mb-4">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-2 pb-10 sm:py-16">
+        <header className="mb-2 sm:mb-10">
+          <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-2 sm:mb-4">
             Crisis Resources
           </h1>
           <p className="text-lg text-neutral-500 dark:text-neutral-400 leading-relaxed">
@@ -209,23 +209,11 @@ export default function CrisisResourcesPage() {
         </header>
 
         {/* Immediate danger callout */}
-        <div className="bg-crisis-50 dark:bg-crisis-950/30 border-2 border-crisis-300 dark:border-crisis-800 rounded-2xl p-5 sm:p-8 mb-8 sm:mb-10">
+        <div className="bg-crisis-50 dark:bg-crisis-950/30 border-2 border-crisis-300 dark:border-crisis-800 rounded-2xl p-3 sm:p-8 mb-3 sm:mb-6">
           <div className="flex gap-3 items-start">
             <span className="text-2xl">🚨</span>
             <div>
               <h2 className="font-serif text-xl font-semibold text-crisis-800 dark:text-crisis-300 mb-2">In immediate danger?</h2>
-              <div className="mt-3 mb-3 flex flex-wrap gap-2 text-crisis-700 dark:text-crisis-400" role="group" aria-label="988 Suicide and Crisis Lifeline contact options">
-                {LIFELINE_QUICK_ACTIONS.map((action) => (
-                  <a
-                    key={action.label}
-                    href={action.href}
-                    className={RESOURCE_ACTION_CLASS}
-                    aria-label={action.ariaLabel}
-                  >
-                    {action.label}
-                  </a>
-                ))}
-              </div>
               <p className="text-sm text-crisis-700 dark:text-crisis-400 leading-relaxed mb-2">
                 If you or someone near you is in immediate physical danger, from self-harm, overdose, violence, or a medical emergency, <strong>call your local emergency number now</strong> (911 in the US, 999 in the UK, 112 in the EU, 000 in Australia).
               </p>
@@ -235,6 +223,22 @@ export default function CrisisResourcesPage() {
             </div>
           </div>
         </div>
+
+        {/* US crisis support quick actions */}
+        <section aria-label="U.S. crisis support" className="bg-white dark:bg-night-800 border-2 border-crisis-500 dark:border-crisis-700 rounded-2xl p-3 sm:p-6 mb-8 sm:mb-10">
+          <div className="flex flex-wrap gap-2 text-crisis-700 dark:text-crisis-400" role="group" aria-label="988 Suicide and Crisis Lifeline contact options">
+            {LIFELINE_QUICK_ACTIONS.map((action) => (
+              <a
+                key={action.label}
+                href={action.href}
+                className={RESOURCE_ACTION_CLASS}
+                aria-label={action.ariaLabel}
+              >
+                {action.label}
+              </a>
+            ))}
+          </div>
+        </section>
 
         {/* US Resources */}
         <section className="mb-12">
