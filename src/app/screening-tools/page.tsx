@@ -187,7 +187,7 @@ export default function ScreeningToolsIndexPage() {
   const totalEntries = CATEGORIES.reduce((acc, c) => acc + c.tools.length, 0);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd()) }}
@@ -201,127 +201,127 @@ export default function ScreeningToolsIndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd()) }}
       />
 
-      <nav
-        aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400 mb-6"
-      >
-        <Link href="/" className="hover:text-sage-700 dark:hover:text-sage-400">
-          Home
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-neutral-700 dark:text-neutral-300">Screening tools</span>
-      </nav>
-
-      <h1 className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-neutral-100 leading-tight mb-3">
-        Mental Health Screening Tools, Information, and Self-Checks
-      </h1>
-      <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-6">
-        Last updated: November 21, 2026. Reviewed by{" "}
-        <Link href="/about/jason-ramirez" className="text-sage-700 dark:text-sage-400 hover:underline">
-          {SITE_AUTHOR.name}, {SITE_AUTHOR.credential}
-        </Link>
-        .
-      </p>
-
-      <div
-        role="alert"
-        className="mb-6 px-4 py-3 rounded-lg border border-crisis-200 bg-crisis-50 dark:border-crisis-800 dark:bg-crisis-950/30 text-sm text-crisis-800 dark:text-crisis-200"
-      >
-        <strong>If you are in crisis:</strong> call or text{" "}
-        <strong>988</strong> (Suicide and Crisis Lifeline, United States), text{" "}
-        <strong>HOME to 741741</strong> (Crisis Text Line), or call SAMHSA at{" "}
-        <strong>1-800-662-4357</strong>. International:{" "}
-        <a
-          href="https://findahelpline.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline font-semibold"
+      <div className="max-w-3xl">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400 mb-6"
         >
-          findahelpline.com
-        </a>
-        .
-      </div>
+          <Link href="/" className="hover:text-sage-700 dark:hover:text-sage-400">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-neutral-700 dark:text-neutral-300">Screening tools</span>
+        </nav>
 
-      <div
-        role="note"
-        className="mb-8 px-4 py-3 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30 text-sm text-amber-800 dark:text-amber-300"
-      >
-        <strong>Choose by page type:</strong> Published screeners offer a questionnaire.
-        Information-only pages explain an instrument but have no questionnaire or score.
-        Original educational self-checks support reflection and are not clinically validated.
-        No result is a diagnosis.
-      </div>
+        <h1 className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-neutral-100 leading-tight mb-3">
+          Mental Health Screening Tools, Information, and Self-Checks
+        </h1>
+        <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-6">
+          Last updated: November 21, 2026. Reviewed by{" "}
+          <Link href="/about/jason-ramirez" className="text-sage-700 dark:text-sage-400 hover:underline">
+            {SITE_AUTHOR.name}, {SITE_AUTHOR.credential}
+          </Link>
+          .
+        </p>
 
-      <section className="mb-10 prose-medical text-neutral-700 dark:text-neutral-300 leading-relaxed">
-        <p>
-          MindCheck Tools currently lists {totalEntries} maintained screening,
-          instrument-information, and self-check pages, plus practical calculators,
-          worksheets, and coping-skill tools. Some instruments are information-only
-          because permission to offer their questionnaire online has not been established.
-        </p>
-        <p>
-          For source studies, validated populations, reported accuracy, and
-          licensing notes for the published instruments we document, see the{" "}
-          <Link href="/clinical-evidence" className="text-sage-700 dark:text-sage-400 hover:underline">
-            clinical evidence
-          </Link>{" "}
-          page. For how the site selects instruments, preserves scoring, and
-          handles your responses, see the{" "}
-          <Link href="/methodology" className="text-sage-700 dark:text-sage-400 hover:underline">
-            methodology
-          </Link>{" "}
-          page.
-        </p>
-      </section>
-
-      <section id="choose-a-tool" className="mb-10 scroll-mt-24">
-        <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
-          Which mental health screening tool should I use?
-        </h2>
-        <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
-          Start with the concern you want to explore. This table maps common concerns to
-          published screening instruments; it is not a diagnosis or a personalized clinical
-          recommendation. A healthcare professional may choose a different tool based on age,
-          history, safety, symptoms, and care setting.
-        </p>
-        <p className="mb-2 text-xs text-neutral-600 dark:text-neutral-400 sm:hidden">
-          Swipe horizontally to see what each tool covers and its evidence source.
-        </p>
         <div
-          role="region"
-          aria-label="Concern-to-screening-tool guide"
-          tabIndex={0}
-          className="overflow-x-auto rounded-xl border border-sand-200 dark:border-neutral-700 focus:outline-none focus:ring-2 focus:ring-sage-500"
+          role="alert"
+          className="mb-6 px-4 py-3 rounded-lg border border-crisis-200 bg-crisis-50 dark:border-crisis-800 dark:bg-crisis-950/30 text-sm text-crisis-800 dark:text-crisis-200"
         >
-          <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-            <caption className="sr-only">Common concerns and screening tools that may fit them</caption>
-            <thead className="bg-sand-50 dark:bg-night-800">
-              <tr>
-                <th scope="col" className="px-4 py-3 font-semibold text-neutral-900 dark:text-neutral-100">Concern</th>
-                <th scope="col" className="px-4 py-3 font-semibold text-neutral-900 dark:text-neutral-100">Start with</th>
-                <th scope="col" className="px-4 py-3 font-semibold text-neutral-900 dark:text-neutral-100">What it covers</th>
-                <th scope="col" className="px-4 py-3 font-semibold text-neutral-900 dark:text-neutral-100">Source</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-sand-200 dark:divide-neutral-700">
-              {TOOL_CHOOSER_ROWS.map((row) => (
-                <tr key={row.href} className="bg-white dark:bg-night-900 align-top">
-                  <td className="px-4 py-3 text-neutral-700 dark:text-neutral-300">{row.concern}</td>
-                  <td className="px-4 py-3">
-                    <Link href={row.href} className="font-semibold text-sage-700 dark:text-sage-400 hover:underline">
-                      {row.tool}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-3 text-neutral-700 dark:text-neutral-300">{row.detail}</td>
-                  <td className="px-4 py-3">
-                    <Link href={`/clinical-evidence#${row.evidence}`} className="text-sage-700 dark:text-sage-400 hover:underline">
-                      Evidence
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <strong>If you are in crisis:</strong> call or text{" "}
+          <strong>988</strong> (Suicide and Crisis Lifeline, United States), text{" "}
+          <strong>HOME to 741741</strong> (Crisis Text Line), or call SAMHSA at{" "}
+          <strong>1-800-662-4357</strong>. International:{" "}
+          <a
+            href="https://findahelpline.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline font-semibold"
+          >
+            findahelpline.com
+          </a>
+          .
+        </div>
+
+        <div
+          role="note"
+          className="mb-8 px-4 py-3 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30 text-sm text-amber-800 dark:text-amber-300"
+        >
+          <strong>Choose by page type:</strong> Published screeners offer a questionnaire.
+          Information-only pages explain an instrument but have no questionnaire or score.
+          Original educational self-checks support reflection and are not clinically validated.
+          No result is a diagnosis.
+        </div>
+
+        <section className="mb-10 prose-medical text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          <p>
+            MindCheck Tools currently lists {totalEntries} maintained screening,
+            instrument-information, and self-check pages, plus practical calculators,
+            worksheets, and coping-skill tools. Some instruments are information-only
+            because permission to offer their questionnaire online has not been established.
+          </p>
+          <p>
+            For source studies, validated populations, reported accuracy, and
+            licensing notes for the published instruments we document, see the{" "}
+            <Link href="/clinical-evidence" className="text-sage-700 dark:text-sage-400 hover:underline">
+              clinical evidence
+            </Link>{" "}
+            page. For how the site selects instruments, preserves scoring, and
+            handles your responses, see the{" "}
+            <Link href="/methodology" className="text-sage-700 dark:text-sage-400 hover:underline">
+              methodology
+            </Link>{" "}
+            page.
+          </p>
+        </section>
+      </div>
+
+      <section id="choose-a-tool" className="mb-12 scroll-mt-24">
+        <div className="max-w-3xl">
+          <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
+            Which mental health screening tool should I use?
+          </h2>
+          <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
+            Start with the concern you want to explore. This table maps common concerns to
+            published screening instruments; it is not a diagnosis or a personalized clinical
+            recommendation. A healthcare professional may choose a different tool based on age,
+            history, safety, symptoms, and care setting.
+          </p>
+        </div>
+        <div role="region" aria-label="Concern-to-screening-tool guide">
+        <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {TOOL_CHOOSER_ROWS.map((row) => (
+            <li
+              key={row.href}
+              className="flex flex-col rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-5"
+            >
+              <p className="text-sm font-medium text-neutral-800 dark:text-neutral-100 leading-relaxed mb-3">
+                {row.concern}
+              </p>
+              <div className="mt-auto">
+                <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">
+                  Start with
+                </p>
+                <p>
+                  <Link
+                    href={row.href}
+                    className="inline-flex min-h-[44px] items-center rounded-lg bg-sage-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sage-700 transition-colors"
+                  >
+                    {row.tool}
+                  </Link>
+                </p>
+              </div>
+              <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mt-3">
+                {row.detail}
+              </p>
+              <p className="text-sm mt-2">
+                <Link href={`/clinical-evidence#${row.evidence}`} className="text-sage-700 dark:text-sage-400 hover:underline">
+                  Evidence
+                </Link>
+              </p>
+            </li>
+          ))}
+        </ul>
         </div>
         <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
           Comparing related tools? See{" "}
@@ -336,35 +336,38 @@ export default function ScreeningToolsIndexPage() {
         </p>
       </section>
 
-      <nav aria-label="Categories" className="mb-10 rounded-xl border border-sand-200 dark:border-neutral-700 bg-sand-50 dark:bg-night-800 p-5">
-        <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100 mb-3">
+      <nav
+        aria-label="Categories"
+        className="mb-10 lg:sticky lg:top-16 lg:z-20 rounded-xl border border-sand-200 dark:border-neutral-700 bg-sand-50/95 dark:bg-night-800/95 backdrop-blur p-4"
+      >
+        <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100 mb-3 px-1">
           Jump to a category
         </h2>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+        <ul className="flex flex-wrap gap-2 text-sm">
           <li>
-            <a href="#choose-a-tool" className="text-sage-700 dark:text-sage-400 hover:underline">
+            <a href="#choose-a-tool" className="inline-flex min-h-[36px] items-center rounded-full border border-sage-300 dark:border-sage-700 bg-white dark:bg-night-900 px-3 py-1.5 text-sage-700 dark:text-sage-400 hover:bg-sage-50 dark:hover:bg-sage-950/30">
               Choose a screening tool
             </a>
           </li>
           {CATEGORIES.map((c) => (
             <li key={c.id}>
-              <a href={`#${c.id}`} className="text-sage-700 dark:text-sage-400 hover:underline">
+              <a href={`#${c.id}`} className="inline-flex min-h-[36px] items-center rounded-full border border-sage-300 dark:border-sage-700 bg-white dark:bg-night-900 px-3 py-1.5 text-sage-700 dark:text-sage-400 hover:bg-sage-50 dark:hover:bg-sage-950/30">
                 {c.title}
               </a>
             </li>
           ))}
           <li>
-            <a href="#clinical-guides" className="text-sage-700 dark:text-sage-400 hover:underline">
+            <a href="#clinical-guides" className="inline-flex min-h-[36px] items-center rounded-full border border-sage-300 dark:border-sage-700 bg-white dark:bg-night-900 px-3 py-1.5 text-sage-700 dark:text-sage-400 hover:bg-sage-50 dark:hover:bg-sage-950/30">
               Clinical guides and comparisons
             </a>
           </li>
           <li>
-            <a href="#recovery-tools" className="text-sage-700 dark:text-sage-400 hover:underline">
+            <a href="#recovery-tools" className="inline-flex min-h-[36px] items-center rounded-full border border-sage-300 dark:border-sage-700 bg-white dark:bg-night-900 px-3 py-1.5 text-sage-700 dark:text-sage-400 hover:bg-sage-50 dark:hover:bg-sage-950/30">
               Recovery calculators and practical tools
             </a>
           </li>
           <li>
-            <a href="#coping" className="text-sage-700 dark:text-sage-400 hover:underline">
+            <a href="#coping" className="inline-flex min-h-[36px] items-center rounded-full border border-sage-300 dark:border-sage-700 bg-white dark:bg-night-900 px-3 py-1.5 text-sage-700 dark:text-sage-400 hover:bg-sage-50 dark:hover:bg-sage-950/30">
               Coping and skills practice
             </a>
           </li>
@@ -377,19 +380,26 @@ export default function ScreeningToolsIndexPage() {
         intro: "Information only: these pages have no questionnaire or score.",
         tools: CATEGORIES.flatMap((cat) => cat.tools.filter((tool) => INFORMATION_ONLY_PATHS.has(tool.href))),
       }].map((cat) => (
-        <section key={cat.id} id={cat.id} className="mb-12 scroll-mt-24">
-          <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
-            {cat.title}
-          </h2>
-          <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5">
+        <section key={cat.id} id={cat.id} className="mb-12 scroll-mt-32">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+            <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+              {cat.title}
+            </h2>
+            {cat.tools.length > 0 && (
+              <span className="text-sm text-neutral-500 dark:text-neutral-400">
+                {cat.tools.length} {cat.tools.length === 1 ? "page" : "pages"}
+              </span>
+            )}
+          </div>
+          <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5 max-w-3xl">
             {cat.intro}
           </p>
           {cat.tools.length === 0 && <p className="mb-4"><a href="#restricted-instruments" className="text-sage-700 underline dark:text-sage-400">Read about restricted instruments below.</a></p>}
-          <ul className="space-y-4">
+          <ul className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {cat.tools.map((tool) => (
               <li
                 key={tool.href}
-                className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-5"
+                className="flex flex-col rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-5"
               >
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
                   <h3 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
@@ -409,22 +419,22 @@ export default function ScreeningToolsIndexPage() {
                 <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-3">
                   {tool.description}
                 </p>
-                <dl className="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-1 text-xs text-neutral-600 dark:text-neutral-400 mb-3">
-                  <div>
-                    <dt className="font-semibold text-neutral-700 dark:text-neutral-300">Population</dt>
+                <dl className="flex flex-wrap gap-2 mb-4">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-sand-50 dark:bg-night-800 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-300">
+                    <dt className="font-semibold">Population:</dt>
                     <dd>{tool.population}</dd>
                   </div>
-                  <div>
-                    <dt className="font-semibold text-neutral-700 dark:text-neutral-300">Length</dt>
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-sand-50 dark:bg-night-800 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-300">
+                    <dt className="font-semibold">Length:</dt>
                     <dd>{tool.items}</dd>
                   </div>
-                  <div>
-                    <dt className="font-semibold text-neutral-700 dark:text-neutral-300">Time</dt>
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-sand-50 dark:bg-night-800 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-300">
+                    <dt className="font-semibold">Time:</dt>
                     <dd>{tool.time}</dd>
                   </div>
                 </dl>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  <Link href={tool.href} className="text-sage-700 dark:text-sage-400 hover:underline font-medium">
+                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                  <Link href={tool.href} className="inline-flex min-h-[44px] items-center rounded-lg bg-sage-600 px-4 py-2 font-semibold text-white hover:bg-sage-700 transition-colors">
                     {INFORMATION_ONLY_PATHS.has(tool.href) ? "Read instrument information" : "Take the self-check"}
                   </Link>
                   {tool.scoreInterpHref && (
@@ -447,20 +457,20 @@ export default function ScreeningToolsIndexPage() {
         </section>
       ))}
 
-      <section id="clinical-guides" className="mb-12 scroll-mt-24">
+      <section id="clinical-guides" className="mb-12 scroll-mt-32">
         <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
           Clinical guides and comparisons
         </h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5">
+        <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5 max-w-3xl">
           Use these guides to choose an appropriate screener, understand how
           related instruments differ, and prepare to discuss a result with a
           healthcare professional.
         </p>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {CLINICAL_GUIDES.map((guide) => (
             <li
               key={guide.href}
-              className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-4"
+              className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-5"
             >
               <Link href={guide.href} className="text-sage-700 dark:text-sage-400 hover:underline font-semibold text-sm">
                 {guide.name}
@@ -473,18 +483,18 @@ export default function ScreeningToolsIndexPage() {
         </ul>
       </section>
 
-      <section id="recovery-tools" className="mb-12 scroll-mt-24">
+      <section id="recovery-tools" className="mb-12 scroll-mt-32">
         <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
           Recovery calculators and practical tools
         </h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5">
+        <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5 max-w-3xl">
           Browser-local planning calculators and source-linked recovery reference timelines, plus one household mental-load calculator. These are not screening instruments and do not produce a score against published clinical cutoffs.
         </p>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {PRACTICAL_TOOLS.map((t) => (
             <li
               key={t.href}
-              className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-4"
+              className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-5"
             >
               <Link href={t.href} className="text-sage-700 dark:text-sage-400 hover:underline font-semibold text-sm">
                 {t.name}
@@ -497,20 +507,20 @@ export default function ScreeningToolsIndexPage() {
         </ul>
       </section>
 
-      <section id="coping" className="mb-12 scroll-mt-24">
+      <section id="coping" className="mb-12 scroll-mt-32">
         <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
           Coping and skills practice
         </h2>
-        <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5">
+        <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5 max-w-3xl">
           Brief skills tools drawn from CBT, DBT, motivational interviewing,
           and relapse prevention literature. They are practice aids, not
           screeners and not therapy.
         </p>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {COPING_TOOLS.map((t) => (
             <li
               key={t.href}
-              className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-4"
+              className="rounded-xl border border-sand-200 dark:border-neutral-700 bg-white dark:bg-night-900 p-5"
             >
               <Link href={t.href} className="text-sage-700 dark:text-sage-400 hover:underline font-semibold text-sm">
                 {t.name}
@@ -523,7 +533,7 @@ export default function ScreeningToolsIndexPage() {
         </ul>
       </section>
 
-      <section className="mb-10 rounded-xl border border-sand-200 dark:border-neutral-700 bg-sand-50 dark:bg-night-800 p-5">
+      <section className="mb-10 rounded-xl border border-sand-200 dark:border-neutral-700 bg-sand-50 dark:bg-night-800 p-5 max-w-3xl">
         <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100 mb-2">
           About this index
         </h2>
