@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 
 const itemClass =
-  "flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-sage-50 hover:text-sage-800";
+  "flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-[#423950] hover:bg-[#eee6f7] hover:text-[#362450] dark:text-[#eee2fa] dark:hover:bg-[#443754]";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,12 +67,12 @@ export function Navbar() {
   return (
     <nav
       aria-label="Main navigation"
-      className={`no-print sticky top-0 z-50 border-b bg-sand-50/95 backdrop-blur-md ${hasScrolled ? "border-sand-200 shadow-md" : "border-sand-100"}`}
+      className={`no-print sticky top-0 z-50 border-b bg-[#fffcff]/95 backdrop-blur-md dark:bg-[#251e32]/95 ${hasScrolled ? "border-[#ddd3e8] shadow-sm dark:border-[#514762]" : "border-[#eee7f3] dark:border-[#514762]"}`}
     >
-      <div className="relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+      <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-10">
         <Link href="/" onClick={closeNavigation} aria-label="MindCheck Tools - Home" className="flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-lg">
           <Image src="/logo-mark.svg" alt="" width={32} height={32} unoptimized />
-          <span className="font-serif text-lg font-bold tracking-tight text-neutral-800">MindCheck</span>
+          <span className="text-lg font-bold tracking-[-0.04em] text-[#262036] dark:text-[#fff9ff]">MindCheck</span>
         </Link>
 
         <div className="ml-auto flex items-center gap-2 md:order-last md:ml-0">
@@ -92,7 +92,7 @@ export function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-neutral-700 hover:bg-sand-200 md:hidden"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[#d8cee9] text-[#403354] hover:bg-[#f0eaf8] dark:border-[#756685] dark:text-[#efe3ff] dark:hover:bg-[#443754] md:hidden"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d={menuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
@@ -103,7 +103,7 @@ export function Navbar() {
         <div
           ref={menuRef}
           id="primary-navigation"
-          className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-3.5rem)] flex-col gap-1 overflow-y-auto border-b border-sand-200 bg-sand-50 p-4 shadow-md md:static md:flex md:max-h-none md:flex-row md:items-center md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+          className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-3.5rem)] flex-col gap-1 overflow-y-auto border-b border-[#ddd3e8] bg-[#fffcff] p-4 shadow-md dark:border-[#514762] dark:bg-[#251e32] md:static md:flex md:max-h-none md:flex-row md:items-center md:overflow-visible md:border-0 md:bg-transparent md:p-0 dark:md:bg-transparent md:shadow-none`}
         >
           <Link href="/screening-tools" onClick={closeNavigation} className={itemClass}>Take a Screening</Link>
           <div ref={helpRef} className="relative">
@@ -123,7 +123,7 @@ export function Navbar() {
             <ul
               id="find-help-links"
               hidden={!helpOpen}
-              className="ml-3 border-l border-sand-200 pl-2 md:absolute md:left-0 md:top-full md:ml-0 md:w-48 md:rounded-lg md:border md:bg-white md:p-1 md:shadow-md"
+              className="ml-3 border-l border-sand-200 pl-2 md:absolute md:left-0 md:top-full md:ml-0 md:w-48 md:rounded-2xl md:border md:bg-[#fffcff] md:p-1 md:shadow-md dark:md:border-[#756685] dark:md:bg-[#251e32]"
             >
               <li><Link href="/therapists" onClick={closeNavigation} className={itemClass}>Therapists</Link></li>
               <li><Link href="/facilities" onClick={closeNavigation} className={itemClass}>Treatment Centers</Link></li>
