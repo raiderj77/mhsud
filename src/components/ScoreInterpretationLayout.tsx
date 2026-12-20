@@ -118,7 +118,7 @@ export function ScoreInterpretationLayout({
         <h2 className="font-serif text-heading font-bold text-neutral-900 dark:text-neutral-50 mb-4">
           {testAbbreviation} Score Ranges
         </h2>
-        <div role="region" aria-label={\`${testAbbreviation} score ranges\`} tabIndex={0} className="rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500">
+        <div role="region" aria-label={`${testAbbreviation} score ranges`} tabIndex={0} className="rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500">
         <div
           className="flex flex-col sm:flex-row gap-1 mb-4"
           role="img"
