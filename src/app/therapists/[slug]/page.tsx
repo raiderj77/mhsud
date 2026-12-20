@@ -36,9 +36,13 @@ export default async function TherapistPage({ params }: Props) {
     <article className="mx-auto w-full max-w-4xl px-4 py-8 text-neutral-900 dark:text-neutral-50">
       <TherapistBreadcrumbs name={provider.name} />
       <ProfilePresentation provider={provider} profile={overlay} share />
-      {!overlay && <Link href={`/therapists/claim?provider=${encodeURIComponent(provider.slug)}`} className="mt-4 inline-flex min-h-[44px] items-center underline">
-        Claim this listing
-      </Link>}
+      {!overlay && (
+        <section className="mt-6 rounded-2xl border border-neutral-400 bg-white p-4 dark:bg-neutral-900 sm:p-5">
+          <Link href={`/therapists/claim?provider=${encodeURIComponent(provider.slug)}`} className="inline-flex min-h-[44px] items-center rounded-lg border border-neutral-500 px-4 py-2 font-medium underline">
+            Claim this listing
+          </Link>
+        </section>
+      )}
     </article>
   );
 }

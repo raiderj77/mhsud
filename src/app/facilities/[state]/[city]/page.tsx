@@ -62,23 +62,36 @@ export default async function CityPage({ params }: Params) {
       <ul className="mt-6 space-y-3">
         {facilities.map((f) => (
           <li key={f.slug} className="rounded-lg border border-slate-300 p-4">
-            <Link className="text-lg font-semibold text-sage-800 underline" href={f.path}>
-              {f.name}
-            </Link>
-            <p className="mt-1 text-slate-700 dark:text-neutral-300 dark:print:!text-slate-700">
-              {f.street1}
-              {f.street2 ? `, ${f.street2}` : ""}, {f.city}, {f.state} {f.zip}
-            </p>
-            {f.phone && (
+            <div>
+              <Link className="text-lg font-semibold text-sage-800 underline" href={f.path}>
+                {f.name}
+              </Link>
               <p className="mt-1 text-slate-700 dark:text-neutral-300 dark:print:!text-slate-700">
-                Phone:{" "}
-                <a className="underline" href={`tel:${telDigits(f.phone)}`}>
-                  {f.phone}
-                </a>
+                {f.street1}
+                {f.street2 ? `, ${f.street2}` : ""}, {f.city}, {f.state} {f.zip}
               </p>
+            </div>
+            {(f.phone || f.website) && (
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-slate-200 pt-3 dark:border-neutral-700">
+                {f.phone && (
+                  <p className="text-slate-700 dark:text-neutral-300 dark:print:!text-slate-700">
+                    Phone:{" "}
+                    <a className="underline" href={`tel:${telDigits(f.phone)}`}>
+                      {f.phone}
+                    </a>
+                  </p>
+                )}
+                {f.website && (
+                  <p className="text-slate-700 dark:text-neutral-300 dark:print:!text-slate-700">
+                    <a className="underline" href={f.website} rel="noopener noreferrer">
+                      {f.website}
+                    </a>
+                  </p>
+                )}
+              </div>
             )}
             {f.settings.length > 0 && (
-              <p className="mt-1 text-sm text-slate-600 dark:text-neutral-400 dark:print:!text-slate-600">{f.settings.slice(0, 4).join(" · ")}</p>
+              <p className="mt-2 text-sm text-slate-600 dark:text-neutral-400 dark:print:!text-slate-600">{f.settings.slice(0, 4).join(" · ")}</p>
             )}
             {f.license && (
               <p className="mt-1 text-sm text-slate-600 dark:text-neutral-400 dark:print:!text-slate-600">
