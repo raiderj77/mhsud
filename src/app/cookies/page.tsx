@@ -37,22 +37,41 @@ export default function CookiePolicyPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Cookie Policy", url: `${SITE_URL}/cookies` }])) }} />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <header className="mb-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+        <header className="mb-10 border-b border-neutral-200 dark:border-neutral-800 pb-8">
           <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-3">Cookie Policy</h1>
           <p className="text-sm text-neutral-500 dark:text-neutral-400">Last updated: November 21, 2026 (theme preference correction)</p>
         </header>
 
+        <div className="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:items-start">
+          <nav aria-label="On this page" className="mb-8 lg:mb-0">
+            <div className="lg:sticky lg:top-24 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5">
+              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">On this page</p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed">
+              <li><a href="#what-are-cookies" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">What are cookies?</a></li>
+              <li><a href="#how-we-use-cookies" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">How we use cookies</a></li>
+              <li><a href="#cookies-we-use" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Cookies we use</a></li>
+              <li><a href="#managing-your-preferences" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Managing your preferences</a></li>
+              <li><a href="#google-analytics-and-advertising" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Google Analytics and advertising</a></li>
+              <li><a href="#cookie-free-aggregate-measurement" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Cookie-free aggregate measurement</a></li>
+              <li><a href="#your-rights" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Your rights</a></li>
+              <li><a href="#changes-to-this-policy" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Changes to this policy</a></li>
+              <li><a href="#contact" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Contact</a></li>
+              </ul>
+            </div>
+          </nav>
+
+
         <div className="prose-mh space-y-8">
-          <section>
-            <h2>What are cookies?</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="what-are-cookies">What are cookies?</h2>
             <p>
               Cookies are small text files placed on your device by websites you visit. They can remember preferences or help measure site use. Some cookies are &quot;first-party&quot; (set by the site you&apos;re visiting) and some are &quot;third-party&quot; (set by other services). MindCheck Tools does not display ads or load advertising networks.
             </p>
           </section>
 
-          <section>
-            <h2>How we use cookies</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="how-we-use-cookies">How we use cookies</h2>
             <p>
               MindCheck Tools uses a minimal number of cookies. <strong>The application does not use cookies to store or read screening responses.</strong> Questionnaire scoring happens in client-side JavaScript, and answers and scores are not intentionally sent to MindCheck Tools. Ordinary page requests can still create hosting records.
             </p>
@@ -68,8 +87,8 @@ export default function CookiePolicyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Cookies we use</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="cookies-we-use">Cookies we use</h2>
             <div className="not-prose space-y-6">
               {COOKIE_TABLE.map((cat) => (
                 <div key={cat.category}>
@@ -111,8 +130,8 @@ export default function CookiePolicyPage() {
             </div>
           </section>
 
-          <section id="browser-controls">
-            <h2>Managing your preferences</h2>
+          <section id="browser-controls" className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="managing-your-preferences">Managing your preferences</h2>
             <p>
               You can clear cookies and local storage through your browser settings. Each persistent local tool also provides an appropriate reset or delete control.
             </p>
@@ -121,13 +140,13 @@ export default function CookiePolicyPage() {
             </div>
           </section>
 
-          <section>
-            <h2>Google Analytics and advertising</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="google-analytics-and-advertising">Google Analytics and advertising</h2>
             <p>MindCheck Tools does not use Google Analytics, Google Consent Mode, or display advertising. There is no analytics or advertising consent cookie.</p>
           </section>
 
-          <section>
-            <h2>Cookie-free aggregate measurement</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="cookie-free-aggregate-measurement">Cookie-free aggregate measurement</h2>
             <p>
               When enabled for the production project, Vercel Web Analytics counts aggregate visitors and page views without setting cookies. The application permits it only on a fixed allowlist of topic-neutral trust, policy, professional, and commercial pages. Assessment, result, crisis, condition-specific, blog-detail, and interactive-tool routes are excluded.
             </p>
@@ -136,8 +155,8 @@ export default function CookiePolicyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Your rights</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="your-rights">Your rights</h2>
             <p>
               <strong>If you are in the European Economic Area (EEA) or United Kingdom:</strong> MindCheck Tools does not place Google Analytics or advertising cookies. Applicable privacy rights and ordinary hosting disclosures are described in the Privacy Policy.
             </p>
@@ -149,19 +168,20 @@ export default function CookiePolicyPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Changes to this policy</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="changes-to-this-policy">Changes to this policy</h2>
             <p>
               We will update this policy when cookie or storage practices change. MindCheck Tools does not use Google Analytics or display advertising. The &quot;Last updated&quot; date reflects the most recent revision.
             </p>
           </section>
 
-          <section>
-            <h2>Contact</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="contact">Contact</h2>
             <p>
               Questions about our cookie practices? Email us at <strong>privacy@mindchecktools.com</strong>.
             </p>
           </section>
+        </div>
         </div>
       </div>
     </>
