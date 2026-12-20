@@ -642,34 +642,34 @@ export default function HomePage() {
 
       {/* A quiet, task-first homepage. The artwork is decorative, not an interface. */}
       <section className="mx-auto max-w-7xl px-4 pb-8 pt-4 sm:px-6 sm:pt-7 lg:px-10" aria-label="Start with MindCheck Tools">
-        <div className="relative isolate overflow-hidden rounded-[1.75rem] border border-[#433752] bg-[#211b2b] text-[#fff9ff]">
+        <div className="relative isolate overflow-hidden rounded-[1.75rem] border border-[#e3d7c9] bg-[#fff8ed] text-[#252139]">
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 overflow-hidden sm:h-52 lg:inset-0 lg:h-auto" aria-hidden="true">
-            <Image src="/images/mindcheck-coastal-hero.webp" alt="" fill sizes="(max-width: 1280px) 100vw, 1200px" className="object-cover object-[78%_63%]" priority />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,#211b2b_0%,rgba(33,27,43,0.35)_44%,transparent_78%)] lg:bg-[linear-gradient(90deg,#211b2b_0%,#211b2b_37%,rgba(33,27,43,0.93)_52%,rgba(33,27,43,0.18)_77%,transparent_100%)]" />
+            <Image src="/images/mindcheck-daylight.webp" alt="" fill sizes="(max-width: 1280px) 100vw, 1200px" className="origin-right scale-[1.14] object-cover object-[87%_43%] lg:scale-100 lg:object-right" priority />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,#fff8ed_0%,rgba(255,248,237,0.8)_19%,transparent_56%)] lg:bg-[linear-gradient(90deg,#fff8ed_0%,#fff8ed_40%,rgba(255,248,237,0.94)_53%,rgba(255,248,237,0.12)_72%,transparent_100%)]" />
           </div>
-          <div className="relative min-w-0 px-5 pb-36 pt-8 sm:px-9 sm:pb-44 sm:pt-10 lg:max-w-[60%] lg:px-12 lg:py-16">
-            <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.13em] text-[#eadcf6]">
-              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#e1b7ee]" />
+          <div className="relative min-w-0 px-5 pb-36 pt-8 sm:px-9 sm:pb-44 sm:pt-10 lg:max-w-[56%] lg:px-12 lg:py-16">
+            <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.13em] text-[#574155]">
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#a65a40]" />
               Mental health and recovery
             </p>
             <h1 className="max-w-xl text-[2.45rem] font-bold leading-[1.02] tracking-[-0.055em] sm:text-6xl xl:text-7xl">
               A place to<br className="hidden sm:block" /> check in
             </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#eee5f1] sm:text-lg">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#4f4050] sm:text-lg">
               Free mental health and substance use self-checks, recovery tools, and places to find support. No account needed.
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5 sm:gap-3">
-              <Link href="/screening-tools#choose-a-tool" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#f4e6fc] px-4 py-2 text-sm font-bold text-[#281e3c] hover:bg-white sm:px-6">
+              <Link href="/screening-tools#choose-a-tool" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#263d35] px-4 py-2 text-sm font-bold text-white hover:bg-[#172d24] sm:px-6">
                 Find a self-check <span aria-hidden="true">&rarr;</span>
               </Link>
-              <Link href="/therapists" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#bbaacb] bg-[#2b2137] px-4 py-2 text-sm font-bold text-[#fff1ff] hover:bg-[#483553] sm:px-6">
+              <Link href="/therapists" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#9b867c] bg-[#fffaf3] px-4 py-2 text-sm font-bold text-[#3d303d] hover:bg-[#f3e4d3] sm:px-6">
                 Find a California therapist
               </Link>
-              <Link href="/facilities" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#bbaacb] bg-[#2b2137] px-4 py-2 text-sm font-bold text-[#fff1ff] hover:bg-[#483553] sm:px-6">
+              <Link href="/facilities" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#9b867c] bg-[#fffaf3] px-4 py-2 text-sm font-bold text-[#3d303d] hover:bg-[#f3e4d3] sm:px-6">
                 Find U.S. substance use treatment
               </Link>
             </div>
-            <p className="mt-4 text-sm font-medium text-[#eadcf6]">Screening is not a diagnosis.</p>
+            <p className="mt-4 text-sm font-medium text-[#574155]">Screening is not a diagnosis.</p>
           </div>
 
         </div>
