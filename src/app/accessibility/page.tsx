@@ -18,15 +18,33 @@ export default function AccessibilityPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Accessibility Statement", url: `${SITE_URL}/accessibility` }])) }} />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <header className="mb-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+        <header className="mb-10 border-b border-neutral-200 dark:border-neutral-800 pb-8">
           <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-3">Accessibility Statement</h1>
           <p className="text-sm text-neutral-500 dark:text-neutral-400">Last updated: August 30, 2026</p>
         </header>
 
+        <div className="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:items-start">
+          <nav aria-label="On this page" className="mb-8 lg:mb-0">
+            <div className="lg:sticky lg:top-24 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5">
+              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">On this page</p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed">
+              <li><a href="#our-commitment" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Our commitment</a></li>
+              <li><a href="#standards-we-follow" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Standards we follow</a></li>
+              <li><a href="#what-we-ve-done" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">What we&apos;ve done</a></li>
+              <li><a href="#known-limitations" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Known limitations</a></li>
+              <li><a href="#assistive-technology-compatibility" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Assistive technology compatibility</a></li>
+              <li><a href="#feedback-and-contact" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Feedback and contact</a></li>
+              <li><a href="#ongoing-efforts" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Ongoing efforts</a></li>
+              <li><a href="#formal-complaints" className="text-neutral-600 dark:text-neutral-300 hover:text-sage-700 dark:hover:text-sage-400 hover:underline">Formal complaints</a></li>
+              </ul>
+            </div>
+          </nav>
+
+
         <div className="prose-mh space-y-8">
-          <section>
-            <h2>Our commitment</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="our-commitment">Our commitment</h2>
             <p>
               MindCheck Tools is committed to making our mental health self-check tools accessible to everyone, including people with disabilities. We believe that mental health screening should be available to all people regardless of ability, and we work to ensure our site meets recognized accessibility standards.
             </p>
@@ -35,15 +53,15 @@ export default function AccessibilityPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Standards we follow</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="standards-we-follow">Standards we follow</h2>
             <p>
               We aim to conform to the <strong>Web Content Accessibility Guidelines (WCAG) 2.2 Level AA</strong> standard. WCAG is developed by the World Wide Web Consortium (W3C). This is an ongoing target, not a claim that every page has completed manual conformance testing.
             </p>
           </section>
 
-          <section>
-            <h2>What we&apos;ve done</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="what-we-ve-done">What we&apos;ve done</h2>
             <p>
               We have taken the following steps to support accessibility across our site:
             </p>
@@ -79,8 +97,8 @@ export default function AccessibilityPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Known limitations</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="known-limitations">Known limitations</h2>
             <p>
               While we strive for full accessibility, we are aware of the following limitations:
             </p>
@@ -95,8 +113,8 @@ export default function AccessibilityPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Assistive technology compatibility</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="assistive-technology-compatibility">Assistive technology compatibility</h2>
             <p>
               Our site is designed to work with common assistive technologies including:
             </p>
@@ -105,8 +123,8 @@ export default function AccessibilityPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Feedback and contact</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="feedback-and-contact">Feedback and contact</h2>
             <p>
               We take accessibility seriously and want to hear from you if you encounter any barriers while using our site. If you have difficulty accessing any part of MindCheck Tools, or if you have suggestions for improvement, please contact us:
             </p>
@@ -118,8 +136,8 @@ export default function AccessibilityPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Ongoing efforts</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="ongoing-efforts">Ongoing efforts</h2>
             <p>
               Accessibility is not a one-time project, it is an ongoing practice. We are committed to:
             </p>
@@ -128,12 +146,13 @@ export default function AccessibilityPage() {
             </p>
           </section>
 
-          <section>
-            <h2>Formal complaints</h2>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
+            <h2 id="formal-complaints">Formal complaints</h2>
             <p>
               If you believe that MindCheck Tools has not adequately addressed an accessibility concern, you have the right to file a complaint with the appropriate regulatory body in your jurisdiction. In the United States, you may contact the Department of Justice, Civil Rights Division, at <strong>ada.gov</strong>. In the European Union, you may contact your national equality body or ombudsman.
             </p>
           </section>
+        </div>
         </div>
       </div>
     </>

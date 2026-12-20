@@ -25,7 +25,7 @@ export default function ContactPage() {
       />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <header className="mb-10">
+        <header className="mb-10 border-b border-neutral-200 dark:border-neutral-800 pb-8">
           <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-4">
             Contact Us
           </h1>
@@ -35,7 +35,7 @@ export default function ContactPage() {
         </header>
 
         <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8">
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2>Get In Touch</h2>
             <div className="not-prose grid gap-4 sm:grid-cols-2">
               <div className="p-5 card">
@@ -83,14 +83,14 @@ export default function ContactPage() {
             </div>
           </section>
 
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2>Response Time</h2>
             <p>
               We aim to respond to all emails within <strong>48 hours</strong>. For urgent mental health concerns, please contact the resources below, they are available 24/7.
             </p>
           </section>
 
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2>Crisis Resources</h2>
             <p>
               If you or someone you know is in crisis, please reach out to these free, confidential services:
@@ -111,7 +111,7 @@ export default function ContactPage() {
             </div>
           </section>
 
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2>Frequently Asked Questions</h2>
             <div className="not-prose space-y-4">
               <div className="p-4 card">
@@ -129,7 +129,7 @@ export default function ContactPage() {
             </div>
           </section>
 
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2>Before You Contact Us</h2>
             <ul>
               <li>Check our <Link href="/about" className="text-sage-600 dark:text-sage-400 hover:underline">About page</Link> for information about how our tools work</li>

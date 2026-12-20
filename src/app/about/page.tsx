@@ -51,7 +51,7 @@ export default function AboutPage() {
       />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <header className="mb-10">
+        <header className="mb-10 border-b border-neutral-200 dark:border-neutral-800 pb-8">
           <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-4">
             About MindCheck Tools
           </h1>
@@ -65,7 +65,7 @@ export default function AboutPage() {
         </header>
 
         <div className="prose-mh space-y-8">
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2>What the site provides</h2>
             <p>
               MindCheck Tools makes established mental health and substance use
@@ -82,7 +82,7 @@ export default function AboutPage() {
             </p>
           </section>
 
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2>Named clinical review</h2>
             <p>
               Maintained screening pages and score guides are reviewed by{" "}
@@ -102,7 +102,7 @@ export default function AboutPage() {
             </p>
           </section>
 
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2>Editorial and evidence standards</h2>
             <p>
               Validated screening pages trace their questions, scoring, and
@@ -124,7 +124,7 @@ export default function AboutPage() {
             </ul>
           </section>
 
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2>Privacy and corrections</h2>
             <p>
               Screening answers are processed in the browser. Some worksheets
@@ -140,7 +140,7 @@ export default function AboutPage() {
             </p>
           </section>
 
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <h2>For product and implementation teams</h2>
             <p>
               MindCheck Tools publishes free resources for digital-health and
@@ -166,7 +166,7 @@ export default function AboutPage() {
             </ul>
           </section>
 
-          <section>
+          <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
             <NewsletterSignup />
           </section>
 
