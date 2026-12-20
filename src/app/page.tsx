@@ -657,8 +657,11 @@ export default function HomePage() {
               <Link href="/screening-tools#choose-a-tool" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#362450] px-4 py-2 text-sm font-bold text-white hover:bg-[#493167] dark:bg-[#e5d6fc] dark:text-[#281e3c] dark:hover:bg-white sm:px-6">
                 Find a self-check <span aria-hidden="true">&rarr;</span>
               </Link>
-              <Link href="#visitor-needs" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#9d8bb6] bg-white/60 px-4 py-2 text-sm font-bold text-[#362450] hover:bg-white dark:border-[#ac99c4] dark:bg-transparent dark:text-[#f1e7ff] dark:hover:bg-[#392f4d] sm:px-6">
-                Find help
+              <Link href="/therapists" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#9d8bb6] bg-white/60 px-4 py-2 text-sm font-bold text-[#362450] hover:bg-white dark:border-[#ac99c4] dark:bg-transparent dark:text-[#f1e7ff] dark:hover:bg-[#392f4d] sm:px-6">
+                Find a California therapist
+              </Link>
+              <Link href="/facilities" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#9d8bb6] bg-white/60 px-4 py-2 text-sm font-bold text-[#362450] hover:bg-white dark:border-[#ac99c4] dark:bg-transparent dark:text-[#f1e7ff] dark:hover:bg-[#392f4d] sm:px-6">
+                Find U.S. substance use treatment
               </Link>
             </div>
             <p className="mt-4 text-sm font-medium text-[#51436d] dark:text-[#e2d4ff]">Screening is not a diagnosis.</p>
@@ -676,6 +679,15 @@ export default function HomePage() {
           </div>
         </div>
 
+        <aside className="mt-5 grid gap-2 border-y border-[#d8cee9] px-1 py-4 text-sm leading-relaxed text-[#433952] dark:border-[#514762] dark:text-[#ded2ee] lg:grid-cols-[1fr_0.7fr] lg:gap-6">
+          <p>Screening answers and scores are processed in your browser and are not intentionally sent to MindCheck Tools. Each tool explains any optional saving on your device.</p>
+          <p>Screening content is reviewed within the stated credential scope by{" "}
+            <Link href="/about/jason-ramirez" className="font-semibold underline underline-offset-2">{SITE_AUTHOR.name}, {SITE_AUTHOR.credential}</Link>.
+          </p>
+        </aside>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-10" aria-labelledby="home-start-heading">
         <div id="visitor-needs" className="mt-6 scroll-mt-24" aria-labelledby="home-start-heading">
           <h2 id="home-start-heading" className="mb-3 text-xl font-bold tracking-tight text-[#211d32] dark:text-[#fff9ff] sm:text-2xl">Where would you like to start?</h2>
           <div className="grid gap-3 lg:grid-cols-3">
@@ -702,12 +714,6 @@ export default function HomePage() {
             </article>
           </div>
         </div>
-        <aside className="mt-5 grid gap-2 border-y border-[#d8cee9] px-1 py-4 text-sm leading-relaxed text-[#433952] dark:border-[#514762] dark:text-[#ded2ee] lg:grid-cols-[1fr_0.7fr] lg:gap-6">
-          <p>Screening answers and scores are processed in your browser and are not intentionally sent to MindCheck Tools. Each tool explains any optional saving on your device.</p>
-          <p>Screening content is reviewed within the stated credential scope by{" "}
-            <Link href="/about/jason-ramirez" className="font-semibold underline underline-offset-2">{SITE_AUTHOR.name}, {SITE_AUTHOR.credential}</Link>.
-          </p>
-        </aside>
       </section>
 
       <ToolGrid

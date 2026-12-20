@@ -405,11 +405,11 @@ export default function WhatIsTheAuditTestPage() {
               items={[
                 <>
                   Saunders JB, Aasland OG, Babor TF, de la Fuente JR, Grant M. Development of the Alcohol Use Disorders Identification Test (AUDIT): WHO collaborative project on early detection of persons with harmful alcohol consumption. <em>Addiction.</em> 1993;88(6):791-804.{" "}
-                  <a href="https://pubmed.ncbi.nlm.nih.gov/8329970/" target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>https://pubmed.ncbi.nlm.nih.gov/8329970/</a>
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/8329970/" target="_blank" rel="noopener noreferrer" className={LINK_CLASS + " [overflow-wrap:anywhere]"}>https://pubmed.ncbi.nlm.nih.gov/8329970/</a>
                 </>,
                 <>
                   World Health Organization. AUDIT: The Alcohol Use Disorders Identification Test, Guidelines for Use in Primary Care.{" "}
-                  <a href="https://www.who.int/publications/i/item/WHO-MSD-MSB-01.6a" target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>https://www.who.int/publications/i/item/WHO-MSD-MSB-01.6a</a>
+                  <a href="https://www.who.int/publications/i/item/WHO-MSD-MSB-01.6a" target="_blank" rel="noopener noreferrer" className={LINK_CLASS + " [overflow-wrap:anywhere]"}>https://www.who.int/publications/i/item/WHO-MSD-MSB-01.6a</a>
                 </>,
               ]}
             />
