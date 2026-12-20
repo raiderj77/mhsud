@@ -225,7 +225,10 @@ export default function CrisisResourcesPage() {
         </div>
 
         {/* US crisis support quick actions */}
-        <section aria-label="U.S. crisis support" className="bg-white dark:bg-night-800 border-2 border-crisis-500 dark:border-crisis-700 rounded-2xl p-3 sm:p-6 mb-8 sm:mb-10">
+        <section aria-labelledby="us-crisis-support-heading" className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-white dark:bg-night-800 border-2 border-crisis-500 dark:border-crisis-700 rounded-2xl p-3 sm:p-6 mb-8 sm:mb-10">
+          <h2 id="us-crisis-support-heading" className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">
+            U.S. crisis support
+          </h2>
           <div className="flex flex-wrap gap-2 text-crisis-700 dark:text-crisis-400" role="group" aria-label="988 Suicide and Crisis Lifeline contact options">
             {LIFELINE_QUICK_ACTIONS.map((action) => (
               <a
