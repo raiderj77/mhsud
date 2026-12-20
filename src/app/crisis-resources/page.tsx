@@ -188,6 +188,8 @@ const INTL_RESOURCES = [
   },
 ];
 
+const LIFELINE_QUICK_ACTIONS = (US_RESOURCES[0]?.actions ?? []).filter((action) => !action.external);
+
 const RESOURCE_ACTION_CLASS =
   "inline-flex min-h-[44px] items-center rounded-lg border border-current/30 px-3 py-2 text-sm font-semibold underline decoration-current/40 underline-offset-2 transition-colors hover:bg-white/60 dark:hover:bg-black/20";
 
@@ -196,9 +198,9 @@ export default function CrisisResourcesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Crisis Resources", url: `${SITE_URL}/crisis-resources` }])) }} />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <header className="mb-10">
-          <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-4">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-2 pb-10 sm:py-16">
+        <header className="mb-2 sm:mb-10">
+          <h1 className="font-serif text-display font-bold text-neutral-900 dark:text-neutral-50 mb-2 sm:mb-4">
             Crisis Resources
           </h1>
           <p className="text-lg text-neutral-500 dark:text-neutral-400 leading-relaxed">
@@ -207,7 +209,7 @@ export default function CrisisResourcesPage() {
         </header>
 
         {/* Immediate danger callout */}
-        <div className="bg-crisis-50 dark:bg-crisis-950/30 border-2 border-crisis-300 dark:border-crisis-800 rounded-2xl p-6 sm:p-8 mb-10">
+        <div className="bg-crisis-50 dark:bg-crisis-950/30 border-2 border-crisis-300 dark:border-crisis-800 rounded-2xl p-3 sm:p-8 mb-3 sm:mb-6">
           <div className="flex gap-3 items-start">
             <span className="text-2xl">🚨</span>
             <div>
@@ -222,13 +224,32 @@ export default function CrisisResourcesPage() {
           </div>
         </div>
 
+        {/* US crisis support quick actions */}
+        <section aria-labelledby="us-crisis-support-heading" className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-white dark:bg-night-800 border-2 border-crisis-500 dark:border-crisis-700 rounded-2xl p-3 sm:p-6 mb-8 sm:mb-10">
+          <h2 id="us-crisis-support-heading" className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">
+            U.S. crisis support
+          </h2>
+          <div className="flex flex-wrap gap-2 text-crisis-700 dark:text-crisis-400" role="group" aria-label="988 Suicide and Crisis Lifeline contact options">
+            {LIFELINE_QUICK_ACTIONS.map((action) => (
+              <a
+                key={action.label}
+                href={action.href}
+                className={RESOURCE_ACTION_CLASS}
+                aria-label={action.ariaLabel}
+              >
+                {action.label}
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* US Resources */}
         <section className="mb-12">
           <h2 className="font-serif text-heading font-bold text-neutral-900 dark:text-neutral-50 mb-6">
             United States
           </h2>
           <div className="space-y-3">
-            {US_RESOURCES.map((r) => (
+            {US_RESOURCES.map((r, resourceIndex) => (
               <div key={r.name} className={`rounded-xl border-2 p-5 ${r.color}`}>
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
                   <h3 className={`font-semibold ${r.accent}`}>{r.name}</h3>
@@ -237,7 +258,7 @@ export default function CrisisResourcesPage() {
                 <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">{r.detail}</p>
                 <span className="inline-block mt-2 text-xs text-neutral-500 dark:text-neutral-400">{r.hours}</span>
                 <div className={`mt-3 flex flex-wrap gap-2 ${r.accent}`} role="group" aria-label={`${r.name} contact options`}>
-                  {r.actions.map((action) => (
+                  {(resourceIndex === 0 ? r.actions.filter((action) => action.external) : r.actions).map((action) => (
                     <a
                       key={action.label}
                       href={action.href}
