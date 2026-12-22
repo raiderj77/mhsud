@@ -11,6 +11,7 @@ import {
   PRIVATE_SHARE_NOTICE,
   sharePrivateToolLink,
 } from "@/lib/privateToolSharing";
+import { printSensitiveResults } from "@/lib/sensitivePrinting";
 
 
 // ── Data ────────────────────────────────────────────────────────────────
@@ -112,7 +113,7 @@ export function MoneySavedClient({ faqData }: Props) {
     document.body.scrollTop = 0;
   }
 
-  const handlePrint = useCallback(() => window.print(), []);
+  const handlePrint = useCallback(() => printSensitiveResults(), []);
 
   const handleShare = useCallback(async (mode: "share" | "copy") => {
     const outcome = await sharePrivateToolLink({

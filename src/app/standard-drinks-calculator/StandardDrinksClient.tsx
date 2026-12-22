@@ -10,6 +10,7 @@ import {
   PRIVATE_SHARE_NOTICE,
   sharePrivateToolLink,
 } from "@/lib/privateToolSharing";
+import { printSensitiveResults } from "@/lib/sensitivePrinting";
 
 // ── Data ────────────────────────────────────────────────────────────────
 
@@ -86,7 +87,7 @@ export function StandardDrinksClient({ faqData }: Props) {
   const filteredPresets = activeCategory ? PRESETS.filter((p) => p.category === activeCategory) : PRESETS;
   const maxDrinks = Math.max(...PRESETS.map((p) => p.drinks));
 
-  const handlePrint = useCallback(() => window.print(), []);
+  const handlePrint = useCallback(() => printSensitiveResults(), []);
 
   const handleShare = useCallback(async (mode: "share" | "copy") => {
     const outcome = await sharePrivateToolLink({

@@ -8,6 +8,7 @@ import { ToolReviewerBio } from "@/components/ToolReviewerBio";
 import { ReflectionPrompts } from "@/components/ReflectionPrompts";
 import { ReflectionSummary } from "@/components/ReflectionSummary";
 import { REFLECTION_PROMPTS } from "@/lib/reflectionPrompts";
+import { printSensitiveResults } from "@/lib/sensitivePrinting";
 
 
 const QUESTIONS = [
@@ -213,7 +214,7 @@ export function WorkStressClient({ faqData }: Props) {
             <button onClick={handleReset} className="btn-primary flex-1 text-base py-4">Start Over</button>
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={() => printSensitiveResults()}
               className="btn-secondary px-5 py-4"
               title="Print your work stress results"
             >
