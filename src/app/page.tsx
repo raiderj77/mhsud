@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { createMetadata, breadcrumbJsonLd, faqJsonLd, SITE_URL } from "@/lib/metadata";
 import { ToolGrid } from "@/components/ToolGrid";
@@ -641,7 +642,7 @@ export default function HomePage() {
 
       {/* A quiet, task-first homepage. The artwork is decorative, not an interface. */}
       <section className="mx-auto max-w-7xl px-4 pb-8 pt-4 sm:px-6 sm:pt-7 lg:px-10" aria-label="Start with MindCheck Tools">
-        <div className="overflow-hidden rounded-[1.75rem] border border-[#d9d0ec] bg-[#f0eaf8] text-[#211d32] dark:border-[#514762] dark:bg-[#262136] dark:text-[#fff9ff] lg:grid lg:grid-cols-[1.12fr_0.88fr]">
+        <div className="overflow-hidden rounded-[1.75rem] border border-[#e2d9c7] bg-[#fffaf2] text-[#211d32] dark:border-[#514762] dark:bg-[#262136] dark:text-[#fff9ff] lg:grid lg:grid-cols-[1.12fr_0.88fr]">
           <div className="min-w-0 px-5 pb-5 pt-7 sm:px-9 sm:py-10 lg:px-12 lg:py-14">
             <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.13em] text-[#51436d] dark:text-[#e2d4ff]">
               <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#7756a7] dark:bg-[#c7aeff]" />
@@ -666,16 +667,16 @@ export default function HomePage() {
             </div>
             <p className="mt-4 text-sm font-medium text-[#51436d] dark:text-[#e2d4ff]">Screening is not a diagnosis.</p>
           </div>
-          <div className="relative min-h-[7rem] overflow-hidden bg-[#ded0f6] dark:bg-[#594775] sm:min-h-[10rem] lg:min-h-0" aria-hidden="true">
-            <svg viewBox="0 0 480 420" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" focusable="false" fill="none">
-              <path fill="#DED0F6" d="M0 0h480v420H0z" />
-              <circle cx="353" cy="117" r="48" fill="#FFE3B6" />
-              <path d="M0 420V289l81-78 70 48 89-103 105 110 63-53 72 44v163Z" fill="#C1AFE0" />
-              <path d="M0 420V323c76-47 148-40 204-4 74 47 162 57 276-13v114Z" fill="#F5E6D9" />
-              <path d="M0 420v-54c102-73 161-16 237-4 78 12 149-13 243-59v117Z" fill="#9177B3" />
-              <path d="M-6 389c104-67 155-23 231-12 89 13 171-18 263-64M-6 406c104-67 155-23 231-12 89 13 171-18 263-64" stroke="#EEE3FC" strokeWidth="1.4" />
-              <path d="M41 189c53-67 132-92 203-77M49 173c52-64 123-87 186-79" stroke="#574475" strokeOpacity=".5" strokeWidth="1.2" />
-            </svg>
+          {/* Documentary photo by John Bogna: https://unsplash.com/photos/b6Ny1ok2dN4
+              Unsplash License: https://unsplash.com/license. Self-hosted and resized for the homepage. */}
+          <div className="relative min-h-[7rem] overflow-hidden bg-[#e8dfcc] dark:bg-[#3d3a34] sm:min-h-[10rem] lg:min-h-0" aria-hidden="true">
+            <Image
+              src="/images/mindcheck-sunlit-park.webp"
+              alt=""
+              fill
+              sizes="(min-width: 1280px) 530px, (min-width: 1024px) 42vw, 100vw"
+              className="object-cover object-[45%_50%]"
+            />
           </div>
         </div>
 
