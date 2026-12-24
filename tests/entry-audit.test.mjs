@@ -25,3 +25,22 @@ test("audit origin requires exact parsed equality and rejects lookalike URLs", (
   for (const origin of ["https://mindchecktools.com", "http://localhost:3000", "http://localhost:3100", "http://127.0.0.1:3100"]) assert.equal(isAllowedAuditOrigin(origin), true);
   for (const origin of ["https://mindchecktools.com.example.org", "https://example.org/https://mindchecktools.com", "https://mindchecktools.com@example.org", "https://mindchecktools.com?fixture=true", "https://mindchecktools.com#fixture", "http://localhost:3100/path", "not a URL"]) assert.equal(isAllowedAuditOrigin(origin), false);
 });
+
+test("entry audit detects tags in inert template markup and case-insensitive metadata", () => {
+  const fixtures = [
+    [html.replace("</body>", '<template><script src="https://www.googletagmanager.com/gtag/js"></script></template></body>'), "no-ad-or-google-tags"],
+    [html.replace("</head>", '<meta name="ROBOTS" content="noindex"></head>'), "index-policy"],
+    [html.replace("</body>", '<script data-sdkn="@vercel/analytics/next"></script></body>'), "no-aggregate-tag"],
+    [html.replace("</body>", '<ins class="x adsbygoogle y"></ins></body>'), "no-ad-or-google-tags"]
+  ];
+  for (const [markup, check] of fixtures) {
+    const result = auditHtml(url, 200, markup, options);
+    assert.equal(result.pass, false, check);
+    assert.equal(result.checks.find(row => row.name === check)?.ok, false, check);
+  }
+});
+
+test("entry audit preserves local link discovery and excludes result/API/external links", () => {
+  const markup = html.replace("</body>", '<a href="/about?from=test&amp;fixture=1#section">About</a><a href="/result/demo">Result</a><a href="/api/demo">API</a><a href="https://example.com/">Other</a></body>');
+  assert.deepEqual(auditHtml(url, 200, markup, options).links, ["https://mindchecktools.com/about"]);
+});

@@ -1,35 +1,49 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { load } from "cheerio";
+import { parseAuditHtml, parseAuditFragment, serialize, elements, inside, attr, attrEquals, textContent, readSitemapLocations } from "../scripts/lib/audit-html.mjs";
 
-test("cheerio parses consecutive low surrogates without throwing", () => {
+test("the audit HTML parser handles consecutive low surrogates without throwing", () => {
   // GHSA-wp8c-jm64-5g84: parse5 before 8.1.1 throws an uncaught RangeError.
-  assert.doesNotThrow(() => load("<p>\uDC00\uDC00</p>"));
-  assert.doesNotThrow(() => load("<p>\uDC00\uDC00</p>", null, false));
+  assert.doesNotThrow(() => parseAuditHtml("<p>\uDC00\uDC00</p>"));
+  assert.doesNotThrow(() => parseAuditFragment("<p>\uDC00\uDC00</p>"));
 });
 
-test("cheerio keeps the document, fragment and sitemap parsing the audit scripts use", () => {
-  const $ = load('<!doctype html><html lang="en"><head><title>Fictional &amp; page</title><meta name="description" content="Example"></head><body><h1>One</h1><table><tr><td>\u{1F642}</td></tr></table><a href="/a?b=1&amp;c=2">Link</a></body></html>');
-  assert.equal($("title").text(), "Fictional & page");
-  assert.equal($("html").attr("lang"), "en");
-  assert.equal($('meta[name="description"]').attr("content"), "Example");
-  assert.equal($("table > tbody > tr > td").text(), "\u{1F642}");
-  assert.equal($("a").attr("href"), "/a?b=1&c=2");
-  assert.match($.html(), /^<!DOCTYPE html><html lang="en">/i);
-  assert.equal(load("<li>One<li>Two", null, false)("li").length, 2);
-  const xml = load("<urlset><url><loc>https://example.test/</loc></url></urlset>", { xmlMode: true });
-  assert.equal(xml("url > loc").first().text(), "https://example.test/");
+test("the audit keeps document, fragment and sitemap parsing semantics", () => {
+  const doc = parseAuditHtml('<!doctype html><html lang="en"><head><title>Fictional &amp; page</title><meta name="description" content="Example"></head><body><main><h1>One</h1><table><tr><td>\u{1F642}</td></tr></table><a href="/a?b=1&amp;c=2">Link</a></main></body></html>');
+  assert.equal(textContent(elements(doc, "title")[0]), "Fictional & page");
+  assert.equal(attr(elements(doc, "html")[0], "lang"), "en");
+  assert.equal(attr(elements(doc, "meta").find(el => attrEquals(el, "name", "description")), "content"), "Example");
+  assert.equal(textContent(inside(elements(doc, "tbody"), "td")[0]), "\u{1F642}");
+  assert.equal(attr(elements(doc, "a")[0], "href"), "/a?b=1&c=2");
+  assert.match(serialize(doc), /^<!DOCTYPE html><html lang="en">/i);
+  assert.equal(elements(parseAuditFragment("<li>One<li>Two"), "li").length, 2);
+  assert.deepEqual(readSitemapLocations('<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://example.test/a?b=1&amp;c=2</loc></url></urlset>'), ["https://example.test/a?b=1&c=2"]);
 });
 
-test("the lockfile resolves only patched parse5 releases", async () => {
+test("the static parser preserves audit boundaries and does not silently accept malformed XML", () => {
+  const doc = parseAuditHtml('<main><h1>One</h1><script type="application/ld+json">{"@type":"Article"}</script><template><script src="https://example.test/script.js"></script></template></main>');
+  assert.equal(inside(elements(doc, "main"), "h1").length, 1);
+  const scripts = elements(doc, "script");
+  assert.equal(scripts.length, 2);
+  assert.deepEqual(JSON.parse(textContent(scripts[0])), { "@type": "Article" });
+  assert.equal(attr(scripts[1], "src"), "https://example.test/script.js");
+  assert.throws(() => readSitemapLocations("<urlset><url><loc>https://example.test/</url></urlset>"));
+  assert.throws(() => readSitemapLocations("<!DOCTYPE urlset><urlset/>"), /DTD/);
+});
+
+test("the lockfile resolves only patched parse5 and selector parser releases and removes domutils", async () => {
   const lock = JSON.parse(await readFile(new URL("../package-lock.json", import.meta.url), "utf8"));
-  const versions = Object.entries(lock.packages)
-    .filter(([path]) => /(?:^|\/)node_modules\/parse5$/.test(path))
+  const versions = name => Object.entries(lock.packages)
+    .filter(([path]) => path === "node_modules/" + name || path.endsWith("/node_modules/" + name))
     .map(([, { version }]) => version);
-  assert.ok(versions.length > 0);
-  for (const version of versions) {
-    const [major, minor, patch] = version.split(".").map(Number);
-    assert.ok(major > 8 || (major === 8 && (minor > 1 || (minor === 1 && patch >= 1))), version);
+  for (const [name, minimum] of [["parse5", [8, 1, 1]], ["postcss-selector-parser", [7, 1, 8]]]) {
+    assert.ok(versions(name).length > 0);
+    for (const version of versions(name)) {
+      const [major, minor, patch] = version.split(".").map(Number);
+      assert.ok(major > minimum[0] || (major === minimum[0] && (minor > minimum[1] || (minor === minimum[1] && patch >= minimum[2]))), version);
+    }
   }
+  assert.deepEqual(versions("domutils"), []);
+  assert.deepEqual(versions("cheerio"), []);
 });
