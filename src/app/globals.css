@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Keep secondary text and branded links readable on the site's warm light backgrounds. */
+/* Keep secondary text and branded links readable on the site's light backgrounds. */
 .text-neutral-400,
 .text-neutral-500 {
   color: #525252;
@@ -78,7 +78,7 @@ main li a:not([class*="btn-"]) {
 
   body {
     @apply text-neutral-800 font-sans transition-colors duration-300;
-    background-color: #FAFAF5;
+    background-color: #ffffff;
     overflow-wrap: break-word;
   }
 

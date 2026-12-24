@@ -642,30 +642,30 @@ export default function HomePage() {
 
       {/* A quiet, task-first homepage. The artwork is decorative, not an interface. */}
       <section className="mx-auto max-w-7xl px-4 pb-8 pt-4 sm:px-6 sm:pt-7 lg:px-10" aria-label="Start with MindCheck Tools">
-        <div className="overflow-hidden rounded-[1.75rem] border border-[#e2d9c7] bg-[#fffaf2] text-[#211d32] dark:border-[#514762] dark:bg-[#262136] dark:text-[#fff9ff] lg:grid lg:grid-cols-[1.12fr_0.88fr]">
+        <div className="overflow-hidden rounded-[1.75rem] border border-[#d4e5e0] bg-white text-sage-900 dark:border-[#514762] dark:bg-[#262136] dark:text-[#fff9ff] lg:grid lg:grid-cols-[1.12fr_0.88fr]">
           <div className="min-w-0 px-5 pb-5 pt-7 sm:px-9 sm:py-10 lg:px-12 lg:py-14">
-            <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.13em] text-[#51436d] dark:text-[#e2d4ff]">
-              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#7756a7] dark:bg-[#c7aeff]" />
+            <p className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.13em] text-sage-800 dark:text-[#e2d4ff]">
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-sage-700 dark:bg-[#c7aeff]" />
               Mental health and recovery
             </p>
             <h1 className="max-w-xl text-[2.45rem] font-bold leading-[1.02] tracking-[-0.055em] sm:text-6xl xl:text-7xl">
               A place to<br className="hidden sm:block" /> check in
             </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#423950] dark:text-[#ded2ee] sm:text-lg">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-neutral-700 dark:text-[#ded2ee] sm:text-lg">
               Free mental health and substance use self-checks, recovery tools, and places to find support. No account needed.
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5 sm:gap-3">
-              <Link href="/screening-tools#choose-a-tool" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#362450] px-4 py-2 text-sm font-bold text-white hover:bg-[#493167] dark:bg-[#e5d6fc] dark:text-[#281e3c] dark:hover:bg-white sm:px-6">
+              <Link href="/screening-tools#choose-a-tool" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-sage-800 px-4 py-2 text-sm font-bold text-white hover:bg-sage-900 dark:bg-[#e5d6fc] dark:text-[#281e3c] dark:hover:bg-white sm:px-6">
                 Find a self-check <span aria-hidden="true">&rarr;</span>
               </Link>
-              <Link href="/therapists" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#9d8bb6] bg-white/60 px-4 py-2 text-sm font-bold text-[#362450] hover:bg-white dark:border-[#ac99c4] dark:bg-transparent dark:text-[#f1e7ff] dark:hover:bg-[#392f4d] sm:px-6">
+              <Link href="/therapists" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-sage-700 bg-white px-4 py-2 text-sm font-bold text-sage-800 hover:bg-sage-50 dark:border-[#ac99c4] dark:bg-transparent dark:text-[#f1e7ff] dark:hover:bg-[#392f4d] sm:px-6">
                 Find a California therapist
               </Link>
-              <Link href="/facilities" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#9d8bb6] bg-white/60 px-4 py-2 text-sm font-bold text-[#362450] hover:bg-white dark:border-[#ac99c4] dark:bg-transparent dark:text-[#f1e7ff] dark:hover:bg-[#392f4d] sm:px-6">
+              <Link href="/facilities" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-sage-700 bg-white px-4 py-2 text-sm font-bold text-sage-800 hover:bg-sage-50 dark:border-[#ac99c4] dark:bg-transparent dark:text-[#f1e7ff] dark:hover:bg-[#392f4d] sm:px-6">
                 Find U.S. substance use treatment
               </Link>
             </div>
-            <p className="mt-4 text-sm font-medium text-[#51436d] dark:text-[#e2d4ff]">Screening is not a diagnosis.</p>
+            <p className="mt-4 text-sm font-medium text-sage-800 dark:text-[#e2d4ff]">Screening is not a diagnosis.</p>
           </div>
           {/* Documentary photo by John Bogna: https://unsplash.com/photos/b6Ny1ok2dN4
               Unsplash License: https://unsplash.com/license. Self-hosted and resized for the homepage. */}
