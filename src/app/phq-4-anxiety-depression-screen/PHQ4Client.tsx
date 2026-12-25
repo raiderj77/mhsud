@@ -4,6 +4,7 @@ import { useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { DisclaimerGate } from "@/components/DisclaimerGate";
 import { ResultCard } from "@/components/ResultCard";
+import { printSensitiveResults } from "@/lib/sensitivePrinting";
 
 const QUESTIONS = [
   {
@@ -242,7 +243,7 @@ export function PHQ4Client({ faqData }: { faqData: { question: string; answer: s
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={() => printSensitiveResults()}
               className="px-5 py-2.5 bg-sage-600 text-white rounded-lg hover:bg-sage-700 transition-colors text-sm font-medium"
               title="Print your PHQ-4 results"
             >

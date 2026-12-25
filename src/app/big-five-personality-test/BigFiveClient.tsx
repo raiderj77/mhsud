@@ -13,6 +13,7 @@ import {
   PRIVATE_SHARE_NOTICE,
   sharePrivateToolLink,
 } from "@/lib/privateToolSharing";
+import { printSensitiveResults } from "@/lib/sensitivePrinting";
 
 
 // ── Data ────────────────────────────────────────────────────────────────
@@ -381,7 +382,7 @@ export function BigFiveClient({ faqData }: Props) {
   }
 
   const handlePrint = useCallback(() => {
-    window.print();
+    printSensitiveResults();
   }, []);
 
   const handleShare = useCallback(async (mode: "share" | "copy") => {

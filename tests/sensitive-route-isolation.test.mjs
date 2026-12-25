@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
@@ -130,6 +130,23 @@ test("history restores reset state, result sharing is disabled, and printing req
   assert.match(css, /data-sensitive-route="true".*print-approved/);
   assert.match(phq, /printSensitiveResults\(\)/);
   assert.doesNotMatch(phq, /Copy My Results|PHQ-9 Self-Check Results/);
+});
+
+test("tools with print-gated results always print through the privacy warning", async () => {
+  // globals.css hides #printable-results on sensitive routes until the warning
+  // is accepted, so a direct window.print() prints a page without the results.
+  const app = new URL("../src/app/", import.meta.url);
+  const gated = [];
+  const bypassing = [];
+  for (const file of await readdir(app, { recursive: true })) {
+    if (!file.endsWith(".tsx")) continue;
+    const source = await readFile(new URL(file, app), "utf8");
+    if (!source.includes('id="printable-results"')) continue;
+    gated.push(file);
+    if (/window\.print\(/.test(source)) bypassing.push(file);
+  }
+  assert.ok(gated.length > 0);
+  assert.deepEqual(bypassing, []);
 });
 
 test("screening consent has a stable accessible selector for synthetic monitoring", async () => {

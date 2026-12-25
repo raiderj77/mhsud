@@ -202,7 +202,7 @@ test("the previously missing result pages offer local browser printing", async (
     "../src/app/work-stress-check/WorkStressClient.tsx",
   ]) {
     const source = await readFile(new URL(path, import.meta.url), "utf8");
-    assert.match(source, /window\.print\(\)/);
+    assert.match(source, /printSensitiveResults\(\)/);
     assert.match(source, /Print Results/);
     assert.match(source, /id="printable-results"/);
   }
