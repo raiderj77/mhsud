@@ -97,4 +97,11 @@ Interactive entries are educational self-screens, not diagnostic services. Entri
 - [Disclaimer](https://mindchecktools.com/disclaimer)
 - [Accessibility](https://mindchecktools.com/accessibility)
 
-Last reviewed: 2026-11-27.
+## Markdown versions for AI crawlers
+- [Home (Markdown)](/index.md)
+- [Screening tools (Markdown)](/screening-tools.md)
+- [Methodology (Markdown)](/methodology.md)
+- [Clinical evidence (Markdown)](/clinical-evidence.md)
+- [Therapists (Markdown)](/therapists.md)
+
+Last reviewed: 2026-12-21.
