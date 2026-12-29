@@ -33,7 +33,7 @@ const browseGroups = [
   { label: "Specialties", filter: "specialty", options: topFilters(specialties, specialtyCounts) },
 ];
 
-const featuredCityPages = cityPageEntries().slice(0, 24);
+const featuredCityPages = cityPageEntries();
 
 const cityItemListJsonLd = {
   "@context": "https://schema.org",

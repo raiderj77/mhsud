@@ -35,6 +35,9 @@ jobs:
           npm ci
           npm run build
 
+      - name: City page uniqueness gate
+        run: node scripts/city-uniqueness-gate.mjs
+
       - name: Install browser for synthetic privacy and accessibility tests
         run: npx --no-install playwright install --with-deps chromium
 
