@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TherapistBreadcrumbs } from "@/components/TherapistBreadcrumbs";
-import { createMetadata } from "@/lib/metadata";
+import { createMetadata, faqJsonLd, SITE_URL } from "@/lib/metadata";
+import { cityPageEntries, cityPath } from "@/lib/cityDirectory";
 import { getClaimedOverlays } from "@/lib/professionalServer";
 import { registryProviders, therapistSnapshot } from "@/lib/therapists";
 import { MODALITIES, basicSearchParams, detailFilterMode, hasDetailFilters, matchesDetailFilters, parseDetailFilters } from "@/lib/professionalCore.mjs";
@@ -30,6 +31,38 @@ function topFilters(options: string[], counts: Map<string, number>) {
 const browseGroups = [
   { label: "Top cities", filter: "city", options: topFilters(cities, cityCounts) },
   { label: "Specialties", filter: "specialty", options: topFilters(specialties, specialtyCounts) },
+];
+
+const featuredCityPages = cityPageEntries();
+
+const cityItemListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "California therapist directory pages by city",
+  numberOfItems: featuredCityPages.length,
+  itemListElement: featuredCityPages.map((entry, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: `Therapists in ${entry.name}, California`,
+    url: `${SITE_URL}${cityPath(entry.name)}`,
+  })),
+};
+
+const HUB_FAQS = [
+  {
+    question: "How do I find a licensed therapist in California?",
+    answer:
+      "Use the city directory pages or the search on this page to filter registry listings by city, ZIP code, provider name, or provider type, then open a listing for the provider's registry details. Listings are shown as reported to the national provider registry, so check a provider's current license status and services before making an appointment.",
+  },
+  {
+    question: "Are the listings in this directory verified?",
+    answer: LICENSE_NOTE,
+  },
+  {
+    question: "Does it cost anything to search this directory?",
+    answer:
+      "No. Searching the directory and opening listings is free and does not require an account. Providers may claim a listing; claimed, license-verified profiles are a paid provider service, and claiming or paying never changes listing order.",
+  },
 ];
 
 export const metadata = createMetadata({
@@ -141,6 +174,8 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-8 text-neutral-900 dark:text-neutral-50">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(cityItemListJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(HUB_FAQS)) }} />
       <TherapistBreadcrumbs />
       <h1 className="text-3xl font-bold">California therapist directory</h1>
       <p className="mt-3 text-neutral-700 dark:text-neutral-300">
@@ -355,6 +390,38 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
             {page < pageCount && <Link href={pageLink(page + 1)} className="inline-flex min-h-[44px] items-center underline">Next page</Link>}
           </nav>
         )}
+      </section>
+      {featuredCityPages.length > 0 && (
+        <section aria-labelledby="city-pages" className="mt-8">
+          <h2 id="city-pages" className="text-xl font-semibold">Therapist directory pages by city</h2>
+          <p className="mt-2 text-neutral-700 dark:text-neutral-300">
+            Each city page lists that city&apos;s provider records from the national registry, with counts by provider type.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {featuredCityPages.map(entry => (
+              <li key={entry.slug}>
+                <Link
+                  href={cityPath(entry.name)}
+                  prefetch={false}
+                  className="inline-flex min-h-[44px] items-center rounded-lg bg-sand-50 px-3 text-sm text-sage-800 underline hover:bg-sage-50"
+                >
+                  {entry.name} ({entry.count.toLocaleString()})
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section aria-labelledby="directory-faq" className="mt-8">
+        <h2 id="directory-faq" className="text-xl font-semibold">Frequently asked questions</h2>
+        <div className="mt-3 space-y-4">
+          {HUB_FAQS.map(faq => (
+            <div key={faq.question}>
+              <h3 className="font-semibold">{faq.question}</h3>
+              <p className="mt-1 text-neutral-700 dark:text-neutral-300">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
       </section>
       <Link href="/therapists/pricing" className="mt-6 inline-flex min-h-[44px] items-center underline">Listing services and pricing</Link>
     </div>
