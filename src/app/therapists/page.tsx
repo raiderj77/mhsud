@@ -203,7 +203,7 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
                 {options.map(option => (
                   <li key={option}>
                     <Link
-                      href={filter === "city" ? cityPath(option) : `/therapists?${new URLSearchParams({ [filter]: option })}#listings`}
+                      href={`/therapists?${new URLSearchParams({ [filter]: option })}#listings`}
                       prefetch={false}
                       className="inline-flex min-h-[44px] items-center rounded-lg bg-sand-50 px-3 text-sm text-sage-800 underline hover:bg-sage-50"
                     >
@@ -214,27 +214,6 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
               </ul>
             </div>
           ))}
-        </section>
-      )}
-      {featuredCityPages.length > 0 && (
-        <section aria-labelledby="city-pages" className="mt-4 rounded-xl border border-sand-200 bg-white p-4">
-          <h2 id="city-pages" className="font-semibold">Therapist directory pages by city</h2>
-          <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-            Each city page lists that city&apos;s provider records from the national registry, with counts by provider type.
-          </p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {featuredCityPages.map(entry => (
-              <li key={entry.slug}>
-                <Link
-                  href={cityPath(entry.name)}
-                  prefetch={false}
-                  className="inline-flex min-h-[44px] items-center rounded-lg bg-sand-50 px-3 text-sm text-sage-800 underline hover:bg-sage-50"
-                >
-                  {entry.name} ({entry.count.toLocaleString()})
-                </Link>
-              </li>
-            ))}
-          </ul>
         </section>
       )}
       {cities.length > 0 && (
@@ -412,6 +391,27 @@ export default async function TherapistsPage({ searchParams }: { searchParams: P
           </nav>
         )}
       </section>
+      {featuredCityPages.length > 0 && (
+        <section aria-labelledby="city-pages" className="mt-8">
+          <h2 id="city-pages" className="text-xl font-semibold">Therapist directory pages by city</h2>
+          <p className="mt-2 text-neutral-700 dark:text-neutral-300">
+            Each city page lists that city&apos;s provider records from the national registry, with counts by provider type.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {featuredCityPages.map(entry => (
+              <li key={entry.slug}>
+                <Link
+                  href={cityPath(entry.name)}
+                  prefetch={false}
+                  className="inline-flex min-h-[44px] items-center rounded-lg bg-sand-50 px-3 text-sm text-sage-800 underline hover:bg-sage-50"
+                >
+                  {entry.name} ({entry.count.toLocaleString()})
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section aria-labelledby="directory-faq" className="mt-8">
         <h2 id="directory-faq" className="text-xl font-semibold">Frequently asked questions</h2>
         <div className="mt-3 space-y-4">
