@@ -2,7 +2,7 @@
 
 Browse individual provider records from the CMS National Plan and Provider Enumeration System. Specialty labels describe registry classifications. Check current license status and services before making an appointment.
 
-Listing data is shown as reported to the national provider registry and has not been independently verified. Licensure is verified during claim review: a listing is only marked claimed after its licensure check is complete.
+Listing data is shown as reported to the national provider registry and has not been independently verified. Every claim is reviewed before a listing is marked claimed. Associate (pre-licensed) listings can only be claimed with a full license number as proof of licensure; other claims may be approved after manual review without a license number, so a claimed listing is not by itself proof that licensure was verified.
 
 Source registry · Data retrieved 2026-11-19
 
