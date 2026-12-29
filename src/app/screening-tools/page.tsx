@@ -228,6 +228,8 @@ export default function ScreeningToolsIndexPage() {
           role="alert"
           className="mb-6 px-4 py-3 rounded-lg border border-crisis-200 bg-crisis-50 dark:border-crisis-800 dark:bg-crisis-950/30 text-sm text-crisis-800 dark:text-crisis-200"
         >
+          If you or someone else is in immediate danger, call 911 or go to the
+          nearest emergency room.{" "}
           <strong>If you are in crisis:</strong> call or text{" "}
           <strong>988</strong> (Suicide and Crisis Lifeline, United States), text{" "}
           <strong>HOME to 741741</strong> (Crisis Text Line). International:{" "}
