@@ -2,10 +2,12 @@ import { SITE_URL } from "@/lib/metadata";
 import { registryProviders, therapistSnapshot } from "@/lib/therapists";
 import { therapistPath } from "@/lib/therapistsCore.mjs";
 import { MODALITIES, modalityHref } from "@/lib/professionalCore.mjs";
+import { cityPageEntries, cityPath } from "@/lib/cityDirectory";
 
 const CHUNK_SIZE = 45_000;
 const specialtyPaths = ["/therapists/specialties", ...MODALITIES.map(modalityHref).filter(path => path !== null)];
-const landingPaths = registryProviders.length ? ["/therapists", "/therapists/pricing", ...specialtyPaths] : ["/therapists/pricing"];
+const cityPaths = cityPageEntries().map(entry => cityPath(entry.name));
+const landingPaths = registryProviders.length ? ["/therapists", "/therapists/pricing", ...specialtyPaths, ...cityPaths] : ["/therapists/pricing"];
 const urlCount = landingPaths.length + registryProviders.length;
 const partCount = Math.ceil(urlCount / CHUNK_SIZE);
 const dated = therapistSnapshot.generatedAt ? `<lastmod>${therapistSnapshot.generatedAt}</lastmod>` : "";
