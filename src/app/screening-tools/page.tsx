@@ -230,8 +230,7 @@ export default function ScreeningToolsIndexPage() {
         >
           <strong>If you are in crisis:</strong> call or text{" "}
           <strong>988</strong> (Suicide and Crisis Lifeline, United States), text{" "}
-          <strong>HOME to 741741</strong> (Crisis Text Line), or call SAMHSA at{" "}
-          <strong>1-800-662-4357</strong>. International:{" "}
+          <strong>HOME to 741741</strong> (Crisis Text Line). International:{" "}
           <a
             href="https://findahelpline.com"
             target="_blank"
@@ -240,7 +239,9 @@ export default function ScreeningToolsIndexPage() {
           >
             findahelpline.com
           </a>
-          .
+          . For treatment referrals and information, call SAMHSA at{" "}
+          <strong>1-800-662-4357</strong>. The SAMHSA Helpline is a referral and
+          information line, not crisis counseling.
         </div>
 
         <div

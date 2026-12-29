@@ -2,7 +2,7 @@
 
 Last updated: November 21, 2026. Reviewed by Jason Ramirez, CADC-II.
 
-If you are in crisis: call or text 988 (Suicide and Crisis Lifeline, United States), text HOME to 741741 (Crisis Text Line), or call SAMHSA at 1-800-662-4357. International: findahelpline.com.
+If you are in crisis: call or text 988 (Suicide and Crisis Lifeline, United States), text HOME to 741741 (Crisis Text Line). International: findahelpline.com. For treatment referrals and information, call SAMHSA at 1-800-662-4357. The SAMHSA Helpline is a referral and information line, not crisis counseling.
 
 Choose by page type: Published screeners offer a questionnaire. Information-only pages explain an instrument but have no questionnaire or score. Original educational self-checks support reflection and are not clinically validated. No result is a diagnosis.
 
