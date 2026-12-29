@@ -3,7 +3,7 @@
  * Run: node scripts/full-site-audit.mjs [--report=docs/entry-audit.json]
  * AUDIT_ORIGIN may target a local production server; canonicals stay public.
  */
-import * as cheerio from "cheerio";
+import { parseAuditHtml, elements, attr, attrEquals, textContent, readSitemapLocations } from "./lib/audit-html.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import ts from "typescript";
@@ -27,25 +27,26 @@ export function auditHtml(url, status, html, { finalUrl = url, headers = {} } = 
   check("http-200", status === 200);
   if (status !== 200) return { pass: false, checks, links: [] };
   check("no-redirect", finalUrl === url);
-  const $ = cheerio.load(html);
-  check("title", $("head > title").text().trim().length > 0);
-  check("meta-description", Boolean($('head > meta[name="description"]').attr("content")?.trim()));
-  check("single-h1", $("h1").length === 1);
+  const document = parseAuditHtml(html);
+  const head = tag => elements(document, tag).filter(el => el.parentNode?.tagName === "head");
+  check("title", head("title").map(textContent).join("").trim().length > 0);
+  check("meta-description", Boolean(attr(head("meta").find(el => attrEquals(el, "name", "description")), "content")?.trim()));
+  check("single-h1", elements(document, "h1").length === 1);
   const expected = new URL(new URL(url).pathname, SITE_ORIGIN).href;
   let canonicalMatches = false;
-  try { canonicalMatches = new URL($('head > link[rel="canonical"]').attr("href")).href === expected; } catch { /* missing or relative canonical */ }
+  try { canonicalMatches = new URL(attr(head("link").find(el => attrEquals(el, "rel", "canonical")), "href")).href === expected; } catch { /* missing or relative canonical */ }
   check("canonical", canonicalMatches);
-  const robots = [...$('meta[name="robots"], meta[name="googlebot"]').map((_, el) => $(el).attr("content")).get(), headers["x-robots-tag"] || ""].join(",");
+  const robots = [...elements(document, "meta").filter(el => attrEquals(el, "name", "robots") || attrEquals(el, "name", "googlebot")).map(el => attr(el, "content")), headers["x-robots-tag"] || ""].join(",");
   check("index-policy", !/\b(?:noindex|none)\b/i.test(robots));
-  const blocks = $('script[type="application/ld+json"]').toArray();
+  const blocks = elements(document, "script").filter(el => attrEquals(el, "type", "application/ld+json"));
   check("json-ld", blocks.length > 0 && blocks.every(el => {
-    try { const value = JSON.parse($(el).text()); return value !== null && typeof value === "object"; } catch { return false; }
+    try { const value = JSON.parse(textContent(el)); return value !== null && typeof value === "object"; } catch { return false; }
   }));
   const path = new URL(url).pathname;
-  const scripts = $("script[src]").map((_, el) => $(el).attr("src")).get().join(" ");
-  check("no-ad-or-google-tags", !/googletagmanager\.com|google-analytics\.com|googlesyndication\.com|doubleclick\.net/i.test(scripts) && $("ins.adsbygoogle").length === 0);
+  const scripts = elements(document, "script").map(el => attr(el, "src")).filter(src => src !== undefined).join(" ");
+  check("no-ad-or-google-tags", !/googletagmanager\.com|google-analytics\.com|googlesyndication\.com|doubleclick\.net/i.test(scripts) && !elements(document, "ins").some(el => (attr(el, "class") ?? "").split(/\s+/).includes("adsbygoogle")));
   if (!policy.isPrivacySafeAggregateAnalyticsRoute(path)) {
-    const hasAggregateScript = $('script[data-sdkn^="@vercel/analytics"]').length > 0
+    const hasAggregateScript = elements(document, "script").some(el => (attr(el, "data-sdkn") ?? "").startsWith("@vercel/analytics"))
       || /_vercel\/insights|vercel-scripts\.com/i.test(scripts);
     check("no-aggregate-tag", !hasAggregateScript);
   }
@@ -56,14 +57,14 @@ export function auditHtml(url, status, html, { finalUrl = url, headers = {} } = 
   check("frame-protection", /deny/i.test(headers["x-frame-options"] || ""));
   check("content-type-protection", headers["x-content-type-options"] === "nosniff");
   const links = new Set();
-  $("a[href]").each((_, el) => {
+  for (const el of elements(document, "a").filter(el => attr(el, "href") !== undefined)) {
     try {
-      const target = new URL($(el).attr("href"), url);
+      const target = new URL(attr(el, "href"), url);
       target.search = ""; target.hash = "";
       const safe = safeEntryUrl(target.href, new URL(url).origin);
       if (safe) links.add(safe);
     } catch { /* Invalid URLs require separate content review. */ }
-  });
+  }
   return { pass: checks.every(c => c.ok), checks, links: [...links] };
 }
 
@@ -100,8 +101,7 @@ export async function runAudit(origin = SITE_ORIGIN) {
   if (!isAllowedAuditOrigin(origin)) throw new Error("Out-of-scope audit origin");
   const sitemap = await fetchEntry(origin + "/sitemap.xml");
   if (sitemap.status !== 200) throw new Error("Sitemap status " + sitemap.status);
-  const $ = cheerio.load(sitemap.html, { xmlMode: true });
-  const entries = $("loc").map((_, el) => $(el).text().trim()).get();
+  const entries = readSitemapLocations(sitemap.html);
   if (!entries.length || entries.some(url => !safeEntryUrl(url))) throw new Error("Sitemap has empty or unsafe entry scope");
   const paths = entries.map(url => new URL(url).pathname);
   if (new Set(paths).size !== paths.length) throw new Error("Duplicate sitemap URLs");
