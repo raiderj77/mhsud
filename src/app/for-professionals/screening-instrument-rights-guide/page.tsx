@@ -187,11 +187,10 @@ export default function ScreeningInstrumentRightsGuidePage() {
         </section>
 
         <section className="mt-12 rounded-2xl bg-sage-700 dark:bg-sage-900 p-7 sm:p-9 text-white">
-          <h2 className="font-serif text-2xl font-bold mb-3">Need an implementation evidence review?</h2>
-          <p className="text-sage-50 leading-relaxed mb-5">MindCheck Tools can organize public or fictional-staging evidence without receiving patient records, assessment answers, scores, diagnoses or other health information.</p>
+          <h2 className="font-serif text-2xl font-bold mb-3">Putting these checks into practice</h2>
+          <p className="text-sage-50 leading-relaxed mb-5">Do not send patient records, assessment answers, scores, diagnoses or other health information.</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/for-professionals" className="inline-flex min-h-[44px] items-center rounded-lg bg-white px-5 py-2.5 font-semibold text-sage-800 hover:bg-sage-50">Review the service boundary</Link>
-            <Link href="/for-professionals/screening-implementation-checklist" className="inline-flex min-h-[44px] items-center rounded-lg border border-white px-5 py-2.5 font-semibold text-white hover:bg-white/10">Use the free checklist</Link>
+            <Link href="/for-professionals/screening-implementation-checklist" className="inline-flex min-h-[44px] items-center rounded-lg bg-white px-5 py-2.5 font-semibold text-sage-800 hover:bg-sage-50">Use the free implementation checklist</Link>
           </div>
         </section>
       </div>
