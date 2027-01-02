@@ -99,7 +99,13 @@ export default function ConsumerHealthDataPrivacyPage() {
                 version. Query strings and fragments are removed from the event URL, custom events
                 are not sent, and Global Privacy Control suppresses events. Assessment, result, crisis,
                 condition-specific, blog-detail, and interactive-tool routes do not send Web
-                Analytics events.
+                Analytics events. We also run Umami, an open-source analytics tool hosted on our
+                own server account, as a second aggregate counter on the same allowlist. Umami is
+                cookie-free and records the allowlisted page path with query strings and fragments
+                removed, the referring site reduced to its address only, browser and device type,
+                language, screen size, and the approximate country or region derived from your IP
+                address; the IP address itself is not stored. Umami sends nothing when Global
+                Privacy Control is active and is never loaded on sensitive routes.
               </li>
               <li>
                 <strong>Messages you send:</strong> we receive the contents of messages you choose
@@ -131,6 +137,11 @@ export default function ConsumerHealthDataPrivacyPage() {
                 allowlist when Vercel Web Analytics is enabled. Its documented visitor hash resets after 24 hours.
               </li>
               <li>
+                <strong>Umami (self-hosted):</strong> cookie-free aggregate page-view counts for the
+                same allowlisted non-sensitive pages, kept as aggregate reporting on our own Umami
+                instance. Sensitive routes do not send Umami data.
+              </li>
+              <li>
                 <strong>Email delivery providers:</strong> message contents and routing metadata when
                 you choose to contact us by email.
               </li>
@@ -158,7 +169,7 @@ export default function ConsumerHealthDataPrivacyPage() {
             <h2 id="your-choices-and-requests">Your choices and requests</h2>
             <ul>
               <li>
-                Use browser controls to clear local storage and cookies. MindCheck Tools does not use Google Analytics or display advertising. Global Privacy Control suppresses any enabled Vercel Web Analytics events.
+                Use browser controls to clear local storage and cookies. MindCheck Tools does not use Google Analytics or display advertising. Global Privacy Control suppresses any enabled Vercel Web Analytics and Umami events.
               </li>
               <li>
                 Clear or reset browser-local tool data on the device where it is stored. MindCheck

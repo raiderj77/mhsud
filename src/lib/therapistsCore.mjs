@@ -12,7 +12,7 @@ export const SPECIALTIES = [
 
 export const PRICES = [
   { name: "Free basic listing", price: "Free", annual: null, paid: false },
-  { name: "Claimed + License Verified profile", price: "$15/mo", annual: "$150/yr", paid: true },
+  { name: "Profile administration for claimed, license-verified listings", price: "$15/mo", annual: "$150/yr", paid: true },
 ];
 
 export const REGISTRY_URL = "https://npiregistry.cms.hhs.gov";

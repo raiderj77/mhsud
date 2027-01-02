@@ -19,7 +19,7 @@ const COOKIE_TABLE = [
     consent: "Not required",
     cookies: [
       { name: "mh-theme", purpose: "Legacy item from the former light/dark option. The site is light only now, and nothing on the site reads or sets this preference. It may remain in your browser from an earlier visit, and you can delete it in your browser settings.", duration: "Persistent (localStorage)", provider: "MindCheck Tools" },
-      { name: "empire_gpc", purpose: "Remembers a Global Privacy Control signal so any enabled Vercel Web Analytics stays off", duration: "30 days (cookie)", provider: "MindCheck Tools" },
+      { name: "empire_gpc", purpose: "Remembers a Global Privacy Control signal so any enabled analytics stays off", duration: "30 days (cookie)", provider: "MindCheck Tools" },
     ],
   },
   {
@@ -83,7 +83,7 @@ export default function CookiePolicyPage() {
               same browser profile may be able to see it.
             </p>
             <p>
-              MindCheck Tools does not use Google Analytics or display advertising. The application&apos;s cookie-free Vercel Web Analytics configuration is described separately below because, when enabled for the production project, it does not set a browser cookie.
+              MindCheck Tools does not use Google Analytics or display advertising. The application&apos;s cookie-free Vercel Web Analytics and self-hosted Umami configurations are described separately below because, when enabled for the production project, neither sets a browser cookie.
             </p>
           </section>
 
@@ -153,6 +153,9 @@ export default function CookiePolicyPage() {
             <p>
               The implementation removes query strings and fragments from the event URL, sends no custom events, and suppresses events when Global Privacy Control is active. Vercel documents that an allowed page-view data point may include event time, path and route, browser-supplied referrer, coarse city/region/country, operating system and version, browser and version, device type, and analytics-script version. Vercel also documents that it determines a visitor with a request-derived hash that resets after 24 hours. Because this service does not place a cookie, it is not listed in the cookie table above.
             </p>
+            <p>
+              We also run Umami, an open-source analytics tool hosted on our own server account, as a second aggregate counter on the same allowlist. Umami is cookie-free and uses no local storage. For an allowed page view it records the allowlisted page path (query strings and fragments are removed before anything is sent), the site that referred you (reduced to that site&apos;s address only), browser and device type, language, screen size, and the approximate country or region derived from your IP address; the IP address itself is not stored. Umami is never loaded on sensitive routes and sends nothing when Global Privacy Control is active. Because Umami does not place a cookie, it is not listed in the cookie table above either.
+            </p>
           </section>
 
           <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 scroll-mt-24">
@@ -164,7 +167,7 @@ export default function CookiePolicyPage() {
               <strong>If you are in California:</strong> Under the CCPA/CPRA, you have the right to opt out of the &quot;sale&quot; or &quot;sharing&quot; of personal information, which may include certain cookie-based data collection. We honor the Global Privacy Control (GPC) signal. If your browser sends a GPC signal, we treat it as a request to opt out.
             </p>
             <p>
-              <strong>Everywhere else:</strong> The same technical controls apply regardless of jurisdiction. There is no analytics consent banner. If Vercel Web Analytics is enabled, it runs only on the fixed non-sensitive allowlist described above, and Global Privacy Control suppresses it.
+              <strong>Everywhere else:</strong> The same technical controls apply regardless of jurisdiction. There is no analytics consent banner. If Vercel Web Analytics or Umami is enabled, it runs only on the fixed non-sensitive allowlist described above, and Global Privacy Control suppresses it.
             </p>
           </section>
 
