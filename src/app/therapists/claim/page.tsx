@@ -38,7 +38,7 @@ export default async function ClaimPage({ searchParams }: { searchParams: Promis
             All claims require manual review. Claims with a matching license number are verified first.
           </p>
           <p className="mt-3 text-neutral-700 dark:text-neutral-300">
-            A listing that is claimed and passes the license check is shown as a Claimed + License Verified profile. That profile is $15 a month or $150 a year, and checkout is closed pending attorney review. See{" "}
+            A listing that is claimed and passes the license check is shown as a Claimed + License Verified profile. Claiming and the license check are free. An optional profile administration service for claimed, license-verified listings is $15 a month or $150 a year, and checkout is closed pending attorney review. See{" "}
             <Link className="underline" href="/therapists/pricing">therapist listing services and pricing</Link>.
           </p>
           <ClaimForm slug={listing.slug} associate={associate} />

@@ -297,3 +297,128 @@ export function getSessionUser(writable = true) {
     return error ? null : data.user;
   });
 }
+
+// Paid profile administration (staged; see paidAdminCore.mjs and
+// supabase/migrations/20270101000000_paid_admin_staging.sql). These helpers
+// read and write only the paid-admin tables. Nothing public reads them.
+
+export interface BoardVerification {
+  credentialType: string;
+  credentialNumber: string;
+  basis: string;
+  status: string;
+  source: string;
+  matchedAt: string;
+  expiresAt: string | null;
+  verifier: string;
+}
+
+export function getBoardVerification(slug: string) {
+  return safely(async () => {
+    const { data, error } = await service().from("therapist_board_verifications")
+      .select("credential_type,credential_number,basis,status,source,matched_at,expires_at,verifier")
+      .eq("slug", slug).order("matched_at", { ascending: false }).limit(1)
+      .maybeSingle<{ credential_type: string; credential_number: string; basis: string; status: string; source: string; matched_at: string; expires_at: string | null; verifier: string }>();
+    if (error || !data) return null;
+    return {
+      credentialType: data.credential_type,
+      credentialNumber: data.credential_number,
+      basis: data.basis,
+      status: data.status,
+      source: data.source,
+      matchedAt: data.matched_at,
+      expiresAt: data.expires_at,
+      verifier: data.verifier,
+    } as BoardVerification;
+  });
+}
+
+export interface PaidAdminTermsAcceptance {
+  termsVersion: string;
+  acceptedAt: string;
+}
+
+export function getPaidAdminTermsAcceptance(slug: string, ownerEmail: string) {
+  return safely(async () => {
+    const { data, error } = await service().from("therapist_paid_admin_terms_acceptances")
+      .select("terms_version,accepted_at")
+      .eq("slug", slug).eq("owner_email", ownerEmail.toLowerCase())
+      .maybeSingle<{ terms_version: string; accepted_at: string }>();
+    if (error || !data) return null;
+    return { termsVersion: data.terms_version, acceptedAt: data.accepted_at } as PaidAdminTermsAcceptance;
+  });
+}
+
+export function recordPaidAdminTermsAcceptance(slug: string, ownerEmail: string, termsVersion: string) {
+  return safely(async () => {
+    const { error } = await service().from("therapist_paid_admin_terms_acceptances")
+      .upsert({ slug, owner_email: ownerEmail.toLowerCase(), terms_version: termsVersion, accepted_at: new Date().toISOString() });
+    return error ? null : true;
+  });
+}
+
+export interface PaidAdminSubscriptionRow {
+  status: string;
+  entitlementActive: boolean;
+  currentPeriodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+  licenseRevoked: boolean;
+  processedEventIds: string[];
+  lastEventAt: string | null;
+}
+
+// The subscription row is the idempotency source of truth: the processed
+// event ids and the newest applied event time live on the row itself, so
+// the state a webhook loads already carries its applied markers. A null
+// result means the read failed; a missing row returns the empty state.
+export function getPaidAdminSubscription(slug: string) {
+  return safely(async () => {
+    const { data, error } = await service().from("therapist_paid_admin_subscriptions")
+      .select("status,entitlement_active,current_period_end,cancel_at_period_end,license_revoked,processed_event_ids,last_event_at")
+      .eq("slug", slug)
+      .maybeSingle<{ status: string; entitlement_active: boolean; current_period_end: string | null; cancel_at_period_end: boolean; license_revoked: boolean; processed_event_ids: string[] | null; last_event_at: string | null }>();
+    if (error) return null;
+    return {
+      status: data?.status ?? "none",
+      entitlementActive: data?.entitlement_active ?? false,
+      currentPeriodEnd: data?.current_period_end ?? null,
+      cancelAtPeriodEnd: data?.cancel_at_period_end ?? false,
+      licenseRevoked: data?.license_revoked ?? false,
+      processedEventIds: data?.processed_event_ids ?? [],
+      lastEventAt: data?.last_event_at ?? null,
+    } as PaidAdminSubscriptionRow;
+  });
+}
+
+// One upsert persists the billing state and its processed event ids
+// together, so a transition and its applied marker are atomic. Returns
+// true only when the write succeeded.
+export function savePaidAdminSubscription(slug: string, ownerEmail: string, state: PaidAdminSubscriptionRow) {
+  return safely(async () => {
+    const { error } = await service().from("therapist_paid_admin_subscriptions")
+      .upsert({
+        slug,
+        owner_email: ownerEmail.toLowerCase(),
+        status: state.status,
+        entitlement_active: state.entitlementActive,
+        current_period_end: state.currentPeriodEnd,
+        cancel_at_period_end: state.cancelAtPeriodEnd,
+        license_revoked: state.licenseRevoked,
+        processed_event_ids: state.processedEventIds,
+        last_event_at: state.lastEventAt,
+        updated_at: new Date().toISOString(),
+      });
+    return error ? null : true;
+  });
+}
+
+// Audit-trail write for one delivered billing event. Returns true only
+// when the row was inserted; any failure, including a duplicate audit
+// row, returns false. Idempotency never depends on this table.
+export function recordBillingEvent(eventId: string, eventType: string, slug: string) {
+  return safely(async () => {
+    const { error } = await service().from("therapist_billing_events")
+      .insert({ event_id: eventId, event_type: eventType, slug });
+    return error ? null : true;
+  });
+}
