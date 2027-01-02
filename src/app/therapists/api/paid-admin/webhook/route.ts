@@ -1,10 +1,11 @@
-import { applyBillingEvent, verifyTestWebhookSignature } from "@/lib/paidAdminCore.mjs";
+import { processBillingEvent, verifyTestWebhookSignature } from "@/lib/paidAdminCore.mjs";
 import { isPaidAdminTestMode, paidAdminTestSecret } from "@/lib/paidAdminProvider.mjs";
 import {
   getPaidAdminSubscription,
   getOverlayOwner,
   recordBillingEvent,
   savePaidAdminSubscription,
+  type PaidAdminSubscriptionRow,
 } from "@/lib/professionalServer";
 
 const headers = {
@@ -18,12 +19,17 @@ interface BillingEventPayload {
   type?: unknown;
   slug?: unknown;
   periodEnd?: unknown;
+  occurredAt?: unknown;
+  created?: unknown;
 }
 
 // Staged billing webhook for the test-stub provider. The signature is
-// verified before anything is read from the body, and each event id is
-// recorded exactly once: a replayed delivery returns duplicate and
-// changes nothing. Outside test mode the route is closed.
+// verified before anything is read from the body. Processing runs
+// through processBillingEvent: the subscription row carries the state
+// and the processed event ids, so a transition and its applied marker
+// persist in one save, a replay is a duplicate that changes nothing,
+// and a database failure answers 500 so the delivery is retried instead
+// of being reported as received. Outside test mode the route is closed.
 export async function POST(request: Request) {
   if (!isPaidAdminTestMode()) {
     return Response.json({ error: "checkout_unavailable" }, { status: 503, headers });
@@ -40,24 +46,47 @@ export async function POST(request: Request) {
   if (!eventId || !eventType || !slug) {
     return Response.json({ error: "A billing event id, type, and listing are required." }, { status: 400, headers });
   }
-
-  const recorded = await recordBillingEvent(eventId, eventType, slug);
-  if (!recorded) {
-    return Response.json({ received: true, duplicate: true }, { headers });
-  }
+  const occurredAt = typeof event.occurredAt === "string"
+    ? event.occurredAt
+    : typeof event.created === "number" && Number.isFinite(event.created)
+      ? new Date(event.created * 1000).toISOString()
+      : undefined;
 
   const owner = await getOverlayOwner(slug);
-  const current = await getPaidAdminSubscription(slug);
-  if (!owner || !current) {
-    return Response.json({ received: true, applied: false }, { headers });
+  if (!owner) {
+    return Response.json({ received: true, applied: false, reason: "profile_not_found" }, { headers });
   }
-  const result = applyBillingEvent(current, {
-    id: eventId,
-    type: eventType,
-    periodEnd: typeof event.periodEnd === "string" ? event.periodEnd : undefined,
-  });
-  if (result.applied) {
-    await savePaidAdminSubscription(slug, owner.owner_email, result.state);
+
+  const store = {
+    loadState: async (profileSlug: string) => {
+      const row = await getPaidAdminSubscription(profileSlug);
+      if (row === null) throw new Error("subscription_read_failed");
+      return row;
+    },
+    saveState: async (profileSlug: string, state: PaidAdminSubscriptionRow) => {
+      const saved = await savePaidAdminSubscription(profileSlug, owner.owner_email, state);
+      if (saved !== true) throw new Error("subscription_write_failed");
+    },
+    recordAudit: async (billingEvent: { id: string; type: string }) =>
+      (await recordBillingEvent(billingEvent.id, billingEvent.type, slug)) === true,
+  };
+
+  try {
+    const result = await processBillingEvent(store, {
+      id: eventId,
+      type: eventType,
+      profileSlug: slug,
+      periodEnd: typeof event.periodEnd === "string" ? event.periodEnd : undefined,
+      occurredAt,
+    });
+    if (result.outcome === "duplicate") {
+      return Response.json({ received: true, duplicate: true }, { headers });
+    }
+    return Response.json(
+      { received: true, applied: result.outcome === "applied", outcome: result.outcome, auditRecorded: result.auditRecorded },
+      { headers },
+    );
+  } catch {
+    return Response.json({ error: "processing_failed", retryable: true }, { status: 500, headers });
   }
-  return Response.json({ received: true, applied: result.applied }, { headers });
 }

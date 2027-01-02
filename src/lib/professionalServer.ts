@@ -364,28 +364,35 @@ export interface PaidAdminSubscriptionRow {
   cancelAtPeriodEnd: boolean;
   licenseRevoked: boolean;
   processedEventIds: string[];
+  lastEventAt: string | null;
 }
 
+// The subscription row is the idempotency source of truth: the processed
+// event ids and the newest applied event time live on the row itself, so
+// the state a webhook loads already carries its applied markers. A null
+// result means the read failed; a missing row returns the empty state.
 export function getPaidAdminSubscription(slug: string) {
   return safely(async () => {
-    const client = service();
-    const { data, error } = await client.from("therapist_paid_admin_subscriptions")
-      .select("status,entitlement_active,current_period_end,cancel_at_period_end,license_revoked")
+    const { data, error } = await service().from("therapist_paid_admin_subscriptions")
+      .select("status,entitlement_active,current_period_end,cancel_at_period_end,license_revoked,processed_event_ids,last_event_at")
       .eq("slug", slug)
-      .maybeSingle<{ status: string; entitlement_active: boolean; current_period_end: string | null; cancel_at_period_end: boolean; license_revoked: boolean }>();
+      .maybeSingle<{ status: string; entitlement_active: boolean; current_period_end: string | null; cancel_at_period_end: boolean; license_revoked: boolean; processed_event_ids: string[] | null; last_event_at: string | null }>();
     if (error) return null;
-    const events = await client.from("therapist_billing_events").select("event_id").eq("slug", slug);
     return {
       status: data?.status ?? "none",
       entitlementActive: data?.entitlement_active ?? false,
       currentPeriodEnd: data?.current_period_end ?? null,
       cancelAtPeriodEnd: data?.cancel_at_period_end ?? false,
       licenseRevoked: data?.license_revoked ?? false,
-      processedEventIds: events.error ? [] : events.data.map(row => row.event_id),
+      processedEventIds: data?.processed_event_ids ?? [],
+      lastEventAt: data?.last_event_at ?? null,
     } as PaidAdminSubscriptionRow;
   });
 }
 
+// One upsert persists the billing state and its processed event ids
+// together, so a transition and its applied marker are atomic. Returns
+// true only when the write succeeded.
 export function savePaidAdminSubscription(slug: string, ownerEmail: string, state: PaidAdminSubscriptionRow) {
   return safely(async () => {
     const { error } = await service().from("therapist_paid_admin_subscriptions")
@@ -397,14 +404,17 @@ export function savePaidAdminSubscription(slug: string, ownerEmail: string, stat
         current_period_end: state.currentPeriodEnd,
         cancel_at_period_end: state.cancelAtPeriodEnd,
         license_revoked: state.licenseRevoked,
+        processed_event_ids: state.processedEventIds,
+        last_event_at: state.lastEventAt,
         updated_at: new Date().toISOString(),
       });
     return error ? null : true;
   });
 }
 
-// Records one billing event id. Returns false when the id already exists,
-// which is the webhook idempotency check: a replay records nothing.
+// Audit-trail write for one delivered billing event. Returns true only
+// when the row was inserted; any failure, including a duplicate audit
+// row, returns false. Idempotency never depends on this table.
 export function recordBillingEvent(eventId: string, eventType: string, slug: string) {
   return safely(async () => {
     const { error } = await service().from("therapist_billing_events")

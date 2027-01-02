@@ -4,7 +4,9 @@ Status: staging draft for independent review (CLAUDE), prepared January 1,
 2027 as part of the paid-readiness build. This draft is not published, is
 not offered to any provider, and does not activate checkout. Public
 activation requires the owner's separate activation decision. Terms
-version identifier used by the staged code: `staging-draft-2027-01-01`
+version identifier used by the staged code: `staging-draft-2027-01-01-v2`
+(v2 narrows the service scope to private reports and reminders only;
+the v1 draft also described staff keeping listing details current)
 (`PAID_ADMIN_TERMS_VERSION` in `src/lib/paidAdminCore.mjs`).
 
 ## The service
@@ -14,11 +16,20 @@ MindCheck Tools (mindchecktools.com), operated by MindCheck Tools.
 Contact: hello@mindchecktools.com. Privacy inquiries:
 privacy@mindchecktools.com.
 
-The service covers administrative work on a provider's own claimed
-listing only: keeping the listing's self-supplied details current
-(contact details, insurances, languages, services, fees, availability),
-profile change and drift reports, and renewal reminders for the
-provider's own listing data.
+The service covers private administrative reports about a provider's
+own claimed listing only: drift reports that compare the listing's
+self-supplied details (contact details, insurances, languages,
+services, fees, availability) against the registry and board records
+and flag differences, and renewal reminders for the provider's own
+listing data and license.
+
+The service never edits the listing. MindCheck Tools staff and systems
+make no automatic or staff changes to a paying provider's public fields
+under this service. The provider edits their own listing through the
+same free profile-editing route available to every claimed owner,
+paying or not, and a self-supplied edit has exactly the same effect on
+the listing's public appearance and filter behavior whether or not the
+provider subscribes to this service.
 
 ## What the service is not
 

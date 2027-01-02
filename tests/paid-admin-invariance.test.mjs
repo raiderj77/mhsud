@@ -32,12 +32,14 @@ const overlay = {
   show_email: false,
 };
 
-function publicOutputs() {
-  const filters = parseDetailFilters(new URLSearchParams("insurance=aetna&language=spanish&modality=emdr&telehealth=1&availability=accepting"));
+function publicOutputs(forOverlay = overlay) {
+  // parseDetailFilters takes a plain params object, as the directory
+  // page passes it; URLSearchParams would silently empty every filter.
+  const filters = parseDetailFilters({ insurance: "aetna", language: "spanish", modality: "emdr", telehealth: "1", availability: "accepting" });
   return {
-    matches: matchesDetailFilters(overlay, filters),
-    misses: matchesDetailFilters(overlay, parseDetailFilters(new URLSearchParams("insurance=cigna"))),
-    strength: profileStrength(overlay),
+    matches: matchesDetailFilters(forOverlay, filters),
+    misses: matchesDetailFilters(forOverlay, parseDetailFilters({ insurance: "cigna" })),
+    strength: profileStrength(forOverlay),
   };
 }
 
@@ -52,6 +54,20 @@ test("toggling the admin subscription changes no public output", () => {
   const off = applyBillingEvent(on, { id: "evt_off", type: "charge.refunded" }).state;
   assert.equal(off.entitlementActive, false);
   assert.deepEqual(publicOutputs(), before);
+});
+
+test("a free owner edit has the same filter impact with and without the subscription", () => {
+  // The staged paid scope is private reports and reminders only; the
+  // provider edits their own listing through the free route. The same
+  // factual edit (adding Cigna) must move the same filter verdict in
+  // both subscription states, and the edit itself must be what moves it.
+  const edited = { ...overlay, insurances: ["Aetna", "Cigna"] };
+  const before = { original: publicOutputs(), edited: publicOutputs(edited) };
+  assert.equal(before.original.misses, false, "the unedited listing misses the Cigna filter");
+  assert.equal(before.edited.misses, true, "the free edit is what makes the listing match");
+  const on = applyBillingEvent(createBillingState(), { id: "evt_on", type: "checkout.completed", periodEnd: "2027-01-31T12:00:00Z" }).state;
+  assert.equal(on.entitlementActive, true);
+  assert.deepEqual({ original: publicOutputs(), edited: publicOutputs(edited) }, before);
 });
 
 test("no public directory surface reads paid-admin state", async () => {

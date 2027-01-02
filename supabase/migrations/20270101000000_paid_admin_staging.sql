@@ -54,15 +54,21 @@ create table public.therapist_paid_admin_subscriptions (
   current_period_end timestamptz,
   cancel_at_period_end boolean not null default false,
   license_revoked boolean not null default false,
+  -- The subscription row is the idempotency source of truth: the state
+  -- transition and the processed event ids persist in the same upsert,
+  -- so an event is never recorded as received without being applied,
+  -- and never applied without its marker being stored with it.
+  processed_event_ids text[] not null default '{}',
+  last_event_at timestamptz,
   provider text not null default 'test-stub',
   provider_customer_id text,
   provider_subscription_id text,
   updated_at timestamptz not null default now()
 );
 
--- One row per delivered billing event id. The primary key is the
--- idempotency anchor: a replayed webhook inserts nothing and changes
--- nothing a second time.
+-- Audit trail only: one row per delivered billing event id. This table
+-- is written after the subscription row has been saved and never gates
+-- idempotency; the subscription row's processed_event_ids do that.
 create table public.therapist_billing_events (
   event_id text primary key,
   event_type text not null,

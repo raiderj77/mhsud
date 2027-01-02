@@ -373,7 +373,14 @@ export function verificationReceipt(provider, profile) {
       : basis === "license_number"
         ? "A license number was provided with the claim and reviewed when this listing was approved."
         : "This listing was claimed and approved after manual review.",
-    sourceLine: authority ? `Licensing authority: ${authority.name}` : "License verified against California licensing records",
+    // No derivable authority: never claim a records check the legacy
+    // receipt does not prove. The line says the authority is not recorded
+    // and leaves the DCA search as a check the reader runs themselves.
+    sourceLine: authority
+      ? `Licensing authority: ${authority.name}`
+      : basis === "manual_review"
+        ? "No licensing authority check is recorded for this claim."
+        : "The licensing authority for this credential is not recorded in this receipt.",
     sourceUrl: authority?.url ?? dcaSearch,
     sourceLinkLabel: authority?.linkLabel ?? "Check the current status in the California DCA license search",
     dateVerb: basis === "manual_review" ? "Approved" : "Verified",

@@ -39,6 +39,12 @@ test("billing events are idempotent by primary key", () => {
   assert.match(migration, /create table public\.therapist_billing_events \(\s+event_id text primary key/);
 });
 
+test("the subscription row carries the idempotency marker and the audit table never gates it", () => {
+  assert.match(migration, /processed_event_ids text\[\] not null default '\{\}'/, "processed ids persist on the subscription row");
+  assert.match(migration, /last_event_at timestamptz/, "the newest applied event time persists for out-of-order rejection");
+  assert.match(migration, /Audit trail only/, "the billing events table is documented as audit only");
+});
+
 test("the new tables are locked to the service role", () => {
   for (const table of ["therapist_board_verifications", "therapist_paid_admin_terms_acceptances", "therapist_paid_admin_subscriptions", "therapist_billing_events"]) {
     assert.match(migration, new RegExp(`alter table public\\.${table} enable row level security`));

@@ -22,7 +22,7 @@
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export const PAID_ADMIN_TERMS_VERSION = "staging-draft-2027-01-01";
+export const PAID_ADMIN_TERMS_VERSION = "staging-draft-2027-01-01-v2";
 export const PAID_ADMIN_MONTHLY_PRICE = "$15/mo";
 export const PAID_ADMIN_ANNUAL_PRICE = "$150/yr";
 export const PAID_ADMIN_SERVICE_NAME =
@@ -98,6 +98,7 @@ export function createBillingState() {
     cancelAtPeriodEnd: false,
     licenseRevoked: false,
     processedEventIds: [],
+    lastEventAt: null,
   };
 }
 
@@ -121,6 +122,18 @@ export function applyBillingEvent(state, event) {
     return { state: current, applied: false, duplicate: true, ignored: false };
   }
   const next = { ...current, processedEventIds: [...processed, event.id] };
+  // Out-of-order delivery: an event older than the newest event already
+  // applied is recorded as processed so it is never replayed, but it must
+  // not move the subscription backwards (a stale checkout completion must
+  // not resurrect a subscription that a newer deletion already ended).
+  const occurredAtMs = Date.parse(clean(event.occurredAt ?? ""));
+  const lastEventMs = Date.parse(clean(current.lastEventAt ?? ""));
+  if (Number.isFinite(occurredAtMs) && Number.isFinite(lastEventMs) && occurredAtMs < lastEventMs) {
+    return { state: next, applied: false, duplicate: false, ignored: true, stale: true };
+  }
+  if (Number.isFinite(occurredAtMs)) {
+    next.lastEventAt = new Date(occurredAtMs).toISOString();
+  }
   switch (event.type) {
     case "checkout.completed":
       next.status = "active";
@@ -167,6 +180,87 @@ export function deriveEntitlement(state, now) {
   const at = now instanceof Date ? now : new Date(now ?? Date.now());
   if (state.currentPeriodEnd && Date.parse(state.currentPeriodEnd) <= at.getTime()) return false;
   return true;
+}
+
+// Webhook orchestration against an injected store. The subscription row
+// is the single source of truth: it carries the billing state AND the
+// processed event ids, so one save persists the transition and its
+// applied marker atomically. The separate billing-events table is an
+// audit trail written after the save; idempotency never depends on it.
+//
+// store = {
+//   loadState(profileSlug) -> state | null   (null: no row yet)
+//   saveState(profileSlug, state) -> void    (throws on failure)
+//   recordAudit(event, applied) -> boolean   (false: audit write failed)
+// }
+// The event carries profileSlug alongside the reducer fields.
+// Load and save failures propagate as thrown errors so the caller can
+// answer with a retryable failure instead of a false success. A save
+// failure persists nothing, so a redelivery of the same event applies
+// cleanly on retry.
+export async function processBillingEvent(store, event) {
+  const loaded = await store.loadState(event?.profileSlug);
+  const current = loaded && typeof loaded === "object" ? loaded : createBillingState();
+  const processed = Array.isArray(current.processedEventIds) ? current.processedEventIds : [];
+  if (event && processed.includes(event.id)) {
+    return { outcome: "duplicate", state: current, auditRecorded: null };
+  }
+  const result = applyBillingEvent(current, event);
+  if (result.ignored && !result.stale) {
+    // Unknown or malformed event: nothing to persist, nothing to audit.
+    return { outcome: "ignored", state: result.state, auditRecorded: null };
+  }
+  await store.saveState(event.profileSlug, result.state);
+  let auditRecorded = null;
+  if (typeof store.recordAudit === "function") {
+    try {
+      auditRecorded = (await store.recordAudit(event, result.applied)) === true;
+    } catch {
+      auditRecorded = false;
+    }
+  }
+  return { outcome: result.applied ? "applied" : "stale", state: result.state, auditRecorded };
+}
+
+// Private drift report: the whole paid service in the staged scope. It
+// compares the provider's own listing fields with the board record and
+// reports differences back to the provider privately. It is pure: it
+// reads its inputs and returns a report object, and it never writes to
+// the profile, the board record, or any public surface. The provider
+// edits their own listing through the same free route every claimed
+// owner has, paying or not.
+export function buildDriftReport({ profile, boardVerification, now }) {
+  const at = now instanceof Date ? now : new Date(now ?? Date.now());
+  const items = [];
+  if (!boardVerification || typeof boardVerification !== "object") {
+    items.push({ field: "license", kind: "no_board_record", detail: "No authoritative board verification record is on file." });
+    return { profileSlug: clean(profile?.slug), generatedAt: at.toISOString(), items };
+  }
+  const registryNumbers = Array.isArray(profile?.registryLicenseNumbers) ? profile.registryLicenseNumbers : [];
+  if (boardVerification.credentialNumber && !registryNumbers.includes(boardVerification.credentialNumber)) {
+    items.push({
+      field: "license_number",
+      kind: "board_number_not_on_listing",
+      detail: "The board record number does not appear among the listing registry numbers.",
+    });
+  }
+  if (boardVerification.status !== "current") {
+    items.push({
+      field: "license_status",
+      kind: "board_status_not_current",
+      detail: `The board record status is ${clean(boardVerification.status) || "unknown"}, not current.`,
+    });
+  }
+  const expiryMs = Date.parse(clean(boardVerification.expiresAt ?? ""));
+  if (Number.isFinite(expiryMs)) {
+    const days = Math.floor((expiryMs - at.getTime()) / 86_400_000);
+    if (days < 0) {
+      items.push({ field: "license_expiry", kind: "license_expired", detail: "The board record license expiry date has passed." });
+    } else if (days <= 60) {
+      items.push({ field: "license_expiry", kind: "license_expiring", detail: `The board record license expires in ${days} day${days === 1 ? "" : "s"}.` });
+    }
+  }
+  return { profileSlug: clean(profile?.slug), generatedAt: at.toISOString(), items };
 }
 
 // Test-mode webhook signature: the stub processor signs

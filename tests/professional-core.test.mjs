@@ -232,13 +232,21 @@ test("verification receipt names an authority only when the credential derives i
     { license_verified_at: at, verification_basis: "license_number", credential_override: null, license_override: null },
   );
   assert.equal(psych?.sourceLine, "Licensing authority: California Board of Psychology");
-  // No derivable authority: the honest generic line and the DCA search.
+  // No derivable authority: the line must not claim a records check the
+  // legacy receipt does not prove; it says the authority is not recorded
+  // and leaves the DCA search as a check the reader runs themselves.
   const generic = verificationReceipt(
     { credential: "Counselor", registryLicenseNumbers: [] },
     { license_verified_at: at, verification_basis: "license_number", credential_override: null, license_override: null },
   );
-  assert.equal(generic?.sourceLine, "License verified against California licensing records");
+  assert.equal(generic?.sourceLine, "The licensing authority for this credential is not recorded in this receipt.");
   assert.equal(generic?.sourceUrl, "https://search.dca.ca.gov/");
+  // A manual-review claim records no authority check at all.
+  const manualGeneric = verificationReceipt(
+    { credential: "Counselor", registryLicenseNumbers: [] },
+    { license_verified_at: at, verification_basis: "manual_review", credential_override: null, license_override: null },
+  );
+  assert.equal(manualGeneric?.sourceLine, "No licensing authority check is recorded for this claim.");
 });
 
 test("the receipt never credits an override: authority comes from the registry credential and a scope line appears", () => {
@@ -250,7 +258,7 @@ test("the receipt never credits an override: authority comes from the registry c
     { credential: "Counselor", registryLicenseNumbers: [] },
     { license_verified_at: at, verification_basis: "license_number", credential_override: "LCSW", license_override: null },
   );
-  assert.equal(receipt?.sourceLine, "License verified against California licensing records");
+  assert.equal(receipt?.sourceLine, "The licensing authority for this credential is not recorded in this receipt.");
   assert.match(receipt?.scopeLine ?? "", /not covered by this verification/);
   // A license-only override triggers the scope line too.
   const licenseOnly = verificationReceipt(
